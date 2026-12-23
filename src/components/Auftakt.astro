@@ -1,0 +1,6 @@
+---
+import { Image } from 'astro:assets';
+const { src, alt, text } = Astro.props;
+---
+<section class="auf"><div class="w auf-text"><slot /></div>
+<figure class="gross"><div><Image src={src} alt={alt} widths={[700, 1100, 1670]} sizes="96vw" loading="eager" fetchpriority="high" /></div>{text && <figcaption>{text}</figcaption>}</figure></section>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
 import { firma } from '../data/firma';
 import { regionen } from '../data/regionen';
 interface Props { titel: string; beschreibung: string; pfad?: { name: string; href?: string }[]; fragen?: { f: string; a: string }[]; schluss?: boolean; noindex?: boolean }
@@ -11,6 +12,7 @@ const weg = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const basis = Astro.site!.origin;
 const url = basis + (weg === '/' ? '/' : weg.replace(/\/$/, ''));
 const nav = [['Verkaufen', '/immobilie-verkaufen'], ['Kaufen', '/immobilie-kaufen'], ['Referenzen', '/referenzen'], ['Über uns', '/ueber-uns'], ['Kontakt', '/kontakt']];
+const arten = [['wohnung', 'Wohnung'], ['haus', 'Haus'], ['mehrfamilienhaus', 'Mehrfamilienhaus'], ['grundstueck', 'Grundstück']];
 const graph: object[] = [{
   '@type': 'RealEstateAgent', '@id': basis + '/#makler', name: firma.name, url: basis, image: basis + '/og.jpg', logo: basis + '/favicon.svg', telephone: firma.telefonLink, email: firma.email,
   founder: { '@type': 'Person', name: firma.inhaber }, sameAs: [firma.instagram],
@@ -39,9 +41,8 @@ if (fragen) graph.push({ '@type': 'FAQPage', mainEntity: fragen.map((q) => ({ '@
 <nav class="nav" id="nav" aria-label="Hauptnavigation">{nav.map(([n, h]) => <a href={h} aria-current={weg === h ? 'page' : undefined}>{n}</a>)}<a class="btn" href="/immobilienbewertung">Immobilie bewerten</a></nav>
 </div></header>
 <main id="inhalt">
-{pfad && <nav class="w pfad" aria-label="Brotkrumen"><a href="/">Start</a>{pfad.map((p) => <> / {p.href ? <a href={p.href}>{p.name}</a> : <span aria-current="page">{p.name}</span>}</>)}</nav>}
 <slot />
-{schluss && <section class="band dunkel schluss"><div class="w"><div class="stapel zeig"><h2>Was ist Ihre Immobilie wert?</h2><p class="lead" style="color:#c9d0e0">Beantworten Sie ein paar Fragen. Elias Schmitt wertet Ihre Angaben persönlich aus und meldet sich mit einer Einschätzung bei Ihnen.</p></div><div class="btns zeig"><a class="btn hell" href="/immobilienbewertung">Kostenlos bewerten lassen</a><a class="btn" style="border-color:#8f9bb8" href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></div></div></section>}
+{schluss && <section class="band schluss"><div class="w"><h2 class="zeig">Was ist Ihre Immobilie wert?</h2><p class="lead zeig">Zwei Minuten für Ihre Angaben. Die Einschätzung kommt persönlich von Elias Schmitt.</p><div class="arten zeig">{arten.map(([k, n]) => <a href={`/immobilienbewertung?art=${k}`}><Icon n={k} />{n}</a>)}</div><a class="mehr zeig" href={`tel:${firma.telefonLink}`}>Oder anrufen: {firma.telefon}</a></div></section>}
 </main>
 <footer class="fuss"><div class="w"><div class="gitter">
 <div><a class="logo" href="/" aria-label="Immowin Immobilien, Startseite"><Logo /></a><address>{firma.gebaeude}, {firma.strasse}<br>{firma.plz} {firma.ort}<br><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br><a href={`mailto:${firma.email}`}>{firma.email}</a></address></div>
@@ -50,14 +51,25 @@ if (fragen) graph.push({ '@type': 'FAQPage', mainEntity: fragen.map((q) => ({ '@
 <div><h3>Unternehmen</h3><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="/referenzen">Referenzen</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href={firma.instagram} rel="noopener" target="_blank">Instagram</a></li></ul></div>
 </div><div class="unten"><span>© {new Date().getFullYear()} {firma.rechtsname}</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer>
 <script>
-const top_ = document.querySelector('.top')!, knopf = document.querySelector('.menu')!, nav = document.querySelector('.nav')!;
-const fest = () => top_.classList.toggle('fest', scrollY > 8); addEventListener('scroll', fest, { passive: true }); fest();
-const menue = (auf: boolean) => { knopf.setAttribute('aria-expanded', String(auf)); nav.classList.toggle('auf', auf); };
+const knopf = document.querySelector('.menu')!, nav = document.querySelector('.nav')!;
+const menue = (auf: boolean) => { knopf.setAttribute('aria-expanded', String(auf)); nav.classList.toggle('offen', auf); document.documentElement.style.overflow = auf ? 'hidden' : ''; document.documentElement.classList.toggle('menu-offen', auf); };
 knopf.addEventListener('click', () => menue(knopf.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menue(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') menue(false); });
-const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const zaehlen = (el: HTMLElement) => { const ziel = Number(el.dataset.zahl), t0 = performance.now(); const lauf = (t: number) => { const p = Math.min(1, (t - t0) / 1400); el.textContent = String(Math.round(ziel * (1 - (1 - p) ** 4))); if (p < 1) requestAnimationFrame(lauf); }; requestAnimationFrame(lauf); };
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('da'); const z = e.target as HTMLElement; if (z.dataset.zahl && !ruhig) zaehlen(z); }), { rootMargin: '0px 0px -8%' });
-document.querySelectorAll('.zeig,[data-zahl]').forEach((el) => io.observe(el));
+matchMedia('(min-width:961px)').addEventListener('change', () => menue(false));
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('da'); } }), { rootMargin: '0px 0px -8%' });
+document.querySelectorAll('.zeig').forEach((el) => io.observe(el));
+document.querySelectorAll<HTMLElement>('.aussage p').forEach((p) => {
+  const worte = p.textContent!.trim().split(/\s+/).map((w) => { const s = document.createElement('span'); s.textContent = w; return s; }); p.replaceChildren(...worte.flatMap((s) => [s, ' ']));
+  const setze = () => { const r = p.getBoundingClientRect(), t = (innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.3); worte.forEach((w, i) => w.classList.toggle('an', t > i / worte.length)); };
+  addEventListener('scroll', setze, { passive: true }); setze();
+});
+document.querySelectorAll<HTMLElement>('.film').forEach((film) => {
+  const [zurueck, vor] = document.querySelectorAll<HTMLButtonElement>('.pfeile button'); if (!vor) return;
+  const weiter = (r: number) => film.scrollBy({ left: r * (film.firstElementChild!.clientWidth + 24), behavior: 'smooth' });
+  zurueck.addEventListener('click', () => weiter(-1)); vor.addEventListener('click', () => weiter(1));
+  const stand = () => { zurueck.disabled = film.scrollLeft < 8; vor.disabled = film.clientWidth > 0 && film.scrollLeft > film.scrollWidth - film.clientWidth - 8; };
+  film.addEventListener('scroll', stand, { passive: true }); stand();
+});
 </script>
 </body></html>

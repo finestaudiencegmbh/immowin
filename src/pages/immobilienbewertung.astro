@@ -11,8 +11,8 @@ const fragen = [
 ];
 ---
 <Seite titel="Immobilienbewertung Frankfurt und Rhein-Main, kostenlos" beschreibung="Immobilie kostenlos bewerten lassen in Frankfurt, Hanau und Rhein-Main. Fragen beantworten und eine persönliche Einschätzung von Elias Schmitt erhalten." pfad={[{ name: 'Immobilienbewertung' }]} fragen={fragen} schluss={false}>
-<section class="band" style="padding-top:32px"><div class="w"><div class="kopf"><h1>Was ist Ihre Immobilie wert?</h1><p class="lead">Beantworten Sie ein paar Fragen. Elias Schmitt wertet Ihre Angaben persönlich aus und meldet sich mit seiner Einschätzung bei Ihnen.</p></div>
-<div class="karte assistent"><div class="fortschritt" aria-hidden="true"><i></i></div><p class="klein" id="stand" style="margin-bottom:28px">Kostenlos und unverbindlich</p>
+<section class="band" style="padding-top:clamp(40px,6vw,92px)"><div class="w"><div class="kopf assistent-kopf"><h1>Was ist Ihre Immobilie wert?</h1><p class="lead">Beantworten Sie ein paar Fragen. Elias Schmitt wertet Ihre Angaben persönlich aus und meldet sich mit seiner Einschätzung bei Ihnen.</p></div>
+<div class="assistent"><div class="fortschritt" aria-hidden="true"><i></i></div><p class="klein" id="stand" style="margin-bottom:28px">Kostenlos und unverbindlich</p>
 <form class="anfrage" id="bewertung" method="post" action="/api/anfrage"><input type="hidden" name="formular" value="Immobilienbewertung">
 <section class="schritt"><h2 tabindex="-1">Um welche Immobilie geht es?</h2><fieldset class="gruppe"><legend class="skip">Art der Immobilie</legend><div class="wahl">{arten.map(([k, n], i) => <label><input type="radio" name="objektart" value={n} data-art={k} required={i === 0}><Icon n={k} />{n}</label>)}</div></fieldset></section>
 <section class="schritt"><h2 tabindex="-1">Die wichtigsten Eckdaten</h2><p class="klein">Ungefähre Angaben reichen. Was Sie nicht wissen, lassen Sie frei.</p><div class="felder">

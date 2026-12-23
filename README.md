@@ -33,3 +33,7 @@ Ohne SMTP Zugang zeigt das Formular eine Fehlermeldung mit Telefonnummer.
 ## Vorschau zum Kommentieren
 
 `npm run build && node scripts/vorschau.mjs vorschau` baut alle Seiten in ein Dokument, das sich als Claude Artifact veröffentlichen lässt.
+
+## 3D Modell
+
+Das Haus auf der Startseite entsteht komplett im Code: `src/lib/haus.ts` (Modell) und `src/lib/buehne.ts` (Kamerafahrt, Licht, Beschriftung). Ohne WebGL oder JavaScript erscheint stattdessen `src/assets/modell.png`.

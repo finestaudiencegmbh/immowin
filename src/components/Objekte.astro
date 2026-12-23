@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { bild, type Objekt } from '../data/objekte';
-const { liste } = Astro.props as { liste: Objekt[] };
+const { liste, film = false } = Astro.props as { liste: Objekt[]; film?: boolean };
 ---
-<div class="objekte">{liste.map((o, i) => <figure class="objekt zeig" style={`--i:${i % 3}`} data-gruppe={o.gruppe}><div><Image src={bild(o.datei)} alt={`${o.art} in ${o.ort}`} widths={[400, 640, 900]} sizes="(max-width:540px) 90vw, (max-width:900px) 45vw, 400px" /></div><figcaption><b>{o.art}</b><span>{o.ort}</span></figcaption></figure>)}</div>
+<div class={film ? 'film' : 'objekte'} tabindex={film ? 0 : undefined} role={film ? 'group' : undefined} aria-label={film ? 'Vermittelte Immobilien' : undefined}>{liste.map((o) => <figure class:list={['objekt', !film && 'zeig']} data-gruppe={o.gruppe}><div><Image src={bild(o.datei)} alt={`${o.art} in ${o.ort}`} widths={[480, 760, 1240]} sizes={film ? '(max-width:800px) 78vw, 620px' : '(max-width:640px) 92vw, 46vw'} /></div><figcaption><b>{o.art}</b><span>{o.ort}</span></figcaption></figure>)}</div>

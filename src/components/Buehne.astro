@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import poster from '../assets/modell.png';
+const marken = [
+  ['.12 .3', 'grund', '-3 .3 6.9', 'Garten und Pool'], ['.12 .3', 'grund', '8.4 1.5 6.1', 'Stellplatz'], ['.12 .3', 'grund', '5 .1 7.6', 'Grundstück'],
+  ['.36 .53', 'dach', '1.3 .8 .4', 'Dach und Photovoltaik'], ['.36 .53', 'og', '.3 1.7 4.9', 'Fenster'], ['.36 .53', 'eg', '-3 1.4 4', 'Fassade'],
+  ['.59 .76', 'og', '5.8 1.1 1.8', 'Schlafen'], ['.59 .76', 'og', '-4.4 1 -1', 'Dachterrasse'], ['.59 .76', 'eg', '-3 1.1 -1.6', 'Essen und Wohnen'],
+];
+---
+<section class="buehne"><div class="halt"><canvas aria-hidden="true"></canvas>
+{marken.map(([z, t, p, n]) => <div class="marke" aria-hidden="true" data-zeit={z} data-teil={t} data-punkt={p}><span>{n}</span></div>)}
+<div class="szene auftakt" data-von="0" data-bis=".1"><h1><small>Immobilienmakler für Frankfurt und Rhein-Main</small>Was steckt in Ihrer Immobilie?</h1><div class="btns"><a class="btn" href="/immobilienbewertung">Kostenlos bewerten lassen</a></div></div>
+<Image class="poster" src={poster} alt="Architekturmodell eines modernen Hauses mit Garten und Pool" widths={[800, 1400]} sizes="94vw" />
+<div class="szene" data-von=".14" data-bis=".31"><h2>Die Lage</h2><p class="lead">Zwei Straßen weiter kann ein ganz anderer Preis gelten. Wir vergleichen mit dem, was in Ihrer direkten Umgebung verkauft wurde.</p></div>
+<div class="szene" data-von=".36" data-bis=".54"><h2>Der Zustand</h2><p class="lead">Dach, Fenster, Fassade, Technik. Wir sehen uns alles vor Ort an und sagen Ihnen, was den Preis hebt und was ihn drückt.</p></div>
+<div class="szene" data-von=".59" data-bis=".77"><h2>Der Grundriss</h2><p class="lead">Licht, Schnitt und Aussicht verkaufen eine Immobilie. Wir zeigen Käufern, wie es sich darin lebt.</p></div>
+<div class="szene finale" data-von=".84" data-bis="1"><h2>Alles zusammen ergibt Ihren Preis.</h2><div class="btns"><a class="btn hell" href="/immobilienbewertung">Bewertung starten</a></div></div>
+</div></section>
+<script>import '../lib/buehne';</script>

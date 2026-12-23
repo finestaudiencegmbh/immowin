@@ -1,7 +1,7 @@
 ---
 const { art = 'Kontakt', knopf = 'Nachricht senden', suche = false } = Astro.props;
 ---
-<form class="karte felder anfrage" method="post" action="/api/anfrage"><input type="hidden" name="formular" value={art}>
+<form class="felder anfrage" method="post" action="/api/anfrage"><input type="hidden" name="formular" value={art}>
 <div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
 <div class="feld"><label for="telefon">Telefon {!suche && <em>(optional)</em>}</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required={suche} maxlength="40"></div>
 <div class="feld voll"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
