@@ -1,0 +1,5 @@
+---
+import Seite from '../layouts/Seite.astro'; import Kontaktformular from '../components/Kontaktformular.astro'; import { firma } from '../data/firma';
+---
+<Seite titel="Kontakt | Immowin Immobilien Frankfurt am Main" beschreibung="Kontakt zu Immowin Immobilien im Taunusturm Frankfurt. Telefon 069 150 295 59. Vereinbaren Sie Ihr kostenloses Beratungsgespräch." pfad={[{ name: 'Kontakt' }]} schluss={false}>
+<section class="band" style="padding-top:32px"><div class="w zwei"><div class="stapel"><h1>Sprechen Sie mit uns</h1><p class="lead">Das erste Gespräch ist kostenlos, dauert 15 bis 20 Minuten und lässt sich bequem am Telefon führen.</p><p><a style="font:600 clamp(1.5rem,3vw,2.1rem) 'Montserrat Variable',sans-serif;text-decoration:none" href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br><a href={`mailto:${firma.email}`}>{firma.email}</a></p><p>{firma.gebaeude}<br>{firma.strasse}<br>{firma.plz} {firma.ort}</p></div><Kontaktformular /></div></section></Seite>

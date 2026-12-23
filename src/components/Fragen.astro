@@ -1,0 +1,4 @@
+---
+const { fragen, titel = 'Häufige Fragen' } = Astro.props as { fragen: { f: string; a: string }[]; titel?: string };
+---
+<section class="band"><div class="w zwei"><h2 class="kleb zeig">{titel}</h2><div class="fragen zeig">{fragen.map((q) => <details name="fragen"><summary>{q.f}</summary><p>{q.a}</p></details>)}</div></div></section>

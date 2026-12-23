@@ -1,0 +1,11 @@
+---
+import Seite from '../../layouts/Seite.astro'; import Haus from '../../components/Haus.astro'; import Objekte from '../../components/Objekte.astro'; import Fragen from '../../components/Fragen.astro'; import Bewertungen from '../../components/Bewertungen.astro';
+import { bild, objekte } from '../../data/objekte'; import { regionen } from '../../data/regionen';
+export const getStaticPaths = () => regionen.map((r) => ({ params: { ort: r.slug }, props: { r } }));
+const { r } = Astro.props; const eigene = objekte.filter((o) => o.region === r.slug); const titelbild = objekte.find((o) => o.datei === r.bild)!;
+---
+<Seite titel={r.titel} beschreibung={r.beschreibung} pfad={[{ name: `Immobilienmakler ${r.name}` }]} fragen={r.fragen}>
+<section class="hero"><div class="w"><div class="hero-text"><h1>Immobilienmakler {r.in}</h1><p class="lead">{r.intro}</p><div class="btns"><a class="btn" href="/immobilienbewertung">Immobilie bewerten lassen</a><a class="btn zweit" href="/kontakt">Beratung vereinbaren</a></div></div><Haus src={bild(r.bild)} alt={`${titelbild.art} in ${titelbild.ort}`} text={`${titelbild.art} in ${titelbild.ort}`} /></div></section>
+<section class="band weich"><div class="w zwei"><h2 class="kleb zeig">Worauf es beim Verkauf {r.in} ankommt</h2><ul class="punkte">{r.abschnitte.map((a) => <li class="zeig"><h3>{a.h}</h3><p>{a.t}</p></li>)}</ul></div></section>
+{eigene.length > 1 && <section class="band"><div class="w"><div class="kopf zeig"><h2>Vermittelte Immobilien {r.in}</h2></div><Objekte liste={eigene} /></div></section>}
+<Bewertungen /><section class="band weich" style="padding-block:56px"><div class="w stapel"><h2 style="font-size:1.4rem">Hier sind wir unter anderem tätig</h2><ul class="liste">{r.orte.map((o) => <li>{o}</li>)}</ul></div></section><Fragen fragen={r.fragen} /></Seite>

@@ -1,0 +1,6 @@
+---
+import { Image } from 'astro:assets';
+const { src, alt, text } = Astro.props;
+---
+<figure class="haus" style="margin:0"><Image src={src} alt={alt} widths={[420, 700, 1100]} sizes="(max-width:860px) 90vw, 560px" loading="eager" fetchpriority="high" />
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V31L50 0l50 31v69" /></svg>{text && <figcaption>{text}</figcaption>}</figure>

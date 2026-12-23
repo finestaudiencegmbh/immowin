@@ -1,0 +1,9 @@
+---
+import Seite from '../layouts/Seite.astro'; import { firma } from '../data/firma';
+---
+<Seite titel="Datenschutz | Immowin Immobilien" beschreibung="Datenschutzerklärung von Immowin-Immobilien." schluss={false} noindex><section class="band"><div class="w"><div class="text"><h1>Datenschutz&shy;erklärung</h1>
+<h2>Verantwortlicher</h2><p>Immowin-Immobilien, Inhaber {firma.inhaber}, {firma.strasse}, {firma.plz} {firma.ort}. Telefon {firma.telefon}, E-Mail {firma.email}.</p>
+<h2>Aufruf der Website</h2><p>Beim Aufruf verarbeitet unser Hoster technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browser. Das ist nötig, um die Website sicher auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Website wird bei Render Services, Inc. betrieben, einem Anbieter mit Sitz in den USA.</p>
+<h2>Kontakt, Suchprofil und Immobilienbewertung</h2><p>Wenn Sie ein Formular absenden, verarbeiten wir Ihre Kontaktdaten und Ihre Angaben zur Immobilie oder Suche. Wir erhalten sie per E-Mail und nutzen sie, um Ihre Anfrage zu bearbeiten und Sie dazu zu kontaktieren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen möglichen Vertrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, sobald sie nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+<h2>Cookies und Analyse</h2><p>Diese Website setzt keine Cookies zu Werbe- oder Analysezwecken und bindet keine externen Schriften oder Karten ein.</p>
+<h2>Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Einer Verarbeitung auf Grundlage berechtigter Interessen können Sie widersprechen. Eine Nachricht an {firma.email} genügt. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p></div></div></section></Seite>

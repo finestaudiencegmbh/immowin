@@ -1,0 +1,4 @@
+---
+import Seite from '../layouts/Seite.astro'; import { firma } from '../data/firma';
+---
+<Seite titel="Vielen Dank | Immowin Immobilien" beschreibung="Ihre Anfrage ist bei uns eingegangen." schluss={false} noindex><section class="band"><div class="w kopf" style="margin-inline:auto"><h1>Vielen Dank für Ihre Anfrage</h1><p class="lead">Ihre Angaben sind bei uns angekommen. Elias Schmitt meldet sich persönlich bei Ihnen. Wenn es eilt, rufen Sie gerne an: <a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a>.</p><div class="btns"><a class="btn zweit" href="/referenzen">Referenzen ansehen</a></div></div></section></Seite>

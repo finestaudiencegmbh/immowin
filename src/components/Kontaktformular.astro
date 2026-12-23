@@ -1,0 +1,12 @@
+---
+const { art = 'Kontakt', knopf = 'Nachricht senden', suche = false } = Astro.props;
+---
+<form class="karte felder anfrage" method="post" action="/api/anfrage"><input type="hidden" name="formular" value={art}>
+<div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
+<div class="feld"><label for="telefon">Telefon {!suche && <em>(optional)</em>}</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required={suche} maxlength="40"></div>
+<div class="feld voll"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+{suche ? <><div class="feld"><label for="gesucht">Was suchen Sie?</label><select id="gesucht" name="gesucht"><option>Wohnung</option><option>Haus</option><option>Mehrfamilienhaus</option><option>Grundstück</option><option>Gewerbe</option></select></div><div class="feld"><label for="ort">Wunschort</label><input id="ort" name="ort" required maxlength="100"></div><div class="feld"><label for="budget">Budget bis (Euro)</label><input id="budget" name="budget" inputmode="numeric" maxlength="30"></div><div class="feld"><label for="finanzierung">Finanzierung</label><select id="finanzierung" name="finanzierung"><option>Noch nicht geklärt</option><option>In Vorbereitung</option><option>Bestätigung liegt vor</option><option>Eigenkapital</option></select></div></> : <div class="feld voll"><label for="anliegen">Worum geht es?</label><select id="anliegen" name="anliegen"><option>Ich möchte verkaufen</option><option>Ich möchte kaufen</option><option>Etwas anderes</option></select></div>}
+<div class="feld voll"><label for="nachricht">Nachricht <em>(optional)</em></label><textarea id="nachricht" name="nachricht" maxlength="3000"></textarea></div>
+<div class="falle" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="klein voll">Wir verwenden Ihre Angaben, um Ihre Anfrage zu bearbeiten. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p><p class="fehler voll" role="alert"></p><div class="voll"><button class="btn">{knopf}</button></div></form>
+<script>import '../lib/senden';</script>

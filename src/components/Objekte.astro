@@ -1,0 +1,6 @@
+---
+import { Image } from 'astro:assets';
+import { bild, type Objekt } from '../data/objekte';
+const { liste } = Astro.props as { liste: Objekt[] };
+---
+<div class="objekte">{liste.map((o, i) => <figure class="objekt zeig" style={`--i:${i % 3}`} data-gruppe={o.gruppe}><div><Image src={bild(o.datei)} alt={`${o.art} in ${o.ort}`} widths={[400, 640, 900]} sizes="(max-width:540px) 90vw, (max-width:900px) 45vw, 400px" /></div><figcaption><b>{o.art}</b><span>{o.ort}</span></figcaption></figure>)}</div>

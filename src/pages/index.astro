@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Haus from '../components/Haus.astro'; import Icon from '../components/Icon.astro'; import Objekte from '../components/Objekte.astro'; import Ablauf from '../components/Ablauf.astro'; import Bewertungen from '../components/Bewertungen.astro'; import Fragen from '../components/Fragen.astro';
+import { bild, objekte } from '../data/objekte'; import { regionen } from '../data/regionen'; import { verkauf } from '../data/ablauf';
+import elias from '../assets/team/elias-schmitt.jpg';
+const arten = [['wohnung', 'Wohnung'], ['haus', 'Haus'], ['mehrfamilienhaus', 'Mehrfamilienhaus'], ['grundstueck', 'Grundstück']];
+const fragen = [
+  { f: 'Was kostet die Bewertung meiner Immobilie?', a: 'Nichts. Die Bewertung und das erste Beratungsgespräch sind für Verkäufer kostenlos und unverbindlich.' },
+  { f: 'Wie lange dauert der Verkauf?', a: 'In der Regel finden wir innerhalb von 4 bis 6 Wochen einen Käufer. Lage, Zustand, Preis und vollständige Unterlagen haben darauf großen Einfluss.' },
+  { f: 'Wer bezahlt die Maklerprovision?', a: 'Beim Verkauf von Wohnungen und Einfamilienhäusern an Verbraucher teilen sich Verkäufer und Käufer die Provision in der Regel zu gleichen Teilen. Sie wird erst fällig, wenn der Kaufvertrag durch unsere Vermittlung zustande kommt.' },
+  { f: 'In welchen Regionen sind Sie tätig?', a: 'Im gesamten Rhein-Main-Gebiet. Schwerpunkte sind Frankfurt am Main, Hanau und die umliegenden Städte und Gemeinden.' },
+];
+---
+<Seite titel="Immobilienmakler Frankfurt und Rhein-Main | Immowin Immobilien" beschreibung="Immobilie verkaufen in Frankfurt, Hanau und Rhein-Main: Über 250 vermittelte Immobilien, persönliche Betreuung und kostenlose Bewertung durch Immowin Immobilien." fragen={fragen}>
+<section class="hero"><div class="w">
+<div class="hero-text"><h1>Immobilienmakler für Frankfurt und Rhein-Main</h1><p class="lead">Wir verkaufen Ihre Immobilie zu einem Preis, der sich belegen lässt. Elias Schmitt begleitet Sie persönlich, von der Bewertung bis nach dem Notartermin.</p>
+<div class="start"><p>Was möchten Sie bewerten lassen?</p><div class="arten">{arten.map(([k, n]) => <a href={`/immobilienbewertung?art=${k}`}><Icon n={k} />{n}</a>)}</div><p class="klein" style="font-weight:400;color:var(--muted)">Kostenlos und unverbindlich. Die Fragen dauern etwa zwei Minuten.</p></div></div>
+<Haus src={bild('stilvilla-hanau')} alt="Weiße Stilvilla mit Walmdach und gepflegtem Garten in Hanau" text="Stilvilla in Hanau" />
+</div></section>
+<section class="zahlen" aria-label="Immowin in Zahlen"><div class="w">
+<div><b>über <span data-zahl="250">250</span></b> Immobilien erfolgreich vermittelt</div><div><b>über <span data-zahl="5">5</span> Jahre</b> Erfahrung im Immobilienmarkt</div><div><b>4 bis 6 Wochen</b> dauert es in der Regel, bis ein Käufer gefunden ist</div>
+</div></section>
+<section class="band"><div class="w zwei"><div class="stapel kleb zeig"><h2>Warum Eigentümer beim Privatverkauf oft Geld verlieren</h2><p class="lead">Die Provision zu sparen klingt gut. Teuer wird es, wenn einer dieser drei Punkte schiefgeht.</p><a href="/immobilie-verkaufen">So verkaufen wir Ihre Immobilie</a></div>
+<ul class="punkte"><li class="zeig"><h3>Der Preis passt nicht zum Markt</h3><p>Zu hoch angesetzt, bleibt die Immobilie liegen und muss sichtbar günstiger werden. Zu niedrig angesetzt, verschenken Sie Geld. Wir leiten den Preis aus Marktdaten und dem Zustand vor Ort ab.</p></li><li class="zeig"><h3>Bilder und Exposé überzeugen niemanden</h3><p>Interessenten entscheiden auf dem Handy in wenigen Sekunden. Gute Fotos, ein klarer Text und vollständige Angaben bringen mehr passende Anfragen.</p></li><li class="zeig"><h3>Der Käufer kann nicht bezahlen</h3><p>Platzt die Finanzierung nach Wochen, beginnt alles von vorn. Deshalb prüfen wir die Finanzierung, bevor wir eine Immobilie reservieren.</p></li></ul></div></section>
+<section class="band weich"><div class="w"><div class="kopf zeig"><h2>Immobilien, die wir vermittelt haben</h2><p class="lead">Von der Altbauwohnung in Offenbach bis zum Mehrfamilienhaus in Langenselbold.</p></div><Objekte liste={objekte.slice(1, 7)} /><div class="btns" style="margin-top:44px"><a class="btn zweit" href="/referenzen">Alle Referenzen ansehen</a></div></div></section>
+<section class="band"><div class="w zwei"><div class="stapel kleb zeig"><h2>In fünf Schritten zum Verkauf</h2><p class="lead">Sie wissen jederzeit, was gerade passiert und was als Nächstes ansteht.</p><a class="btn" href="/kontakt">Beratung vereinbaren</a></div><Ablauf schritte={verkauf} /></div></section>
+<Bewertungen />
+<section class="band weich"><div class="w zwei mitte"><figure class="portrait zeig"><Image src={elias} alt="Elias Schmitt, Inhaber von Immowin Immobilien" widths={[400, 700, 920]} sizes="(max-width:860px) 90vw, 460px" /></figure><div class="stapel zeig"><h2>Sie sprechen direkt mit dem Inhaber</h2><p class="lead">Elias Schmitt kennt den Markt zwischen Frankfurt und Hanau aus vielen Verkäufen. Er sagt Ihnen offen, welcher Preis realistisch ist, und ist auch nach Feierabend erreichbar.</p><a class="btn zweit" href="/ueber-uns">Mehr über uns</a></div></div></section>
+<section class="band"><div class="w zwei"><div class="stapel kleb zeig"><h2>Hier sind wir für Sie da</h2><p class="lead">Unser Büro ist im Frankfurter Taunusturm. Unterwegs sind wir im ganzen Rhein-Main-Gebiet.</p></div><ul class="orte zeig">{regionen.map((r) => <li><a href={`/immobilienmakler/${r.slug}`}>{r.name}<Icon n="pfeil" /></a></li>)}</ul></div></section>
+<section class="band weich"><div class="w zwei mitte"><div class="stapel zeig"><h2>Sie möchten kaufen?</h2><p class="lead">Lassen Sie sich als Suchkunde vormerken. Dann erfahren Sie von neuen Immobilien, bevor sie öffentlich angeboten werden.</p></div><div class="btns zeig"><a class="btn" href="/immobilie-kaufen">Suchprofil anlegen</a><a class="btn zweit" href="/kaufnebenkosten-rechner">Kaufnebenkosten berechnen</a></div></div></section>
+<Fragen fragen={fragen} />
+</Seite>

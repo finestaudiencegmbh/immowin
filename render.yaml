@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: immowin
+    runtime: node
+    region: frankfurt
+    plan: starter # Der kostenlose Plan sperrt den Mailversand per SMTP und schläft bei Inaktivität ein.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - { key: HOST, value: 0.0.0.0 }
+      - { key: SITE_LIVE, value: "false" } # Beim Livegang auf "true" stellen und neu bauen.
+      - { key: LEAD_AN, value: info@immowin-immobilien.de }
+      - { key: SMTP_PORT, value: "587" }
+      - { key: SMTP_HOST, sync: false }
+      - { key: SMTP_USER, sync: false }
+      - { key: SMTP_PASS, sync: false }

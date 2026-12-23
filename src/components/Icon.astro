@@ -1,0 +1,12 @@
+---
+const { n } = Astro.props;
+const d: Record<string, string> = {
+  wohnung: 'M6 29V4h20v25M3 29h26M11 9h3M18 9h3M11 14.500h3M18 14.500h3M11 20h3M18 20h3M14 29v-4h4v4',
+  haus: 'M4 15 16 5l12 10M7 13v16h18V13M13 29v-8h6v8',
+  mehrfamilienhaus: 'M3 29h26M5 29V12l8-6 8 6v17M21 15h6v14M10 14h2M15 14h2M10 19h2M15 19h2M11 29v-5h4v5',
+  grundstueck: 'M3 22 13 9l16 6-10 14zM13 9v6M10 6h6v4h-6z',
+  gewerbe: 'M4 29V13l8-5v5l8-5v5l8-5v21zM9 19h3M15 19h3M21 19h3M13 29v-5h6v5',
+  pfeil: 'M5 16h22M19 8l8 8-8 8',
+};
+---
+<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d={d[n]} /></svg>

@@ -1,0 +1,4 @@
+---
+const { schritte } = Astro.props as { schritte: { h: string; t: string }[] };
+---
+<ol class="ablauf">{schritte.map((s, i) => <li class="zeig"><span aria-hidden="true">{i + 1}</span><h3>{s.h}</h3><p>{s.t}</p></li>)}</ol>
