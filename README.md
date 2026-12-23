@@ -29,3 +29,7 @@ Ohne SMTP Zugang zeigt das Formular eine Fehlermeldung mit Telefonnummer.
 2. Impressum und Datenschutz rechtlich prüfen lassen.
 3. Domain verbinden, `SITE_LIVE` auf `true` setzen, neu bauen.
 4. `sitemap-index.xml` in der Google Search Console einreichen.
+
+## Vorschau zum Kommentieren
+
+`npm run build && node scripts/vorschau.mjs vorschau` baut alle Seiten in ein Dokument, das sich als Claude Artifact veröffentlichen lässt.
