@@ -1,0 +1,39 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+// Neue Fotos einfach in src/assets/kunden ablegen (Querformat 4:3), sie erscheinen automatisch.
+const bilder = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/kunden/*.{jpg,jpeg,png}', { eager: true })).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
+---
+<section class="kunden"><div class="w kunden-kopf"><h2 class="zeig">Zufriedene Käufer und Verkäufer</h2><div class="pfeile" role="group" aria-label="Slider steuern"><button type="button" data-kunden="-1" aria-label="Zurück"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8" /></svg></button><button type="button" data-kunden="0" aria-label="Anhalten"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="halt-zeichen" d="M12 9v14M20 9v14" /><path class="los-zeichen" d="M12 8l12 8-12 8z" /></svg></button><button type="button" data-kunden="1" aria-label="Weiter"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8" /></svg></button></div></div>
+<div class="band-lauf" tabindex="0" role="group" aria-label="Fotos mit Kunden von Immowin">{[0, 1].map((satz) => bilder.map((b) => <figure aria-hidden={satz ? 'true' : undefined}><Image src={b} alt={satz ? '' : 'Elias Schmitt mit Käufern und Verkäufern'} widths={[440, 760, 1080]} sizes="(max-width:800px) 74vw, 440px" draggable="false" /></figure>))}</div></section>
+<script>
+const lauf = document.querySelector<HTMLElement>('.band-lauf')!, schalter = document.querySelector<HTMLButtonElement>('[data-kunden="0"]')!;
+const bilder = [...lauf.children] as HTMLElement[];
+let ort = 0, zuletzt = 0, maus = false, warten = 0, gestoppt = matchMedia('(prefers-reduced-motion: reduce)').matches, sichtbar = false, laeuft = false;
+// Der zweite Bildersatz ist eine Kopie. Eine Satzbreite weiter sieht alles gleich aus, so läuft der Slider endlos.
+const satz = () => bilder[bilder.length / 2].offsetLeft - bilder[0].offsetLeft;
+const gross = () => lauf.querySelector('.gross-bild');
+const steht = () => gestoppt || maus || !!gross() || performance.now() < warten;
+const takt = (t: number) => {
+  laeuft = sichtbar; if (!sichtbar) return;
+  const dt = Math.min(50, t - zuletzt); zuletzt = t;
+  if (steht()) ort = lauf.scrollLeft;
+  else { ort += dt * 0.045; const s = satz(); if (s > 0 && ort >= s) ort -= s; lauf.scrollLeft = ort; }
+  requestAnimationFrame(takt);
+};
+const pause = (ms: number) => { warten = Math.max(warten, performance.now() + ms); };
+const zeige = () => { schalter.classList.toggle('aus', gestoppt); schalter.setAttribute('aria-label', gestoppt ? 'Weiterlaufen lassen' : 'Anhalten'); };
+lauf.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') maus = true; });
+lauf.addEventListener('pointerleave', () => { maus = false; });
+for (const n of ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown']) lauf.addEventListener(n, () => pause(2500), { passive: true });
+lauf.addEventListener('scroll', () => { const s = satz(); if (steht() && s > 0) { if (lauf.scrollLeft >= s + 2) lauf.scrollLeft -= s; else if (lauf.scrollLeft <= 0) lauf.scrollLeft = s; } }, { passive: true });
+lauf.addEventListener('click', (e) => { const f = (e.target as HTMLElement).closest('figure'), alt = gross(); alt?.classList.remove('gross-bild'); if (f && f !== alt) f.classList.add('gross-bild'); });
+document.addEventListener('click', (e) => { if (!lauf.contains(e.target as Node)) gross()?.classList.remove('gross-bild'); });
+document.querySelectorAll<HTMLButtonElement>('[data-kunden]').forEach((k) => k.addEventListener('click', () => {
+  const r = Number(k.dataset.kunden); if (!r) { gestoppt = !gestoppt; return zeige(); }
+  pause(3500); const s = satz(); if (r < 0 && lauf.scrollLeft < bilder[1].offsetLeft) lauf.scrollLeft += s;
+  requestAnimationFrame(() => lauf.scrollBy({ left: r * (bilder[1].offsetLeft - bilder[0].offsetLeft), behavior: 'smooth' }));
+}));
+new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar && !laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(takt); } }).observe(lauf);
+zeige();
+</script>

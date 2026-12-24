@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
-import Hero from '../components/Hero.astro'; import Buehne from '../components/Buehne.astro'; import Icon from '../components/Icon.astro'; import Objekte from '../components/Objekte.astro'; import Ablauf from '../components/Ablauf.astro'; import Bewertungen from '../components/Bewertungen.astro'; import Fragen from '../components/Fragen.astro';
+import Hero from '../components/Hero.astro'; import Kunden from '../components/Kunden.astro'; import Buehne from '../components/Buehne.astro'; import Icon from '../components/Icon.astro'; import Objekte from '../components/Objekte.astro'; import Ablauf from '../components/Ablauf.astro'; import Bewertungen from '../components/Bewertungen.astro'; import Fragen from '../components/Fragen.astro';
 import { bild, objekte } from '../data/objekte'; import { regionen } from '../data/regionen'; import { verkauf } from '../data/ablauf';
 import elias from '../assets/team/elias-schmitt.jpg'; import susanne from '../assets/team/susanne-degenhardt.jpg';
 const fragen = [
@@ -13,6 +13,7 @@ const fragen = [
 ---
 <Seite titel="Immobilienmakler Frankfurt und Rhein-Main | Immowin Immobilien" beschreibung="Immobilie verkaufen in Frankfurt, Hanau und Rhein-Main: Über 250 vermittelte Immobilien, Büro im Taunusturm und kostenlose Bewertung durch Immowin Immobilien." fragen={fragen}>
 <Hero />
+<Kunden />
 <Buehne />
 <section class="band aussage"><div class="w"><p>Über 250 Immobilien in Frankfurt und Rhein-Main haben mit uns einen neuen Eigentümer gefunden. In der Regel dauert die Suche 4 bis 6 Wochen. Vom ersten Anruf bis zur Schlüsselübergabe haben Sie einen festen Ansprechpartner.</p></div></section>
 <section class="band" style="padding-top:0"><div class="w"><div class="kopf zeig"><h2>Hier geht beim Privatverkauf Geld verloren</h2></div><div class="karten">
