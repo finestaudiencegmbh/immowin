@@ -28,7 +28,7 @@ const fragen = [
 <section class="schritt"><h2 tabindex="-1">Wie erreichen wir Sie?</h2><p>Wir werten Ihre Angaben aus und besprechen das Ergebnis mit Ihnen.</p><div class="felder"><div class="feld voll"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" maxlength="100"></div><div class="feld"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" required autocomplete="tel" maxlength="40"></div><div class="feld"><label for="email">E-Mail</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="150"></div></div><p class="klein">Wir verwenden Ihre Angaben, um Ihre Immobilie einzuschätzen und Sie dazu zu kontaktieren. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p></section>
 <div class="falle" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="fehler" role="alert"></p>
 <div class="steuer"><button type="button" class="btn zweit" id="zurueck" hidden>Zurück</button><button class="btn" id="weiter">Bewertung anfordern</button></div></form></div></div></section>
-<Fragen fragen={fragen} titel="Fragen zur Bewertung" />
+<Fragen fragen={fragen} titel="Fragen zur Bewertung" text="So kommt der Wert Ihrer Immobilie zustande." />
 </Seite>
 <script>
 const form = document.querySelector<HTMLFormElement>('#bewertung')!, schritte = [...form.querySelectorAll<HTMLElement>('.schritt')];

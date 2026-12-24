@@ -1,4 +1,4 @@
 ---
-const { fragen, titel = 'Häufige Fragen' } = Astro.props as { fragen: { f: string; a: string }[]; titel?: string };
+const { fragen, titel = 'Häufige Fragen', text = 'Die wichtigsten Antworten zu Bewertung, Kosten und Verkauf.' } = Astro.props as { fragen: { f: string; a: string }[]; titel?: string; text?: string };
 ---
-<section class="band"><div class="w zwei"><h2 class="kleb zeig">{titel}</h2><div class="fragen zeig">{fragen.map((q) => <details name="fragen"><summary>{q.f}</summary><p>{q.a}</p></details>)}</div></div></section>
+<section class="band"><div class="w"><div class="ablauf-kopf fragen-kopf zeig"><h2>{titel}</h2><p class="lead">{text}</p></div><div class="fragen zeig">{fragen.map((q) => <details name="fragen"><summary>{q.f}</summary><p>{q.a}</p></details>)}</div></div></section>
