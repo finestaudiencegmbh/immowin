@@ -1,7 +1,8 @@
 ---
 import Seite from '../layouts/Seite.astro';
-import Hero from '../components/Hero.astro'; import Karten from '../components/Karten.astro'; import Kunden from '../components/Kunden.astro'; import Buehne from '../components/Buehne.astro'; import Fotoslider from '../components/Fotoslider.astro'; import Ablauf from '../components/Ablauf.astro'; import Bewertungen from '../components/Bewertungen.astro'; import Fragen from '../components/Fragen.astro';
-import { bild, objekte } from '../data/objekte'; import { regionen } from '../data/regionen'; import { verkauf } from '../data/ablauf';
+import Hero from '../components/Hero.astro'; import Karten from '../components/Karten.astro'; import Kunden from '../components/Kunden.astro'; import Buehne from '../components/Buehne.astro'; import Regionen from '../components/Regionen.astro';
+import Fotoslider from '../components/Fotoslider.astro'; import Ablauf from '../components/Ablauf.astro'; import Bewertungen from '../components/Bewertungen.astro'; import Fragen from '../components/Fragen.astro';
+import { bild, objekte } from '../data/objekte'; import { verkauf } from '../data/ablauf';
 import Team from '../components/Team.astro';
 const fragen = [
   { f: 'Was kostet die Bewertung meiner Immobilie?', a: 'Nichts. Die Bewertung und das erste Beratungsgespräch sind für Verkäufer kostenlos und unverbindlich.' },
@@ -16,11 +17,11 @@ const fragen = [
 <Buehne />
 <section class="aussage"><div class="aussage-halt"><div class="w"><p>Über 250 Immobilien in Frankfurt und Rhein-Main haben mit uns einen neuen Eigentümer gefunden. In der Regel dauert die Suche 4 bis 6 Wochen. Vom ersten Anruf bis zur Schlüsselübergabe haben Sie einen festen Ansprechpartner.</p></div></div></section>
 <Karten />
-<section class="vermittelt"><div class="w kunden-kopf"><h2 class="zeig">Von uns vermittelt</h2></div><Fotoslider fotos={objekte.slice(0, 9).map((o) => ({ src: bild(o.datei), datei: `objekte/${o.datei}.jpg`, alt: `${o.art} in ${o.ort}`, titel: o.art, ort: o.ort }))} name="Vermittelte Immobilien" richtung={-1}><a class="mehr" href="/referenzen">Alle Referenzen</a></Fotoslider></section>
+<section class="vermittelt"><div class="w kunden-kopf"><h2 class="zeig">Von uns vermittelt</h2></div><Fotoslider fotos={objekte.slice(0, 9).map((o) => ({ src: bild(o.datei), datei: `objekte/${o.datei}.jpg`, alt: `${o.art} in ${o.ort}`, titel: o.art, ort: o.ort }))} name="Vermittelte Immobilien"><a class="mehr" href="/referenzen">Alle Referenzen</a></Fotoslider></section>
 <section class="band" style="padding-top:0"><div class="w"><div class="ablauf-kopf zeig"><h2>In fünf Schritten verkauft</h2><p class="lead">Sie wissen jederzeit, was gerade passiert und was als Nächstes kommt.</p></div><Ablauf schritte={verkauf}><a class="btn" href="/kontakt">Beratung vereinbaren</a></Ablauf></div></section>
 <Bewertungen />
 <section class="band team-band"><div class="w"><div class="ablauf-kopf zeig"><h2>Unsere Adresse ist der Taunusturm</h2><p class="lead">Mitten im Frankfurter Bankenviertel planen wir Ihren Verkauf. Wir kennen den Markt zwischen Frankfurt und Hanau, wir sagen offen, welcher Preis erreichbar ist, und wir verhandeln, bis das Ergebnis stimmt.</p><a class="mehr" href="/ueber-uns">Das ist Immowin</a></div><Team /></div></section>
-<section class="band" style="padding-top:0"><div class="w"><p class="lead zeig" style="margin-bottom:28px">In diesen Regionen verkaufen wir.</p><ul class="orte zeig">{regionen.map((r) => <li><a href={`/immobilienmakler/${r.slug}`}>{r.name}</a></li>)}</ul></div></section>
+<Regionen />
 <section class="band farbe"><div class="w"><div class="ablauf-kopf zeig"><h2>Sie möchten kaufen?</h2><p class="lead">Lassen Sie sich vormerken. Dann erfahren Sie von neuen Immobilien, bevor sie öffentlich angeboten werden.</p><a class="btn hell" href="/immobilie-kaufen">Suchprofil anlegen</a></div></div></section>
 <Fragen fragen={fragen} />
 </Seite>

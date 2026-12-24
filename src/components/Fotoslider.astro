@@ -5,19 +5,19 @@ import sharp from 'sharp';
 import Icon from './Icon.astro';
 // datei: Pfad unter src/assets. titel und ort erscheinen, wenn gesetzt, unten im Foto.
 interface Foto { src: ImageMetadata; datei: string; alt: string; titel?: string; ort?: string }
-const { fotos, name, richtung = 1 } = Astro.props as { fotos: Foto[]; name: string; richtung?: 1 | -1 };
+const { fotos, name } = Astro.props as { fotos: Foto[]; name: string };
 // Der Schatten nimmt die Farben des Fotos auf: eine winzige, hochgezogene Kopie kostet beim Bewegen keine Leistung.
 const karten = await Promise.all(fotos.map(async (f) => {
   const klein = await sharp(`src/assets/${f.datei}`).resize(12, 9, { fit: 'fill' }).blur(1.2).modulate({ saturation: 1.4, brightness: 0.95 }).png().toBuffer();
   return { ...f, farbe: `url(data:image/png;base64,${klein.toString('base64')})` };
 }));
 ---
-<div class="fotoslider" data-richtung={richtung}><div class="band-lauf" tabindex="0" role="group" aria-label={name}><div class="band-zug">{[0, 1].map((satz) => karten.map((k) => <figure aria-hidden={satz ? 'true' : undefined}><div class="karte" style={{ '--farbe': k.farbe }}><div><Image src={k.src} alt={satz ? '' : k.alt} widths={[440, 760, 1080]} sizes="(max-width:800px) 78vw, 460px" draggable="false" />{k.titel && <figcaption><b>{k.titel}</b><span>{k.ort}</span></figcaption>}</div></div></figure>))}</div></div><div class="w slider-fuss"><div class="pfeile" role="group" aria-label={`${name}, blättern`}><button type="button" data-schritt="-1" aria-label="Zurück"><Icon n="winkel" /></button><button type="button" data-schritt="1" aria-label="Weiter"><Icon n="winkel" /></button></div><slot /></div></div>
+<div class="fotoslider"><div class="band-lauf" tabindex="0" role="group" aria-label={name}><div class="band-zug">{[0, 1].map((satz) => karten.map((k) => <figure aria-hidden={satz ? 'true' : undefined}><div class="karte" style={{ '--farbe': k.farbe }}><div><Image src={k.src} alt={satz ? '' : k.alt} widths={[440, 760, 1080]} sizes="(max-width:800px) 78vw, 460px" draggable="false" />{k.titel && <figcaption><b>{k.titel}</b><span>{k.ort}</span></figcaption>}</div></div></figure>))}</div></div><div class="w slider-fuss"><div class="pfeile" role="group" aria-label={`${name}, blättern`}><button type="button" data-schritt="-1" aria-label="Zurück"><Icon n="winkel" /></button><button type="button" data-schritt="1" aria-label="Weiter"><Icon n="winkel" /></button></div><slot /></div></div>
 <script>
 // Der Zug bewegt sich per transform auf der Grafikkarte. Alle Eingaben ändern nur Ort und Tempo, eine einzige Schleife zeichnet.
 document.querySelectorAll<HTMLElement>('.fotoslider').forEach((slider) => {
 const lauf = slider.querySelector<HTMLElement>('.band-lauf')!, zug = lauf.querySelector<HTMLElement>('.band-zug')!;
-const bilder = [...zug.children] as HTMLElement[], TEMPO = 0.045 * Number(slider.dataset.richtung);
+const bilder = [...zug.children] as HTMLElement[], TEMPO = 0.045;
 let ort = 0, tempo = 0, fenster = 0, rest = 0, satz = 0, breite = 0, zuletzt = 0, warten = 0, laeuft = false, sichtbar = false, maus = false;
 const gestoppt = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let griff: { id: number; x: number; t: number; zieht: boolean } | null = null, gezogen = false;

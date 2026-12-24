@@ -16,4 +16,8 @@ const marken = [
 <div class="szene" data-von=".59" data-bis=".77"><h2>Der Grundriss</h2><p class="lead">Licht, Schnitt und Aussicht verkaufen eine Immobilie. Wir zeigen Käufern, wie es sich darin lebt.</p></div>
 <div class="szene finale" data-von=".84" data-bis="1"><h2>Alles zusammen ergibt Ihren Preis.</h2><div class="btns"><a class="btn hell" href="/immobilienbewertung">Bewertung starten</a></div></div>
 </div></section>
-<script>import '../lib/buehne';</script>
+<script>
+// Beide Szenen in einem Skript, damit three nur einmal geladen wird.
+import '../lib/buehne';
+import '../lib/regionenkarte';
+</script>
