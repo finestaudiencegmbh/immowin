@@ -61,7 +61,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll('.zeig').forEach((el) => io.observe(el));
 document.querySelectorAll<HTMLElement>('.aussage p').forEach((p) => {
   const worte = p.textContent!.trim().split(/\s+/).map((w) => { const s = document.createElement('span'); s.textContent = w; return s; }); p.replaceChildren(...worte.flatMap((s) => [s, ' ']));
-  const setze = () => { const r = p.getBoundingClientRect(), t = (innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.3); worte.forEach((w, i) => w.classList.toggle('an', t > i / worte.length)); };
+  const setze = () => { const r = p.closest('.aussage')!.getBoundingClientRect(), t = (innerHeight * 0.35 - r.top) / (r.height - innerHeight * 1.05); worte.forEach((w, i) => w.classList.toggle('an', t > i / worte.length)); };
   addEventListener('scroll', setze, { passive: true }); setze();
 });
 document.querySelectorAll<HTMLElement>('.film').forEach((film) => {
