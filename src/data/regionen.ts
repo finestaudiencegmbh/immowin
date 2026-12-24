@@ -1,7 +1,7 @@
 import type { Region } from './objekte';
 export interface RegionSeite {
   slug: Region; name: string; in: string; titel: string; beschreibung: string; bild: string; intro: string;
-  abschnitte: { h: string; t: string }[]; fragen: { f: string; a: string }[]; orte: string[];
+  abschnitte: { icon: string; h: string; t: string }[]; fragen: { f: string; a: string }[]; orte: string[];
 }
 export const regionen: RegionSeite[] = [
   {
@@ -11,9 +11,9 @@ export const regionen: RegionSeite[] = [
     bild: 'wohnung-frankfurt-sachsenhausen',
     intro: 'Unser Büro liegt im Taunusturm, mitten in der Stadt. Von hier aus verkaufen wir Wohnungen und Häuser in ganz Frankfurt, zum Beispiel in Sachsenhausen und am Dornbusch.',
     abschnitte: [
-      { h: 'Der Stadtteil entscheidet über den Preis', t: 'In Frankfurt liegen zwischen zwei Straßen manchmal Welten. Lärm, Schnitt, Etage, Balkon und die Anbindung an U-Bahn und S-Bahn wirken direkt auf den Preis. Ein Durchschnittswert für die ganze Stadt hilft Ihnen deshalb wenig. Wir sehen uns Ihre Immobilie vor Ort an und vergleichen sie mit dem, was in der direkten Umgebung verkauft wird.' },
-      { h: 'Eigentumswohnungen brauchen vollständige Unterlagen', t: 'Käufer und Banken wollen die Teilungserklärung, die Protokolle der letzten Eigentümerversammlungen, den Wirtschaftsplan und den Stand der Rücklage sehen. Fehlt etwas, verzögert sich die Finanzierung. Wir besorgen die Unterlagen bei der Hausverwaltung und prüfen sie, bevor die Wohnung online geht.' },
-      { h: 'Vermietete Wohnung verkaufen', t: 'Eine vermietete Wohnung spricht vor allem Kapitalanleger an. Hier zählen Miete, Mietvertrag und Zustand des Hauses mehr als die Einrichtung. Wir bereiten die Zahlen so auf, dass ein Anleger schnell entscheiden kann, und stimmen Besichtigungen mit den Mietern ab.' },
+      { icon: 'ort', h: 'Der Stadtteil entscheidet über den Preis', t: 'In Frankfurt liegen zwischen zwei Straßen manchmal Welten. Lärm, Schnitt, Etage, Balkon und die Anbindung an U-Bahn und S-Bahn wirken direkt auf den Preis. Ein Durchschnittswert für die ganze Stadt hilft Ihnen deshalb wenig. Wir sehen uns Ihre Immobilie vor Ort an und vergleichen sie mit dem, was in der direkten Umgebung verkauft wird.' },
+      { icon: 'akte', h: 'Eigentumswohnungen brauchen vollständige Unterlagen', t: 'Käufer und Banken wollen die Teilungserklärung, die Protokolle der letzten Eigentümerversammlungen, den Wirtschaftsplan und den Stand der Rücklage sehen. Fehlt etwas, verzögert sich die Finanzierung. Wir besorgen die Unterlagen bei der Hausverwaltung und prüfen sie, bevor die Wohnung online geht.' },
+      { icon: 'schluessel', h: 'Vermietete Wohnung verkaufen', t: 'Eine vermietete Wohnung spricht vor allem Kapitalanleger an. Hier zählen Miete, Mietvertrag und Zustand des Hauses mehr als die Einrichtung. Wir bereiten die Zahlen so auf, dass ein Anleger schnell entscheiden kann, und stimmen Besichtigungen mit den Mietern ab.' },
     ],
     fragen: [
       { f: 'Verkaufen Sie in allen Frankfurter Stadtteilen?', a: 'Ja. Wir vermitteln Wohnungen, Häuser und Mehrfamilienhäuser im gesamten Stadtgebiet und im Umland.' },
@@ -28,9 +28,9 @@ export const regionen: RegionSeite[] = [
     bild: 'stadtvilla-hanau-steinheim',
     intro: 'Hanau ist neben Frankfurt der Schwerpunkt unserer Arbeit. Wir haben hier von der Neubauwohnung bis zur Stilvilla sehr unterschiedliche Immobilien vermittelt.',
     abschnitte: [
-      { h: 'Villa oder Neubau: Jede Immobilie braucht ihre eigenen Käufer', t: 'Eine Stadtvilla in Steinheim spricht andere Menschen an als eine moderne Etagenwohnung in der Innenstadt. Wir legen zuerst fest, wer Ihre Immobilie kaufen soll. Danach richten sich Bilder, Text, Preis und die Kanäle, auf denen wir werben.' },
-      { h: 'Hanau zieht Käufer aus Frankfurt an', t: 'Viele Familien und Paare suchen mehr Platz und wollen trotzdem schnell in Frankfurt sein. Genau diese Suchenden sprechen wir gezielt an. Unser Büro in der Frankfurter Innenstadt hilft dabei.' },
-      { h: 'Häuser aus den Nachkriegsjahrzehnten richtig bewerten', t: 'Bei älteren Häusern fragen Käufer zuerst nach Heizung, Dach, Fenstern und Dämmung. Wer die Antworten parat hat, verhandelt besser. Wir gehen das Haus mit Ihnen durch und ordnen ein, welche Arbeiten sich vor dem Verkauf lohnen und welche Sie sich sparen können.' },
+      { icon: 'haus', h: 'Villa oder Neubau: Jede Immobilie braucht ihre eigenen Käufer', t: 'Eine Stadtvilla in Steinheim spricht andere Menschen an als eine moderne Etagenwohnung in der Innenstadt. Wir legen zuerst fest, wer Ihre Immobilie kaufen soll. Danach richten sich Bilder, Text, Preis und die Kanäle, auf denen wir werben.' },
+      { icon: 'menschen', h: 'Hanau zieht Käufer aus Frankfurt an', t: 'Viele Familien und Paare suchen mehr Platz und wollen trotzdem schnell in Frankfurt sein. Genau diese Suchenden sprechen wir gezielt an. Unser Büro in der Frankfurter Innenstadt hilft dabei.' },
+      { icon: 'analyse', h: 'Häuser aus den Nachkriegsjahrzehnten richtig bewerten', t: 'Bei älteren Häusern fragen Käufer zuerst nach Heizung, Dach, Fenstern und Dämmung. Wer die Antworten parat hat, verhandelt besser. Wir gehen das Haus mit Ihnen durch und ordnen ein, welche Arbeiten sich vor dem Verkauf lohnen und welche Sie sich sparen können.' },
     ],
     fragen: [
       { f: 'Sind Sie auch in den Hanauer Stadtteilen tätig?', a: 'Ja, zum Beispiel in Steinheim, Großauheim, Klein-Auheim, Mittelbuchen, Kesselstadt und Wolfgang.' },
@@ -45,9 +45,9 @@ export const regionen: RegionSeite[] = [
     bild: 'altbauwohnung-offenbach',
     intro: 'Offenbach hat schöne Altbauten, gewachsene Viertel und eine direkte Verbindung nach Frankfurt. Wir zeigen Käufern, was Ihre Immobilie ausmacht, und verkaufen sie zu einem Preis, der dazu passt.',
     abschnitte: [
-      { h: 'Altbau verkaufen heißt Fragen beantworten', t: 'Hohe Decken und Stuck begeistern bei der Besichtigung. Danach kommen die Fragen zu Leitungen, Feuchtigkeit, Heizung und Rücklage. Wir klären diese Punkte vorher und nehmen sie offen ins Exposé auf. Das schafft Vertrauen und beugt späteren Preisverhandlungen vor.' },
-      { h: 'Eigennutzer und Anleger gleichzeitig ansprechen', t: 'In Offenbach suchen Menschen eine Wohnung zum Selbstbezug, andere suchen eine Geldanlage. Je nach Zustand und Mietverhältnis passt die eine oder die andere Gruppe besser. Wir richten die Vermarktung danach aus.' },
-      { h: 'Bilder, die den ersten Klick gewinnen', t: 'Auf den Portalen entscheidet das erste Foto. Wir lassen Ihre Immobilie professionell fotografieren und schreiben ein Exposé, das die wichtigen Fragen gleich beantwortet.' },
+      { icon: 'wohnung', h: 'Altbau verkaufen heißt Fragen beantworten', t: 'Hohe Decken und Stuck begeistern bei der Besichtigung. Danach kommen die Fragen zu Leitungen, Feuchtigkeit, Heizung und Rücklage. Wir klären diese Punkte vorher und nehmen sie offen ins Exposé auf. Das schafft Vertrauen und beugt späteren Preisverhandlungen vor.' },
+      { icon: 'menschen', h: 'Eigennutzer und Anleger gleichzeitig ansprechen', t: 'In Offenbach suchen Menschen eine Wohnung zum Selbstbezug, andere suchen eine Geldanlage. Je nach Zustand und Mietverhältnis passt die eine oder die andere Gruppe besser. Wir richten die Vermarktung danach aus.' },
+      { icon: 'kamera', h: 'Bilder, die den ersten Klick gewinnen', t: 'Auf den Portalen entscheidet das erste Foto. Wir lassen Ihre Immobilie professionell fotografieren und schreiben ein Exposé, das die wichtigen Fragen gleich beantwortet.' },
     ],
     fragen: [
       { f: 'Kann ich eine vermietete Wohnung in Offenbach verkaufen?', a: 'Ja. Das Mietverhältnis geht dabei auf den Käufer über. Wir bereiten Mietvertrag und Abrechnungen auf und sprechen gezielt Kapitalanleger an.' },
@@ -62,9 +62,9 @@ export const regionen: RegionSeite[] = [
     bild: 'altbauwohnung-offenbach',
     intro: 'Wiesbaden steht für prächtige Altbauten, ruhige Villenlagen und die Nähe zum Rhein. Wir verkaufen Ihre Immobilie hier mit derselben Sorgfalt wie in Frankfurt.',
     abschnitte: [
-      { h: 'Historische Häuser richtig einordnen', t: 'Viele Wiesbadener Häuser stammen aus der Zeit um 1900. Stuck, hohe Räume und alte Fassaden begeistern Käufer. Steht das Haus unter Denkmalschutz, wollen sie wissen, was sie verändern dürfen und welche Steuervorteile möglich sind. Wir klären den Schutzstatus, bevor wir mit dem Verkauf starten.' },
-      { h: 'Von der Innenstadt bis in die Vororte', t: 'Eine Wohnung im Rheingauviertel hat andere Käufer als ein Haus in Sonnenberg oder Bierstadt. Wir schauen uns Lage, Straße und Zustand vor Ort an und leiten daraus Preis und Zielgruppe ab.' },
-      { h: 'Käufer aus dem ganzen Rhein-Main-Gebiet', t: 'Wer in Frankfurt oder Mainz arbeitet, sucht oft auch in Wiesbaden. Von unserem Büro in Frankfurt aus sprechen wir diese Menschen gezielt an und prüfen ihre Finanzierung vor der Besichtigung.' },
+      { icon: 'haus', h: 'Historische Häuser richtig einordnen', t: 'Viele Wiesbadener Häuser stammen aus der Zeit um 1900. Stuck, hohe Räume und alte Fassaden begeistern Käufer. Steht das Haus unter Denkmalschutz, wollen sie wissen, was sie verändern dürfen und welche Steuervorteile möglich sind. Wir klären den Schutzstatus, bevor wir mit dem Verkauf starten.' },
+      { icon: 'ort', h: 'Von der Innenstadt bis in die Vororte', t: 'Eine Wohnung im Rheingauviertel hat andere Käufer als ein Haus in Sonnenberg oder Bierstadt. Wir schauen uns Lage, Straße und Zustand vor Ort an und leiten daraus Preis und Zielgruppe ab.' },
+      { icon: 'geprueft', h: 'Käufer aus dem ganzen Rhein-Main-Gebiet', t: 'Wer in Frankfurt oder Mainz arbeitet, sucht oft auch in Wiesbaden. Von unserem Büro in Frankfurt aus sprechen wir diese Menschen gezielt an und prüfen ihre Finanzierung vor der Besichtigung.' },
     ],
     fragen: [
       { f: 'Kommen Sie für die Bewertung nach Wiesbaden?', a: 'Ja. Wir sehen uns Ihre Immobilie vor Ort an. Die Bewertung ist kostenlos und unverbindlich.' },
@@ -79,9 +79,9 @@ export const regionen: RegionSeite[] = [
     bild: 'mehrfamilienhaus-langenselbold',
     intro: 'Von Maintal bis Langenselbold vermitteln wir Reihenhäuser, Einfamilienhäuser und Mehrfamilienhäuser. Kurze Wege und feste Ansprechpartner gehören dazu.',
     abschnitte: [
-      { h: 'Mehrfamilienhaus verkaufen', t: 'Beim Mehrfamilienhaus rechnet der Käufer. Er schaut auf Mieteinnahmen, Instandhaltung und Entwicklungsmöglichkeiten. Wir erstellen eine klare Übersicht aller Einheiten und prüfen, ob der Verkauf im Ganzen oder eine andere Lösung für Sie besser passt.' },
-      { h: 'Diskret verkaufen, wenn die Nachbarn sich kennen', t: 'In kleineren Orten spricht sich ein Verkauf schnell herum. Auf Wunsch gehen wir zuerst auf vorgemerkte Suchkunden zu, bevor Ihre Immobilie öffentlich erscheint.' },
-      { h: 'Geerbtes Haus verkaufen', t: 'Nach einem Erbfall müssen oft mehrere Menschen gemeinsam entscheiden. Wir erklären allen Beteiligten den Wert, die nötigen Unterlagen und den Ablauf. Bei Steuer- und Rechtsfragen arbeiten Sie parallel mit Ihrem Steuerberater oder Notar.' },
+      { icon: 'mehrfamilienhaus', h: 'Mehrfamilienhaus verkaufen', t: 'Beim Mehrfamilienhaus rechnet der Käufer. Er schaut auf Mieteinnahmen, Instandhaltung und Entwicklungsmöglichkeiten. Wir erstellen eine klare Übersicht aller Einheiten und prüfen, ob der Verkauf im Ganzen oder eine andere Lösung für Sie besser passt.' },
+      { icon: 'sprechen', h: 'Diskret verkaufen, wenn die Nachbarn sich kennen', t: 'In kleineren Orten spricht sich ein Verkauf schnell herum. Auf Wunsch gehen wir zuerst auf vorgemerkte Suchkunden zu, bevor Ihre Immobilie öffentlich erscheint.' },
+      { icon: 'menschen', h: 'Geerbtes Haus verkaufen', t: 'Nach einem Erbfall müssen oft mehrere Menschen gemeinsam entscheiden. Wir erklären allen Beteiligten den Wert, die nötigen Unterlagen und den Ablauf. Bei Steuer- und Rechtsfragen arbeiten Sie parallel mit Ihrem Steuerberater oder Notar.' },
     ],
     fragen: [
       { f: 'Welche Unterlagen brauche ich für den Hausverkauf?', a: 'Vor allem Grundbuchauszug, Flurkarte, Bauunterlagen, Wohnflächenberechnung und Energieausweis. Was fehlt, beschaffen wir für Sie.' },
@@ -96,9 +96,9 @@ export const regionen: RegionSeite[] = [
     bild: 'reihenmittelhaus-dreieich',
     intro: 'Dreieich, Neu-Isenburg und Rodgau sind bei Familien und Berufspendlern gefragt. Wir haben in allen drei Städten Immobilien vermittelt und kennen die Fragen der Käufer.',
     abschnitte: [
-      { h: 'Reihenhäuser sind besonders vergleichbar', t: 'Stehen in einer Straße mehrere ähnliche Häuser, vergleicht der Käufer jedes Detail. Ausbau, Garten, Garage und Energieverbrauch machen dann den Unterschied. Wir arbeiten heraus, was Ihr Haus mitbringt, und begründen den Preis mit nachvollziehbaren Zahlen.' },
-      { h: 'Verkauf und Umzug aufeinander abstimmen', t: 'Viele Eigentümer verkaufen, weil sie sich vergrößern oder verkleinern möchten. Dann muss der Zeitplan stimmen. Wir planen Übergabe und Zahlung so, dass Sie nicht unter Druck geraten, und unterstützen Sie auf Wunsch bei der Suche nach der nächsten Immobilie.' },
-      { h: 'Nur Besichtigungen mit geprüften Interessenten', t: 'Sie möchten nicht jedes Wochenende Fremde durch Ihr Haus führen. Wir sprechen vorher mit den Interessenten und prüfen ihre Finanzierung. So kommen weniger Menschen, dafür die richtigen.' },
+      { icon: 'analyse', h: 'Reihenhäuser sind besonders vergleichbar', t: 'Stehen in einer Straße mehrere ähnliche Häuser, vergleicht der Käufer jedes Detail. Ausbau, Garten, Garage und Energieverbrauch machen dann den Unterschied. Wir arbeiten heraus, was Ihr Haus mitbringt, und begründen den Preis mit nachvollziehbaren Zahlen.' },
+      { icon: 'uhr', h: 'Verkauf und Umzug aufeinander abstimmen', t: 'Viele Eigentümer verkaufen, weil sie sich vergrößern oder verkleinern möchten. Dann muss der Zeitplan stimmen. Wir planen Übergabe und Zahlung so, dass Sie nicht unter Druck geraten, und unterstützen Sie auf Wunsch bei der Suche nach der nächsten Immobilie.' },
+      { icon: 'geprueft', h: 'Nur Besichtigungen mit geprüften Interessenten', t: 'Sie möchten nicht jedes Wochenende Fremde durch Ihr Haus führen. Wir sprechen vorher mit den Interessenten und prüfen ihre Finanzierung. So kommen weniger Menschen, dafür die richtigen.' },
     ],
     fragen: [
       { f: 'Wie lange dauert der Verkauf eines Reihenhauses?', a: 'In der Regel finden wir innerhalb von 4 bis 6 Wochen einen Käufer. Danach folgen Notartermin, Kaufpreiszahlung und Übergabe.' },

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets'; import Icon from './Icon.astro';
 import type { ImageMetadata } from 'astro';
-const { titel, bild, punkte } = Astro.props as { titel: string; bild: ImageMetadata; punkte: { icon: string; h: string; t: string }[] };
+const { titel, text, bild, punkte } = Astro.props as { titel: string; text?: string; bild: ImageMetadata; punkte: { icon: string; h: string; t: string }[] };
 ---
-<section class="gb"><div class="gb-bild"><Image src={bild} alt="" widths={[900, 1600, 2400]} sizes="100vw" loading="lazy" /></div><div class="w zwei"><h2 class="kleb zeig">{titel}</h2><ul>{punkte.map((p) => <li class="zeig"><span class="gb-icon"><Icon n={p.icon} /></span><div><h3>{p.h}</h3><p>{p.t}</p></div></li>)}</ul></div></section>
+<section class="gb"><div class="gb-bild"><Image src={bild} alt="" widths={[900, 1600, 2400]} sizes="100vw" loading="lazy" /></div><div class="w zwei"><div class="stapel kleb zeig"><h2>{titel}</h2>{text && <p class="lead">{text}</p>}</div><ul>{punkte.map((p) => <li class="zeig"><span class="gb-icon"><Icon n={p.icon} /></span><div><h3>{p.h}</h3><p>{p.t}</p></div></li>)}</ul></div></section>
