@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+// Große Antwortkacheln. Ein Klick beantwortet die Frage und führt weiter.
+interface Option { wert: string; icon?: string; art?: string; zusatz?: string; stufe?: number }
+const { name, titel, optionen, pflicht = false } = Astro.props as { name: string; titel: string; optionen: Option[]; pflicht?: boolean };
+---
+<fieldset class="gruppe"><legend class="skip">{titel}</legend><div class:list={['wahl', { schlicht: !optionen[0].icon }]}>{optionen.map((o, i) => <label><input type="radio" name={name} value={o.wert} data-art={o.art} required={pflicht && i === 0}>{o.icon && <Icon n={o.icon} />}<span>{o.wert}{o.zusatz && <small>{o.zusatz}</small>}</span>{o.stufe && <i class="stufen" aria-hidden="true">{[1, 2, 3, 4].map((n) => <u class:list={{ voll: n <= o.stufe! }}></u>)}</i>}</label>)}</div></fieldset>

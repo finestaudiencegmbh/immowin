@@ -1,0 +1,9 @@
+---
+const { p, frage = 'Wie erreichen wir Sie?', text, zweck, hinweis } = Astro.props;
+---
+<section class="schritt" data-kontakt><div><h2 tabindex="-1">{frage}</h2><p>{text}</p></div><div class="felder">
+<div class="feld voll"><label for={`${p}-name`}>Name</label><input id={`${p}-name`} name="name" required autocomplete="name" maxlength="100" data-fehler="Bitte geben Sie Ihren Namen an."></div>
+<div class="feld"><label for={`${p}-telefon`}>Telefon <em class="optional" hidden>(optional)</em></label><input id={`${p}-telefon`} name="telefon" type="tel" required autocomplete="tel" maxlength="40" data-fehler="Bitte geben Sie eine Telefonnummer an."></div>
+<div class="feld"><label for={`${p}-email`}>E-Mail</label><input id={`${p}-email`} name="email" type="email" required autocomplete="email" maxlength="150" data-fehler="Bitte geben Sie eine gültige E-Mail-Adresse an."></div>
+<details class="voll ergaenzen"><summary>Etwas ergänzen (optional)</summary><textarea name="nachricht" maxlength="3000" aria-label="Nachricht" placeholder={hinweis}></textarea></details></div>
+<p class="klein">Wir verwenden Ihre Angaben, um {zweck}. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p></section>

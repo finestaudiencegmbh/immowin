@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+const { src, alt, klasse = '', bildtext } = Astro.props;
+---
+<section class:list={['hero', klasse]}><div class="hero-bild"><Image src={src} alt={alt} widths={[900, 1600, 2400]} sizes="100vw" quality={78} loading="eager" fetchpriority="high" /></div>
+<div class="w hero-text"><slot />{bildtext && <p class="hero-ort">{bildtext}</p>}</div></section>
+<script>
+const wurzel = document.documentElement, ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const alle = [...document.querySelectorAll<HTMLElement>('.hero')].map((hero) => ({ hero, bild: hero.querySelector<HTMLElement>('.hero-bild')!, text: hero.querySelector<HTMLElement>('.hero-text')! }));
+const setze = () => {
+  let foto = false;
+  for (const { hero, bild, text } of alle) {
+    const h = hero.offsetHeight; if (!h) continue;
+    const p = Math.min(1, Math.max(0, scrollY / h));
+    if (!ruhig) bild.style.setProperty('--p', String(p));
+    // Weißes Menü nur, solange das Foto wirklich hinter dem Menü liegt.
+    foto ||= bild.getBoundingClientRect().bottom > 70;
+    if (ruhig || p >= 1) continue;
+    text.style.opacity = String(1 - p * 1.6); text.style.transform = `translateY(${p * 90}px)`;
+  }
+  wurzel.classList.toggle('foto', foto);
+};
+addEventListener('scroll', setze, { passive: true }); addEventListener('resize', setze); setze();
+</script>

@@ -19,7 +19,6 @@ for (const [k, v] of Object.entries(seiten)) {
   const h = lies(v); let m = um(h.match(/<main[^>]*>([\s\S]*)<\/main>/)[1]);
   for (const [, s] of h.matchAll(/<script type="module" src="([^"]+)"/g)) { const c = fs.readFileSync(path.join(von, s), 'utf8'); if (!/page\./.test(s) && !/^import"\.\/senden/.test(c)) skripte.add(c); }
   for (const [, c] of h.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) skripte.add(c);
-  if (['kaufen', 'kontakt'].includes(k)) m = m.replace(/ (id|for)="(?!suchprofil)([^"]+)"/g, ` $1="${k}-$2"`);
   if (k === 'danke') m = m.replace('</h1>', '</h1><p class="fehler">Vorschau: Es wurde nichts verschickt.</p>');
   ansichten += `<div class="ansicht" data-seite="${k}"${k === 'start' ? '' : ' hidden'}>${m}</div>\n`;
 }
@@ -31,7 +30,7 @@ const zeige=()=>{const h=decodeURIComponent(location.hash.slice(1));let a=alle.f
 alle.forEach(x=>x.hidden=x!==a);document.querySelectorAll('.nav a:not(.btn)').forEach(l=>l.hash==='#'+a.dataset.seite?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
 dispatchEvent(new Event('scroll'));if(e)e.scrollIntoView();else scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',zeige);zeige();
-document.addEventListener('click',e=>{const l=e.target.closest('[data-art-start]');if(!l)return;const r=document.querySelector('#bewertung [data-art="'+l.dataset.artStart+'"]');r.checked=true;r.dispatchEvent(new Event('change'));setTimeout(()=>{if(document.querySelector('#bewertung .schritt').classList.contains('aktiv'))document.querySelector('#weiter').click()},60)});
+document.addEventListener('click',e=>{const l=e.target.closest('[data-art-start]');if(!l)return;const f=document.querySelector('[data-seite=bewertung] form'),r=f.querySelector('[data-art="'+l.dataset.artStart+'"]');setTimeout(()=>{while(!f.querySelector('.zurueck').hidden)f.querySelector('.zurueck').click();r.click();f.querySelector('.weiter').click()},60)});
 document.addEventListener('submit',e=>{if(e.defaultPrevented)return;e.preventDefault();location.hash='danke'});`;
 for (const s of skripte) if (/^\s*import/.test(s) || /from"/.test(s)) throw new Error('Skript mit Import: ' + s.slice(0, 120));
 fs.writeFileSync(path.join(nach, 'd/seite.js'), [...skripte].filter((s) => !/form\.anfrage/.test(s)).map((s) => `(() => {${s}\n})();`).join('\n') + `\n{${weg}}`);

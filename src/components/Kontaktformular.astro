@@ -1,12 +1,9 @@
 ---
-const { art = 'Kontakt', knopf = 'Nachricht senden', suche = false } = Astro.props;
+import Assistent from './Assistent.astro'; import Wahl from './Wahl.astro'; import KontaktSchritt from './KontaktSchritt.astro'; import { firma } from '../data/firma'; import skyline from '../assets/skyline-frankfurt.jpg';
 ---
-<form class="felder anfrage" method="post" action="/api/anfrage"><input type="hidden" name="formular" value={art}>
-<div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
-<div class="feld"><label for="telefon">Telefon {!suche && <em>(optional)</em>}</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required={suche} maxlength="40"></div>
-<div class="feld voll"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
-{suche ? <><div class="feld"><label for="gesucht">Was suchen Sie?</label><select id="gesucht" name="gesucht"><option>Wohnung</option><option>Haus</option><option>Mehrfamilienhaus</option><option>Grundstück</option><option>Gewerbe</option></select></div><div class="feld"><label for="ort">Wunschort</label><input id="ort" name="ort" required maxlength="100"></div><div class="feld"><label for="budget">Budget bis (Euro)</label><input id="budget" name="budget" inputmode="numeric" maxlength="30"></div><div class="feld"><label for="finanzierung">Finanzierung</label><select id="finanzierung" name="finanzierung"><option>Noch nicht geklärt</option><option>In Vorbereitung</option><option>Bestätigung liegt vor</option><option>Eigenkapital</option></select></div></> : <div class="feld voll"><label for="anliegen">Worum geht es?</label><select id="anliegen" name="anliegen"><option>Ich möchte verkaufen</option><option>Ich möchte kaufen</option><option>Etwas anderes</option></select></div>}
-<div class="feld voll"><label for="nachricht">Nachricht <em>(optional)</em></label><textarea id="nachricht" name="nachricht" maxlength="3000"></textarea></div>
-<div class="falle" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<p class="klein voll">Wir verwenden Ihre Angaben, um Ihre Anfrage zu bearbeiten. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p><p class="fehler voll" role="alert"></p><div class="voll"><button class="btn">{knopf}</button></div></form>
-<script>import '../lib/senden';</script>
+<Assistent formular="Kontakt" knopf="Nachricht senden" titel="Oder direkt anrufen" bilder={{ start: skyline }}>
+<p slot="seite" class="a-kontakt"><a class="nummer" href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><a href={`mailto:${firma.email}`}>{firma.email}</a><span>{firma.gebaeude}, {firma.strasse}<br>{firma.plz} {firma.ort}</span></p>
+<section class="schritt"><h2 tabindex="-1">Worum geht es?</h2><Wahl name="anliegen" titel="Anliegen" pflicht optionen={[{ wert: 'Ich möchte verkaufen', icon: 'schluessel' }, { wert: 'Ich möchte kaufen', icon: 'suche' }, { wert: 'Ich möchte den Wert wissen', icon: 'analyse' }, { wert: 'Etwas anderes', icon: 'brief' }]} /></section>
+<section class="schritt"><h2 tabindex="-1">Wie möchten Sie mit uns sprechen?</h2><Wahl name="kontaktweg" titel="Kontaktweg" pflicht optionen={[{ wert: 'Am Telefon', icon: 'telefon' }, { wert: 'Per E-Mail', icon: 'brief' }, { wert: 'Im Taunusturm', icon: 'wohnung' }]} /></section>
+<KontaktSchritt p="k" text="Das erste Gespräch ist kostenlos und dauert 15 bis 20 Minuten." zweck="Ihre Anfrage zu bearbeiten" hinweis="Worum geht es genau?" />
+</Assistent>

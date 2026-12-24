@@ -12,7 +12,7 @@ const weg = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const basis = Astro.site!.origin;
 const url = basis + (weg === '/' ? '/' : weg.replace(/\/$/, ''));
 const nav = [['Verkaufen', '/immobilie-verkaufen'], ['Kaufen', '/immobilie-kaufen'], ['Angebote', '/immobilienangebote'], ['Referenzen', '/referenzen'], ['Über uns', '/ueber-uns'], ['Kontakt', '/kontakt']];
-const arten = [['wohnung', 'Wohnung'], ['haus', 'Haus'], ['mehrfamilienhaus', 'Mehrfamilienhaus'], ['grundstueck', 'Grundstück']];
+const arten = [['wohnung', 'Wohnung'], ['haus', 'Haus'], ['mehrfamilienhaus', 'Mehrfamilienhaus'], ['grundstueck', 'Grundstück'], ['gewerbe', 'Gewerbe']];
 const graph: object[] = [{
   '@type': 'RealEstateAgent', '@id': basis + '/#makler', name: firma.name, url: basis, image: basis + '/og.jpg', logo: basis + '/favicon.svg', telephone: firma.telefonLink, email: firma.email,
   founder: { '@type': 'Person', name: firma.inhaber }, sameAs: [firma.instagram],
@@ -42,7 +42,7 @@ if (fragen) graph.push({ '@type': 'FAQPage', mainEntity: fragen.map((q) => ({ '@
 </div></header>
 <main id="inhalt">
 <slot />
-{schluss && <section class="band schluss"><div class="w"><h2 class="zeig">Was ist Ihre Immobilie wert?</h2><p class="lead zeig">Zwei Minuten für Ihre Angaben. Die Auswertung kommt von uns, nicht von einem Algorithmus.</p><div class="arten zeig">{arten.map(([k, n]) => <a href={`/immobilienbewertung?art=${k}`}><Icon n={k} />{n}</a>)}</div></div></section>}
+{schluss && <section class="band schluss"><div class="w"><h2 class="zeig">Was ist Ihre Immobilie wert?</h2><p class="lead zeig">Wählen Sie Ihre Immobilie aus. Der Rest dauert etwa zwei Minuten.</p><div class="arten zeig">{arten.map(([k, n]) => <a href={`/immobilienbewertung?art=${k}`}><Icon n={k} />{n}</a>)}</div></div></section>}
 </main>
 <footer class="fuss"><div class="w"><div class="gitter">
 <div><a class="logo" href="/" aria-label="Immowin Immobilien, Startseite"><Logo /></a><address>{firma.gebaeude}, {firma.strasse}<br>{firma.plz} {firma.ort}<br><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br><a href={`mailto:${firma.email}`}>{firma.email}</a></address></div>

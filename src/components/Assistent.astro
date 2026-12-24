@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+// Gemeinsamer Rahmen für alle Formulare und den Rechner: links Foto mit den bisherigen Antworten, rechts eine Frage je Schritt.
+interface Props { formular?: string; knopf?: string; bilder: Record<string, ImageMetadata>; titel: string }
+const { formular, knopf = 'Absenden', bilder, titel } = Astro.props;
+---
+<div class="assistent"><aside class="a-seite">{Object.entries(bilder).map(([k, b], i) => <div class:list={['a-foto', { an: !i }]} data-bild={k}><Image src={b} alt="" widths={[560, 900]} sizes="(max-width:900px) 100vw, 480px" loading="lazy" /></div>)}<div class="a-info"><p class="a-titel">{titel}</p><slot name="seite" /><ul class="antworten" aria-label="Ihre Angaben"></ul></div></aside>
+<form class:list={['a-form', { anfrage: formular }]} method="post" action="/api/anfrage" data-knopf={knopf}>{formular && <input type="hidden" name="formular" value={formular}>}
+<div class="a-stand"><div class="fortschritt" aria-hidden="true"><i></i></div><p class="klein stand">Kostenlos und unverbindlich</p></div>
+<div class="a-schritte"><slot /></div>
+{formular && <div class="falle" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>}<p class="fehler" role="alert"></p>
+<div class="steuer"><button type="button" class="btn zweit zurueck" hidden>Zurück</button><button class="btn weiter">{knopf}</button></div></form></div>
+<script>
+const zahl = (s: string) => Number(s.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, ''));
+const schreib = (n: number) => n.toLocaleString('de-DE');
+document.querySelectorAll<HTMLElement>('.assistent').forEach((box) => {
+  const form = box.querySelector('form')!, alle = [...form.querySelectorAll<HTMLElement>('.schritt')], weiter = form.querySelector<HTMLButtonElement>('.weiter')!, zurueck = form.querySelector<HTMLButtonElement>('.zurueck')!;
+  const fehler = form.querySelector<HTMLElement>('.fehler')!, stand = form.querySelector('.stand')!, balken = form.querySelector<HTMLElement>('.fortschritt i')!, liste = box.querySelector('.antworten')!, rechner = !form.classList.contains('anfrage');
+  let jetzt = alle[0], weit = 0, timer = 0; form.noValidate = true;
+  const art = () => form.querySelector<HTMLInputElement>('[data-art]:checked')?.dataset.art ?? '';
+  const passt = (el: HTMLElement) => !el.dataset.fuer || !art() || el.dataset.fuer.split(' ').includes(art());
+  const reihe = () => alle.filter(passt);
+  const felder = (el: HTMLElement) => [...el.querySelectorAll<HTMLInputElement>('input:not([type=range]),textarea')].filter((f) => !f.disabled);
+
+  // Schieberegler und Zahl laufen zusammen
+  form.querySelectorAll<HTMLElement>('.regler').forEach((r) => {
+    const z = r.querySelector<HTMLInputElement>('[data-zahl]')!, s = r.querySelector<HTMLInputElement>('[type=range]')!;
+    const male = () => { s.style.setProperty('--f', `${((Number(s.value) - Number(s.min)) / (Number(s.max) - Number(s.min))) * 100}%`); const punkte = z.value.split('.').length - 1; z.style.width = `${Math.max(1, z.value.length - punkte) * 0.585 + punkte * 0.24 + 0.08}em`; };
+    s.addEventListener('input', () => { z.value = schreib(Number(s.value)); r.dataset.beruehrt = ''; male(); z.dispatchEvent(new Event('regler', { bubbles: true })); });
+    z.addEventListener('input', () => { s.value = String(zahl(z.value)); r.dataset.beruehrt = ''; male(); });
+    z.addEventListener('blur', () => { z.value = z.value ? schreib(zahl(z.value)) : ''; male(); });
+    r.addEventListener('stelle', () => {
+      const b = r.dataset.bereiche && JSON.parse(r.dataset.bereiche)[art()];
+      if (b) { [s.min, s.max, s.step] = b.map(String); if (!('beruehrt' in r.dataset)) z.value = schreib(b[3]); s.value = String(zahl(z.value)); } male();
+    }); male();
+  });
+  form.querySelectorAll<HTMLElement>('.zaehler').forEach((r) => { const z = r.querySelector('input')!; r.querySelectorAll<HTMLButtonElement>('button').forEach((k) => k.addEventListener('click', () => { z.value = String(Math.max(1, Math.floor(zahl(z.value) || 0) + Number(k.dataset.plus))); })); });
+  // Orte antippen statt tippen
+  form.querySelectorAll<HTMLElement>('.orte-wahl').forEach((o) => {
+    const ziel = o.parentElement!.querySelector<HTMLInputElement>('[name=ort]')!, knoepfe = [...o.querySelectorAll('button')], teile = () => ziel.value.split(',').map((t) => t.trim()).filter(Boolean);
+    const male = () => knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(teile().includes(k.textContent!))));
+    knoepfe.forEach((k) => k.addEventListener('click', () => { const t = teile(), n = k.textContent!; ziel.value = (t.includes(n) ? t.filter((x) => x !== n) : [...t, n]).join(', '); male(); })); ziel.addEventListener('input', male);
+  });
+
+  const passe = () => {
+    form.querySelectorAll<HTMLElement>('[data-fuer]').forEach((el) => { const an = passt(el); if (!el.classList.contains('schritt')) el.hidden = !an; el.querySelectorAll<HTMLInputElement>('input').forEach((f) => (f.disabled = !an)); });
+    form.querySelectorAll('.regler').forEach((r) => r.dispatchEvent(new Event('stelle')));
+    const bilder = [...box.querySelectorAll<HTMLElement>('.a-foto')], b = bilder.find((x) => x.dataset.bild === art()) ?? bilder[0]; bilder.forEach((x) => x.classList.toggle('an', x === b));
+    const weg = form.querySelector<HTMLInputElement>('[name=kontaktweg]:checked'), tel = form.querySelector<HTMLInputElement>('[name=telefon]');
+    if (tel) { tel.required = weg?.value !== 'Per E-Mail'; form.querySelector<HTMLElement>('.optional')!.hidden = tel.required; }
+  };
+  const notiere = () => {
+    const r = reihe(); liste.replaceChildren(...r.slice(0, weit).filter((s) => !('kontakt' in s.dataset) && !('ergebnis' in s.dataset)).flatMap((s) => {
+      const t = felder(s).filter((f) => (f.type === 'radio' ? f.checked : f.value.trim())).map((f) => (f.dataset.kurz ?? f.value) + (f.dataset.einheit ? ` ${f.dataset.einheit}` : '')).join(', '); if (!t) return [];
+      const li = document.createElement('li'), k = document.createElement('button'); k.type = 'button'; k.textContent = t; k.title = 'Ändern'; k.addEventListener('click', () => zeige(s)); li.append(k); return [li];
+    }));
+  };
+  const zeige = (s: HTMLElement, fokus = true) => {
+    clearTimeout(timer); passe(); const r = reihe(), i = r.indexOf(s); jetzt = s; weit = i; alle.forEach((x) => x.classList.toggle('aktiv', x === s)); fehler.textContent = '';
+    const letzter = i === r.length - 1, ergebnis = 'ergebnis' in s.dataset, fragen = r.length - (rechner ? 1 : 0);
+    balken.style.transform = `scaleX(${ergebnis ? 1 : (i + 1) / (r.length + (rechner ? 0 : 0.6))})`; stand.textContent = ergebnis ? 'Ihr Ergebnis' : letzter ? 'Letzter Schritt' : `Frage ${i + 1} von ${fragen}`;
+    zurueck.hidden = i === 0; zurueck.textContent = ergebnis ? 'Angaben ändern' : 'Zurück'; weiter.hidden = ergebnis; weiter.textContent = (rechner ? i === r.length - 2 : letzter) ? form.dataset.knopf! : 'Weiter'; notiere();
+    if (ergebnis) s.dispatchEvent(new Event('ergebnis'));
+    if (fokus) { s.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true }); const o = box.getBoundingClientRect().top; if (o < 0 || o > innerHeight * 0.6) box.scrollIntoView({ block: 'start' }); }
+  };
+  const gueltig = () => {
+    const f = felder(jetzt).find((x) => !x.checkValidity()); form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); if (!f) return true;
+    fehler.textContent = f.type === 'radio' ? 'Bitte wählen Sie eine Antwort aus.' : f.dataset.fehler ?? 'Bitte füllen Sie dieses Feld aus.'; if (f.type !== 'radio') { f.setAttribute('aria-invalid', 'true'); f.focus(); } return false;
+  };
+  const vor = () => { const r = reihe(); if (gueltig()) zeige(r[r.indexOf(jetzt) + 1]); };
+  // Vor dem eigentlichen Versand: Erst auf dem letzten Schritt darf das Formular raus.
+  form.addEventListener('submit', (e) => { const r = reihe(); if (jetzt !== r[r.length - 1]) { e.preventDefault(); vor(); } else if (rechner || !gueltig()) e.preventDefault(); }, true);
+  zurueck.addEventListener('click', () => { const r = reihe(); zeige(r[r.indexOf(jetzt) - 1]); });
+  form.addEventListener('change', () => { passe(); fehler.textContent = ''; });
+  // Antippen führt direkt weiter, die Pfeiltasten wählen nur aus.
+  form.addEventListener('click', (e) => { const z = e.target as HTMLInputElement; if (z.type !== 'radio' || !(e as MouseEvent).detail || jetzt.querySelector('.regler:not([hidden]),.eigener:not([hidden])')) return; clearTimeout(timer); timer = window.setTimeout(vor, 320); });
+
+  const start = form.querySelector<HTMLInputElement>(`[data-art="${CSS.escape(new URLSearchParams(location.search).get('art') ?? '')}"]`);
+  if (start) start.checked = true; zeige(start ? reihe()[1] : alle[0], false);
+  // Der Kaufpreis aus dem Rechner wandert ins Suchprofil.
+  const budget = form.querySelector<HTMLInputElement>('[name=budget]');
+  if (budget) { const nimm = () => { try { const b = sessionStorage.getItem('budget'); if (b) { budget.value = b; budget.dispatchEvent(new Event('input')); } } catch { /* Speicher gesperrt */ } }; nimm(); addEventListener('budget', nimm); }
+});
+</script>
+<script>import '../lib/senden';</script>

@@ -1,0 +1,7 @@
+---
+// Große Zahl zum Tippen, darunter der Schieberegler. bereiche: je Objektart [min, max, Schritt, Start].
+const { id, name, titel, einheit, min = 0, max = 100, schritt = 1, start = 0, bereiche, fuer } = Astro.props;
+---
+<div class="regler" data-fuer={fuer} data-bereiche={bereiche && JSON.stringify(bereiche)}><label for={id}>{titel}</label>
+<div class="regler-zahl"><input id={id} name={name} inputmode="numeric" maxlength="11" value={start.toLocaleString('de-DE')} data-zahl data-einheit={einheit}><span>{einheit}</span></div>
+<input type="range" min={min} max={max} step={schritt} value={start} aria-label={`${titel} einstellen`}></div>

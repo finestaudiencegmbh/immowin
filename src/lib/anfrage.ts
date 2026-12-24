@@ -1,4 +1,4 @@
-export const felder: [string, string][] = [['objektart', 'Objektart'], ['flaeche', 'Fläche in m²'], ['zimmer', 'Zimmer'], ['einheiten', 'Einheiten'], ['grundstueck', 'Grundstück in m²'], ['baujahr', 'Baujahr'], ['nutzung', 'Nutzung'], ['zustand', 'Zustand'], ['strasse', 'Straße'], ['plz', 'PLZ'], ['ort', 'Ort'], ['zeitpunkt', 'Verkauf geplant'], ['anliegen', 'Anliegen'], ['gesucht', 'Gesucht'], ['budget', 'Budget in Euro'], ['finanzierung', 'Finanzierung']];
+export const felder: [string, string][] = [['objektart', 'Objektart'], ['flaeche', 'Fläche in m²'], ['zimmer', 'Zimmer'], ['einheiten', 'Einheiten'], ['grundstueck', 'Grundstück in m²'], ['baujahr', 'Baujahr'], ['nutzung', 'Nutzung'], ['zustand', 'Zustand'], ['strasse', 'Straße'], ['plz', 'PLZ'], ['ort', 'Ort'], ['zeitpunkt', 'Verkauf geplant'], ['anliegen', 'Anliegen'], ['kontaktweg', 'Kontaktweg'], ['gesucht', 'Gesucht'], ['budget', 'Budget in Euro'], ['finanzierung', 'Finanzierung']];
 const arten = ['Immobilienbewertung', 'Suchprofil', 'Kontakt'];
 const zeile = (v: unknown, max = 200) => (typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').trim().slice(0, max) : '');
 

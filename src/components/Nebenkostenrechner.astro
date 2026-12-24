@@ -1,0 +1,31 @@
+---
+import Assistent from './Assistent.astro'; import Regler from './Regler.astro'; import { bild } from '../data/objekte';
+---
+<Assistent knopf="Kosten berechnen" titel="Ihr Kauf" bilder={{ start: bild('altbauwohnung-offenbach') }}>
+<section class="schritt"><h2 tabindex="-1">Was kostet die Immobilie?</h2><Regler id="n-preis" name="preis" titel="Kaufpreis" einheit="€" min={50000} max={2000000} schritt={5000} start={400000} /></section>
+<section class="schritt"><div><h2 tabindex="-1">Kommt eine Maklerprovision dazu?</h2><p>Der Satz steht im Angebot. Gemeint ist der Anteil, den Sie als Käufer zahlen.</p></div><fieldset class="gruppe"><legend class="skip">Maklerprovision</legend><div class="wahl schlicht">
+<label><input type="radio" name="satz" value="0" data-kurz="Ohne Makler" required><span>Nein, ohne Makler</span></label><label><input type="radio" name="satz" value="2,98" data-einheit="% Provision"><span>2,98 %<small>inklusive Mehrwertsteuer</small></span></label><label><input type="radio" name="satz" value="3,57" data-einheit="% Provision"><span>3,57 %<small>inklusive Mehrwertsteuer</small></span></label><label><input type="radio" name="satz" value="eigen" data-kurz="Eigener Satz"><span>Anderer Satz</span></label></div></fieldset>
+<div class="feld eigener" hidden><label for="n-satz">Provision in Prozent</label><input id="n-satz" inputmode="decimal" maxlength="5" pattern="[0-9]{1,2}([,.][0-9]{1,2})?" data-einheit="%" data-fehler="Bitte geben Sie den Satz in Prozent an, zum Beispiel 2,5." disabled></div></section>
+<section class="schritt"><div><h2 tabindex="-1">Wie viel eigenes Geld bringen Sie mit?</h2><p>Viele Banken erwarten, dass Sie zumindest die Nebenkosten selbst bezahlen.</p></div><Regler id="n-eigen" name="eigen" titel="Eigenes Geld" einheit="€" min={0} max={1000000} schritt={5000} start={80000} /></section>
+<section class="schritt" data-ergebnis><div><h2 tabindex="-1">So viel kommt zum Kaufpreis dazu</h2></div><output class="summe" aria-live="polite">43.920 €</output><div class="anteile" aria-hidden="true"><i data-k="steuer"></i><i data-k="makler"></i><i data-k="notar"></i><i data-k="grundbuch"></i></div>
+<dl class="posten"><div><dt data-k="steuer">Grunderwerbsteuer (6 %)</dt><dd data-w="steuer"></dd></div><div data-z="makler"><dt data-k="makler">Makler</dt><dd data-w="makler"></dd></div><div><dt data-k="notar">Notar (etwa 1,5 %)</dt><dd data-w="notar"></dd></div><div><dt data-k="grundbuch">Grundbuch (etwa 0,5 %)</dt><dd data-w="grundbuch"></dd></div><div class="ganz"><dt>Kaufpreis plus Nebenkosten</dt><dd data-w="gesamt"></dd></div><div class="ganz"><dt>Davon noch zu finanzieren</dt><dd data-w="rest"></dd></div></dl><p class="urteil"></p>
+<div class="naechster"><p><b>Passende Immobilie gesucht?</b> Wir übernehmen den Kaufpreis als Budget in Ihr Suchprofil.</p><a class="btn" href="/immobilie-kaufen#suchprofil">Suchprofil anlegen</a></div><p class="klein">Unverbindliche Berechnung für Hessen. Notar und Grundbuch sind Erfahrungswerte und können abweichen.</p></section>
+</Assistent>
+<script>
+import { nebenkosten } from '../lib/nebenkosten';
+document.querySelectorAll<HTMLElement>('[data-ergebnis]').forEach((s) => {
+  const form = s.closest('form')!, zahl = (t: string) => Number(t.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '')), eur = (n: number) => Math.round(n).toLocaleString('de-DE') + ' €';
+  const eigen = form.querySelector<HTMLElement>('.eigener')!, satz = eigen.querySelector('input')!, wert = (n: string) => new FormData(form).get(n) as string;
+  form.addEventListener('change', () => { const an = wert('satz') === 'eigen'; eigen.hidden = !an; satz.disabled = !an; satz.required = an; });
+  form.addEventListener('click', (e) => { if ((e.target as HTMLInputElement).value === 'eigen') { eigen.hidden = false; satz.disabled = false; satz.required = true; satz.focus(); } }, true);
+  s.addEventListener('ergebnis', () => {
+    const preis = zahl(wert('preis')), geld = zahl(wert('eigen')), r = nebenkosten(preis, Number((wert('satz') === 'eigen' ? satz.value : wert('satz') ?? '0').replace(',', '.'))), w: Record<string, number> = { ...r, rest: Math.max(0, r.gesamt - geld) };
+    s.querySelectorAll<HTMLElement>('[data-w]').forEach((d) => (d.textContent = eur(w[d.dataset.w!]))); s.querySelector<HTMLElement>('[data-z=makler]')!.hidden = !r.makler;
+    s.querySelectorAll<HTMLElement>('.anteile i').forEach((i) => { i.style.flexGrow = '0'; requestAnimationFrame(() => requestAnimationFrame(() => (i.style.flexGrow = String(r.summe ? (w[i.dataset.k!] / r.summe) * 100 : 0)))); });
+    s.querySelector('.urteil')!.textContent = geld >= r.summe ? `Ihr eigenes Geld deckt die Nebenkosten. Es bleiben ${eur(Math.min(geld, r.gesamt) - r.summe)} für den Kaufpreis.` : `Für die Nebenkosten fehlen Ihnen noch ${eur(r.summe - geld)} eigenes Geld.`;
+    const feld = s.querySelector('.summe')!, t0 = performance.now(); feld.textContent = eur(r.summe);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const lauf = (t: number) => { const p = Math.min(1, (t - t0) / 900); feld.textContent = eur(r.summe * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(lauf); }; requestAnimationFrame(lauf); }
+    try { sessionStorage.setItem('budget', preis.toLocaleString('de-DE')); } catch { /* Speicher gesperrt */ } dispatchEvent(new Event('budget'));
+  });
+});
+</script>

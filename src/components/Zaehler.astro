@@ -1,0 +1,4 @@
+---
+const { id, name, titel, einheit, start, fuer } = Astro.props;
+---
+<div class="zaehler" data-fuer={fuer}><label for={id}>{titel}</label><div><button type="button" data-plus="-1" aria-label={`${titel}: weniger`}>−</button><input id={id} name={name} inputmode="decimal" maxlength="5" value={start} data-einheit={einheit}><button type="button" data-plus="1" aria-label={`${titel}: mehr`}>+</button></div></div>

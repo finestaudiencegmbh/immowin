@@ -1,20 +1,6 @@
 ---
-import Seite from '../layouts/Seite.astro'; import Fragen from '../components/Fragen.astro';
+import Seite from '../layouts/Seite.astro'; import Nebenkostenrechner from '../components/Nebenkostenrechner.astro'; import Fragen from '../components/Fragen.astro';
 const fragen = [{ f: 'Wie hoch ist die Grunderwerbsteuer in Hessen?', a: 'In Hessen beträgt die Grunderwerbsteuer 6 Prozent des Kaufpreises.' }, { f: 'Was kosten Notar und Grundbuch?', a: 'Als Faustregel gelten zusammen etwa 2 Prozent des Kaufpreises. Die genaue Höhe richtet sich nach dem Gerichts- und Notarkostengesetz und nach dem Aufwand, etwa für eine Grundschuld.' }, { f: 'Finanziert die Bank die Nebenkosten mit?', a: 'Viele Banken erwarten, dass Sie die Nebenkosten aus eigenem Geld bezahlen. Sprechen Sie das früh mit Ihrer Bank oder einem Finanzierungsberater ab.' }];
 ---
 <Seite titel="Kaufnebenkosten Rechner Hessen: Kosten sofort berechnen" beschreibung="Kaufnebenkosten für Haus oder Wohnung in Hessen berechnen: Grunderwerbsteuer 6 Prozent, Notar, Grundbuch und Makler. Kostenlos und ohne Anmeldung." pfad={[{ name: 'Immobilie kaufen', href: '/immobilie-kaufen' }, { name: 'Kaufnebenkosten' }]} fragen={fragen}>
-<section class="band" style="padding-top:clamp(40px,6vw,92px)"><div class="w"><div class="kopf"><h1>Kaufnebenkosten Rechner für Hessen</h1><p class="lead">So viel Geld brauchen Sie zusätzlich zum Kaufpreis.</p></div>
-<div class="rechner"><form id="rechner" onsubmit="return false">
-<div class="feld"><label for="preis">Kaufpreis in Euro</label><input id="preis" inputmode="numeric" value="400.000" maxlength="13"></div><input type="range" id="regler" min="50000" max="2000000" step="5000" value="400000" aria-label="Kaufpreis einstellen">
-<div class="feld"><label for="makler">Maklerprovision für Käufer in Prozent</label><input id="makler" inputmode="decimal" value="2,98" maxlength="5"></div><p class="klein">2,98 Prozent inklusive Mehrwertsteuer ist ein Beispielwert. Tragen Sie den Satz aus dem Angebot ein. Ohne Makler geben Sie 0 ein.</p></form>
-<div class="ergebnis"><span>Kaufnebenkosten</span><output id="summe" for="preis makler" aria-live="polite">43.920 €</output><dl><div><dt>Grunderwerbsteuer (6 %)</dt><dd id="steuer">24.000 €</dd></div><div><dt>Notar (etwa 1,5 %)</dt><dd id="notar">6.000 €</dd></div><div><dt>Grundbuch (etwa 0,5 %)</dt><dd id="grundbuch">2.000 €</dd></div><div><dt>Makler</dt><dd id="maklerkosten">11.920 €</dd></div><div><dt>Kaufpreis plus Nebenkosten</dt><dd id="gesamt">443.920 €</dd></div></dl></div></div>
-<p class="klein" style="margin-top:24px">Unverbindliche Berechnung. Notar und Grundbuch sind Erfahrungswerte und können abweichen.</p></div></section><Fragen fragen={fragen} titel="Fragen zu den Nebenkosten" text="Welche Kosten zum Kaufpreis dazukommen." /></Seite>
-<script>
-import { nebenkosten } from '../lib/nebenkosten';
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T, preis = $<HTMLInputElement>('preis'), regler = $<HTMLInputElement>('regler'), makler = $<HTMLInputElement>('makler');
-const eur = (n: number) => n.toLocaleString('de-DE') + ' €';
-const rechne = () => { const r = nebenkosten(Number(preis.value.replace(/\D/g, '')), Number(makler.value.replace(',', '.'))); $('summe').textContent = eur(r.summe); $('steuer').textContent = eur(r.steuer); $('notar').textContent = eur(r.notar); $('grundbuch').textContent = eur(r.grundbuch); $('maklerkosten').textContent = eur(r.makler); $('gesamt').textContent = eur(r.gesamt); };
-preis.addEventListener('input', () => { regler.value = preis.value.replace(/\D/g, ''); rechne(); });
-preis.addEventListener('blur', () => { preis.value = Number(preis.value.replace(/\D/g, '')).toLocaleString('de-DE'); });
-regler.addEventListener('input', () => { preis.value = Number(regler.value).toLocaleString('de-DE'); rechne(); }); makler.addEventListener('input', rechne); rechne();
-</script>
+<section class="band form-seite"><div class="w"><div class="form-kopf"><h1>Kaufnebenkosten Rechner für Hessen</h1><p class="lead">Drei Angaben, dann sehen Sie sofort, wie viel Geld Sie zusätzlich zum Kaufpreis brauchen.</p></div><Nebenkostenrechner /></div></section><Fragen fragen={fragen} titel="Fragen zu den Nebenkosten" text="Welche Kosten zum Kaufpreis dazukommen." /></Seite>
