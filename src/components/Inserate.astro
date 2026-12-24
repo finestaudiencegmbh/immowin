@@ -1,0 +1,15 @@
+---
+import InserateListe from './InserateListe.astro';
+const { anzahl } = Astro.props as { anzahl?: number };
+---
+<div class="inserate-halt" data-anzahl={anzahl ?? ''}><InserateListe anzahl={anzahl} /></div>
+<script>
+// Die Seite zeigt sofort den Stand vom letzten Bau und holt sich dann still die aktuelle Liste.
+document.querySelectorAll<HTMLElement>('.inserate-halt').forEach(async (halt) => {
+  try {
+    const r = await fetch(`/inserate-liste?anzahl=${halt.dataset.anzahl}`); if (!r.ok) return;
+    const neu = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector<HTMLElement>('[data-stand]');
+    if (neu && neu.dataset.stand !== halt.querySelector<HTMLElement>('[data-stand]')?.dataset.stand) halt.replaceChildren(neu);
+  } catch { /* offline: der vorhandene Stand bleibt */ }
+});
+</script>

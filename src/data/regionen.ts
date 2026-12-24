@@ -56,6 +56,23 @@ export const regionen: RegionSeite[] = [
     orte: ['Innenstadt', 'Westend', 'Nordend', 'Bürgel', 'Rumpenheim', 'Bieber', 'Lauterborn', 'Tempelsee'],
   },
   {
+    slug: 'wiesbaden', name: 'Wiesbaden', in: 'in Wiesbaden',
+    titel: 'Immobilienmakler Wiesbaden | Immowin Immobilien',
+    beschreibung: 'Altbauwohnung, Villa oder Mehrfamilienhaus in Wiesbaden verkaufen. Kostenlose Immobilienbewertung und Begleitung bis zur Übergabe durch Immowin Immobilien.',
+    bild: 'altbauwohnung-offenbach',
+    intro: 'Wiesbaden steht für prächtige Altbauten, ruhige Villenlagen und die Nähe zum Rhein. Wir verkaufen Ihre Immobilie hier mit derselben Sorgfalt wie in Frankfurt.',
+    abschnitte: [
+      { h: 'Historische Häuser richtig einordnen', t: 'Viele Wiesbadener Häuser stammen aus der Zeit um 1900. Stuck, hohe Räume und alte Fassaden begeistern Käufer. Steht das Haus unter Denkmalschutz, wollen sie wissen, was sie verändern dürfen und welche Steuervorteile möglich sind. Wir klären den Schutzstatus, bevor wir mit dem Verkauf starten.' },
+      { h: 'Von der Innenstadt bis in die Vororte', t: 'Eine Wohnung im Rheingauviertel hat andere Käufer als ein Haus in Sonnenberg oder Bierstadt. Wir schauen uns Lage, Straße und Zustand vor Ort an und leiten daraus Preis und Zielgruppe ab.' },
+      { h: 'Käufer aus dem ganzen Rhein-Main-Gebiet', t: 'Wer in Frankfurt oder Mainz arbeitet, sucht oft auch in Wiesbaden. Von unserem Büro in Frankfurt aus sprechen wir diese Menschen gezielt an und prüfen ihre Finanzierung vor der Besichtigung.' },
+    ],
+    fragen: [
+      { f: 'Kommen Sie für die Bewertung nach Wiesbaden?', a: 'Ja. Wir sehen uns Ihre Immobilie vor Ort an. Die Bewertung ist kostenlos und unverbindlich.' },
+      { f: 'Kann ich ein denkmalgeschütztes Haus verkaufen?', a: 'Ja. Käufer müssen aber wissen, dass bauliche Änderungen genehmigt werden müssen. Wir besorgen die nötigen Unterlagen und weisen im Exposé darauf hin.' },
+    ],
+    orte: ['Innenstadt', 'Rheingauviertel', 'Westend', 'Sonnenberg', 'Biebrich', 'Bierstadt', 'Dotzheim', 'Mainz-Kastel'],
+  },
+  {
     slug: 'main-kinzig-kreis', name: 'Main-Kinzig-Kreis', in: 'im Main-Kinzig-Kreis',
     titel: 'Immobilienmakler Main-Kinzig-Kreis | Immowin Immobilien',
     beschreibung: 'Haus verkaufen in Maintal, Bruchköbel, Langenselbold und Umgebung. Immowin Immobilien bewertet kostenlos und verkauft Ihre Immobilie im Main-Kinzig-Kreis.',

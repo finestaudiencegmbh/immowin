@@ -1,17 +1,19 @@
 // Baut aus dist/client eine kommentierbare Vorschau mit allen Seiten in einem Dokument.
 // Aufruf nach "npm run build": node scripts/vorschau.mjs <Zielordner>
-import fs from 'node:fs'; import path from 'node:path';
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import path from 'node:path';
 const von = path.resolve('dist/client'), nach = path.resolve(process.argv[2] ?? 'vorschau');
 fs.rmSync(path.join(nach, 'd'), { recursive: true, force: true }); fs.mkdirSync(path.join(nach, 'd'), { recursive: true });
-const seiten = { start: 'index', verkaufen: 'immobilie-verkaufen', kaufen: 'immobilie-kaufen', bewertung: 'immobilienbewertung', nebenkosten: 'kaufnebenkosten-rechner', referenzen: 'referenzen', 'ueber-uns': 'ueber-uns', kontakt: 'kontakt', ...Object.fromEntries(['frankfurt', 'hanau', 'offenbach', 'main-kinzig-kreis', 'kreis-offenbach'].map((o) => ['makler-' + o, 'immobilienmakler/' + o])), impressum: 'impressum', datenschutz: 'datenschutz', danke: 'danke' };
+const seiten = { start: 'index', verkaufen: 'immobilie-verkaufen', kaufen: 'immobilie-kaufen', angebote: 'immobilienangebote', bewertung: 'immobilienbewertung', nebenkosten: 'kaufnebenkosten-rechner', referenzen: 'referenzen', 'ueber-uns': 'ueber-uns', kontakt: 'kontakt', ...Object.fromEntries(['frankfurt', 'hanau', 'offenbach', 'wiesbaden', 'main-kinzig-kreis', 'kreis-offenbach'].map((o) => ['makler-' + o, 'immobilienmakler/' + o])), impressum: 'impressum', datenschutz: 'datenschutz', danke: 'danke' };
 const lies = (n) => fs.readFileSync(path.join(von, n + '.html'), 'utf8');
 const ziel = Object.fromEntries(Object.entries(seiten).map(([k, v]) => ['/' + (v === 'index' ? '' : v), k]));
 const kopie = (datei) => { const kurz = path.basename(datei).replace(/\.[^.]+(\.\w+)$/, '$1'); fs.copyFileSync(path.join(von, datei), path.join(nach, 'd', kurz)); return 'd/' + kurz; };
+// Inseratsfotos liefert sonst der Server, hier liegen sie als Kopie daneben.
+const foto = (n) => { const kurz = 'inserat-' + n.replace(/\W\w+$/, '.jpg'), z = path.join(nach, 'd', kurz); if (!fs.existsSync(z)) execFileSync('curl', ['-fsS', '-m', '20', '-o', z, `https://pictures.immobilienscout24.de/listings/${n}/ORIG/resize/1106x830%3E/format/jpg/quality/80`]); return 'd/' + kurz; };
 const skripte = new Set();
 const um = (h) => h
   .replace(/<script type="module" src="[^"]*"><\/script>/g, '').replace(/<script type="module">[\s\S]*?<\/script>/g, '')
   .replace(/ (srcset|sizes)="[^"]*"/g, '').replace(/src="(\/_astro\/[^"]+)"/g, (_, d) => `src="${kopie(d)}"`)
-  .replace(/href="(\/[^"#?]*)(?:\?art=(\w+))?"/g, (g, p, art) => (ziel[p] ? `href="#${ziel[p]}"${art ? ` data-art-start="${art}"` : ''}` : g));
+  .replace(/src="\/api\/objektbild\/([\w.-]+)"/g, (_, n) => `src="${foto(n)}"`).replace(/href="(\/[^"#?]*)(?:\?art=(\w+))?"/g, (g, p, art) => (ziel[p] ? `href="#${ziel[p]}"${art ? ` data-art-start="${art}"` : ''}` : g));
 let ansichten = '';
 for (const [k, v] of Object.entries(seiten)) {
   const h = lies(v); let m = um(h.match(/<main[^>]*>([\s\S]*)<\/main>/)[1]);

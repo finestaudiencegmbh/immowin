@@ -1,0 +1,102 @@
+[
+ {
+  "id": "173205852",
+  "titel": "Erbpacht: Attraktives, vollvermietetes Mehrfamilienhaus mit 2 Pkw-Stellplätzen, Keller, Garten uvm.",
+  "plz": "60486",
+  "ort": "Frankfurt-Bockenheim",
+  "art": "Haus zum Kauf",
+  "preis": "750.000 €",
+  "werte": [
+   {
+    "name": "Wohnfläche",
+    "wert": "185 m²"
+   },
+   {
+    "name": "Zimmer",
+    "wert": "8"
+   }
+  ],
+  "bild": "4afd2df5-d167-4c45-bfcf-6cec31008d7f-2139941807.png",
+  "neu": true
+ },
+ {
+  "id": "172355252",
+  "titel": "Modernes Mehrgenerationenhaus mit 2 separierten Wohnungen, 3 Garagen, Terrassen & Wintergarten uvm.",
+  "plz": "61138",
+  "ort": "Niederdorfelden",
+  "art": "Haus zum Kauf",
+  "preis": "650.000 €",
+  "werte": [
+   {
+    "name": "Wohnfläche",
+    "wert": "171 m²"
+   },
+   {
+    "name": "Zimmer",
+    "wert": "6"
+   }
+  ],
+  "bild": "b95d5571-4012-4406-87c4-fccdb499c236-2124301981.jpg",
+  "neu": false
+ },
+ {
+  "id": "172350914",
+  "titel": "Geräumige 3-Zimmer-Wohnung inkl. Stellplatz, Keller & 2 Balkonen ideal für Anleger, Paare & Singles",
+  "plz": "63538",
+  "ort": "Großkrotzenburg",
+  "art": "Wohnung zum Kauf",
+  "preis": "195.000 €",
+  "werte": [
+   {
+    "name": "Wohnfläche",
+    "wert": "79 m²"
+   },
+   {
+    "name": "Zimmer",
+    "wert": "3"
+   }
+  ],
+  "bild": "7b3373a3-b4ab-4119-b090-8d1b8b5e6e22-2124227805.jpg",
+  "neu": false
+ },
+ {
+  "id": "165137378",
+  "titel": "Helle NEU renovierte DG-Wohnung mit Einbauküche & Kellerabteil ideal für Anleger, Singles & Paare!",
+  "plz": "64546",
+  "ort": "Mörfelden-Walldorf",
+  "art": "Wohnung zum Kauf",
+  "preis": "150.000 €",
+  "werte": [
+   {
+    "name": "Wohnfläche",
+    "wert": "42 m²"
+   },
+   {
+    "name": "Zimmer",
+    "wert": "2"
+   }
+  ],
+  "bild": "e89ba9d7-c62b-4797-aea4-66a4a1685d44-2102566103.png",
+  "neu": false
+ },
+ {
+  "id": "172973785",
+  "titel": "Helle 2 ZKB. inkl. Keller und großem Balkon ideal für Anleger (Ca. 7,5 % Bruttorendite) o. Singles!",
+  "plz": "63067",
+  "ort": "Offenbach-Messehalle",
+  "art": "Wohnung zum Kauf",
+  "preis": "145.000 €",
+  "werte": [
+   {
+    "name": "Wohnfläche",
+    "wert": "40 m²"
+   },
+   {
+    "name": "Zimmer",
+    "wert": "2"
+   }
+  ],
+  "bild": "d3898901-60c8-41a6-b924-e22f32233467-2135257270.png",
+  "neu": true
+ }
+]

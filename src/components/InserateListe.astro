@@ -1,0 +1,9 @@
+---
+import { exposeUrl, inserate } from '../lib/inserate';
+const { anzahl } = Astro.props as { anzahl?: number };
+const liste = (await inserate()).slice(0, anzahl);
+---
+{liste.length ? <div class:list={['inserate', { gross: !anzahl }]} data-stand={liste.map((i) => i.id + i.preis).join()}>{liste.map((i) => <a class="inserat" href={exposeUrl(i.id)} target="_blank" rel="noopener">
+<span class="inserat-bild">{i.bild && <img src={`/api/objektbild/${i.bild}`} alt={`${i.art} in ${i.ort}`} width="1106" height="830" loading="lazy" decoding="async">}{i.neu && <em>Neu</em>}</span>
+<span class="inserat-text"><small>{i.ort}</small><strong>{i.titel}</strong><span class="inserat-werte"><b>{i.preis}</b>{i.werte.map((w) => <span>{w.name === 'Zimmer' ? `${w.wert} Zimmer` : <>{w.wert} <i>{w.name}</i></>}</span>)}</span></span></a>)}</div>
+: <div class="inserate-leer" data-stand="leer"><p class="lead">Gerade sind alle Immobilien vergeben. Mit einem Suchprofil erfahren Sie als Erste von der nächsten.</p><a class="btn" href="/immobilie-kaufen">Suchprofil anlegen</a></div>}

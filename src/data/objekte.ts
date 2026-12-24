@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 const bilder = import.meta.glob<{ default: ImageMetadata }>('../assets/objekte/*.jpg', { eager: true });
 export const bild = (datei: string) => bilder[`../assets/objekte/${datei}.jpg`].default;
 
-export type Region = 'frankfurt' | 'hanau' | 'offenbach' | 'main-kinzig-kreis' | 'kreis-offenbach' | 'weitere';
+export type Region = 'frankfurt' | 'hanau' | 'offenbach' | 'wiesbaden' | 'main-kinzig-kreis' | 'kreis-offenbach' | 'weitere';
 export interface Objekt { art: string; ort: string; gruppe: 'Wohnung' | 'Haus' | 'Mehrfamilienhaus' | 'Gewerbe'; region: Region; datei: string }
 export const objekte: Objekt[] = [
   { art: 'Stilvilla', ort: 'Hanau', gruppe: 'Haus', region: 'hanau', datei: 'stilvilla-hanau' },

@@ -19,16 +19,16 @@ function starte(karte: HTMLElement) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   const szene = new T.Scene(), kamera = new T.PerspectiveCamera(24, 1, 10, 900);
   szene.add(new T.HemisphereLight('#ffffff', '#dfe6f4', 2.1));
-  const sonne = new T.DirectionalLight('#fff6ea', 2.2); sonne.position.set(-50, 90, 10); sonne.target.position.set(11, 0, -8); sonne.castShadow = true;
+  const sonne = new T.DirectionalLight('#fff6ea', 2.2); sonne.position.set(-63, 90, 10); sonne.target.position.set(-2, 0, -8); sonne.castShadow = true;
   sonne.shadow.mapSize.setScalar(mobil ? 1024 : 2048); sonne.shadow.radius = 6; sonne.shadow.bias = -0.0006; sonne.shadow.normalBias = 0.12;
-  Object.assign(sonne.shadow.camera, { left: -62, right: 62, top: 50, bottom: -50, near: 10, far: 220 }); szene.add(sonne, sonne.target);
+  Object.assign(sonne.shadow.camera, { left: -72, right: 72, top: 54, bottom: -54, near: 10, far: 220 }); szene.add(sonne, sonne.target);
 
   // Darunter liegt eine helle Fläche, die weich in das Weiß der Seite ausläuft.
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d')!, v = g.createRadialGradient(128, 128, 50, 128, 128, 128);
   v.addColorStop(0, '#fff'); v.addColorStop(1, '#000'); g.fillStyle = v; g.fillRect(0, 0, 256, 256);
-  const blende = new T.CanvasTexture(c); blende.repeat.set(1 / 150, 1 / 112); blende.offset.set(0.5 - 11.5 / 150, 0.5 - 8.4 / 112);
-  const umland = new T.Mesh(flach(new T.ShapeGeometry(formen([[[-6350, -4760, 8650, -4760, 8650, 6440, -6350, 6440]]]))), new T.MeshBasicMaterial({ color: '#e7edf7', alphaMap: blende, transparent: true, side: T.DoubleSide }));
-  const boden = new T.Mesh(new T.PlaneGeometry(260, 220).rotateX(-Math.PI / 2).translate(11.5, 0.03, -8.4), new T.ShadowMaterial({ color: '#14234a', opacity: 0.2 })); boden.receiveShadow = true;
+  const blende = new T.CanvasTexture(c); blende.repeat.set(1 / 180, 1 / 112); blende.offset.set(0.5 + 1.8 / 180, 0.5 - 8.4 / 112);
+  const umland = new T.Mesh(flach(new T.ShapeGeometry(formen([[[-9180, -4760, 8820, -4760, 8820, 6440, -9180, 6440]]]))), new T.MeshBasicMaterial({ color: '#e7edf7', alphaMap: blende, transparent: true, side: T.DoubleSide }));
+  const boden = new T.Mesh(new T.PlaneGeometry(260, 220).rotateX(-Math.PI / 2).translate(-1.8, 0.03, -8.4), new T.ShadowMaterial({ color: '#14234a', opacity: 0.2 })); boden.receiveShadow = true;
   const main = new T.Mesh(flach(new T.ShapeGeometry(formen(daten.fluss))), new T.MeshBasicMaterial({ color: '#a9c3ec', alphaMap: blende, transparent: true })); main.position.y = 0.05;
   szene.add(umland, boden, main);
   const schnitt = [new T.Plane(new T.Vector3(0, 1, 0), 0)]; renderer.localClippingEnabled = true;
@@ -48,7 +48,7 @@ function starte(karte: HTMLElement) {
   const turm = new T.Mesh(new T.BoxGeometry(0.75, 5.2, 0.75).translate(0, 2.6, 0), new T.MeshLambertMaterial({ color: '#c9a45c' })); turm.position.set(TURM[0], 0, -TURM[1]); turm.castShadow = true; frankfurt.gruppe.add(turm);
 
   const huelle: T.Vector3[] = []; for (let i = 0; i < daten.huelle.length; i += 2) for (const y of [0, AKTIV + 1]) huelle.push(new T.Vector3(daten.huelle[i], y, -daten.huelle[i + 1]));
-  const ziel = new T.Vector3(11.5, 0, -8.4), p = new T.Vector3(), zeiger = new T.Vector2(), strahl = new T.Raycaster();
+  const ziel = new T.Vector3(-1.8, 0, -8.4), p = new T.Vector3(), zeiger = new T.Vector2(), strahl = new T.Raycaster();
   let b = 0, h = 0, aktiv = '', sichtbar = false, laeuft = false, letzte = 0, start = 0, drauf = false, wechsel = 0, mx = 0, zx = 0, kipp = 0;
   const waehle = (slug: string) => {
     if (slug === aktiv) return; aktiv = slug; links.forEach((l) => l.classList.toggle('an', l.dataset.region === slug));
