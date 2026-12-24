@@ -3,9 +3,10 @@ import { Image } from 'astro:assets';
 const { src, alt, klasse = '', bildtext } = Astro.props;
 ---
 <section class:list={['hero', klasse]}><div class="hero-bild"><Image src={src} alt={alt} widths={[900, 1600, 2400]} sizes="100vw" quality={78} loading="eager" fetchpriority="high" /></div>
-<div class="w hero-text"><slot />{bildtext && <p class="hero-ort">{bildtext}</p>}</div></section>
+<div class="w hero-text"><slot />{bildtext && <p class="hero-ort">{bildtext}</p>}</div>
 <script>
 const wurzel = document.documentElement, ruhig = matchMedia('(prefers-reduced-motion: reduce),(max-width:800px)').matches;
+const farbe = document.querySelector('meta[name="theme-color"]');
 const alle = [...document.querySelectorAll<HTMLElement>('.hero')].map((hero) => ({ hero, bild: hero.querySelector<HTMLElement>('.hero-bild')!, text: hero.querySelector<HTMLElement>('.hero-text')! }));
 const setze = () => {
   let foto = false;
@@ -19,6 +20,8 @@ const setze = () => {
     text.style.opacity = String(Math.max(0, 1 - p * (hero.classList.contains('mit-formular') ? 3.4 : 1.6))); text.style.transform = `translateY(${p * 90}px)`;
   }
   wurzel.classList.toggle('foto', foto);
+  // Statusleiste des Handys nimmt die Farbe des Fotos an.
+  farbe?.setAttribute('content', foto ? '#0b1632' : '#ffffff');
 };
 let wartet = false; addEventListener('scroll', () => { if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; setze(); }); } }, { passive: true }); addEventListener('resize', setze); setze();
-</script>
+</script></section>
