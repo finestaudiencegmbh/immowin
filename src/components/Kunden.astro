@@ -5,17 +5,18 @@ import { Image } from 'astro:assets';
 const bilder = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/kunden/*.{jpg,jpeg,png}', { eager: true })).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
 ---
 <section class="kunden"><div class="w kunden-kopf"><h2 class="zeig">Zufriedene Käufer und Verkäufer</h2></div>
-<div class="band-lauf" tabindex="0" role="group" aria-label="Fotos mit Kunden von Immowin"><div class="band-zug">{[0, 1].map((satz) => bilder.map((b) => <figure aria-hidden={satz ? 'true' : undefined}><Image src={b} alt={satz ? '' : 'Elias Schmitt mit Käufern und Verkäufern'} widths={[440, 760, 1080]} sizes="(max-width:800px) 74vw, 440px" draggable="false" /></figure>))}</div></div><div class="w kunden-fuss"><div class="pfeile" role="group" aria-label="Slider steuern"><button type="button" data-kunden="-1" aria-label="Zurück"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8" /></svg></button><button type="button" data-kunden="0" aria-label="Anhalten"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="halt-zeichen" d="M12 9v14M20 9v14" /><path class="los-zeichen" d="M12 8l12 8-12 8z" /></svg></button><button type="button" data-kunden="1" aria-label="Weiter"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8" /></svg></button></div></div></section>
+<div class="band-lauf" tabindex="0" role="group" aria-label="Fotos mit Kunden von Immowin"><div class="band-zug">{[0, 1].map((satz) => bilder.map((b) => <figure aria-hidden={satz ? 'true' : undefined}><Image src={b} alt={satz ? '' : 'Elias Schmitt mit Käufern und Verkäufern'} widths={[440, 760, 1080]} sizes="(max-width:800px) 74vw, 440px" draggable="false" /></figure>))}</div></div><div class="w kunden-fuss"><div class="steuerung" role="group" aria-label="Slider steuern"><div class="leiste-glas"><button type="button" data-kunden="-1" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6" /></svg></button><span class="spur" aria-hidden="true"><i></i><i></i></span><button type="button" data-kunden="1" aria-label="Weiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6" /></svg></button></div><button class="spiel" type="button" data-kunden="0" aria-label="Anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="halt-zeichen"><rect x="7" y="6" width="3.600" height="12" rx="1.300" /><rect x="13.400" y="6" width="3.600" height="12" rx="1.300" /></g><path class="los-zeichen" d="M9 6.700v10.600a.9.9 0 0 0 1.400.75l8-5.300a.9.9 0 0 0 0-1.500l-8-5.300A.9.9 0 0 0 9 6.700z" /></svg></button></div></div></section>
 <script>
 // Der Zug bewegt sich per transform auf der Grafikkarte. Alle Eingaben ändern nur Ort und Tempo, eine einzige Schleife zeichnet.
 const lauf = document.querySelector<HTMLElement>('.band-lauf')!, zug = lauf.querySelector<HTMLElement>('.band-zug')!, schalter = document.querySelector<HTMLButtonElement>('[data-kunden="0"]')!;
+const spur = document.querySelector<HTMLElement>('.spur')!;
 const bilder = [...zug.children] as HTMLElement[], TEMPO = 0.045;
 let ort = 0, tempo = 0, rest = 0, satz = 0, breite = 0, zuletzt = 0, warten = 0, laeuft = false, sichtbar = false, maus = false;
 let gestoppt = matchMedia('(prefers-reduced-motion: reduce)').matches, griff: { id: number; x: number; t: number; zieht: boolean } | null = null, gezogen = false;
 const miss = () => { breite = bilder[1].offsetLeft - bilder[0].offsetLeft; satz = bilder[bilder.length / 2].offsetLeft - bilder[0].offsetLeft; };
 const gross = () => zug.querySelector('.gross-bild');
 const pause = (ms: number) => { warten = performance.now() + ms; };
-const male = () => { if (satz) ort = ((ort % satz) + satz) % satz; zug.style.transform = `translate3d(${-ort}px,0,0)`; };
+const male = () => { if (satz) ort = ((ort % satz) + satz) % satz; zug.style.transform = `translate3d(${-ort}px,0,0)`; if (satz) spur.style.setProperty('--ort', String(ort / satz)); };
 const takt = (t: number) => {
   if (!sichtbar) { laeuft = false; return; }
   const dt = Math.min(50, Math.max(0, t - zuletzt)); zuletzt = t;
