@@ -1,5 +1,5 @@
 ---
-import Seite from '../layouts/Seite.astro'; import Bewertungsformular from '../components/Bewertungsformular.astro'; import Fragen from '../components/Fragen.astro';
+import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/Auftakt.astro'; import { bild } from '../data/objekte'; import Bewertungsformular from '../components/Bewertungsformular.astro'; import Fragen from '../components/Fragen.astro';
 const fragen = [
   { f: 'Warum bekomme ich nicht sofort eine Zahl?', a: 'Automatische Rechner kennen weder den Zustand noch die Besonderheiten Ihrer Immobilie. Wir sehen uns Ihre Angaben selbst an und besprechen die Einschätzung mit Ihnen.' },
   { f: 'Was wirkt sich auf den Wert aus?', a: 'Vor allem Lage, Wohnfläche, Grundstück, Baujahr, Zustand und Energieverbrauch. Bei vermieteten Immobilien zählen auch Miete und Mietvertrag.' },
@@ -8,6 +8,7 @@ const fragen = [
 ];
 ---
 <Seite titel="Immobilienbewertung Frankfurt und Rhein-Main, kostenlos" beschreibung="Immobilie kostenlos bewerten lassen in Frankfurt, Hanau und Rhein-Main. Fragen beantworten und eine fundierte Einschätzung von Immowin Immobilien erhalten." pfad={[{ name: 'Immobilienbewertung' }]} fragen={fragen} schluss={false}>
-<section class="band form-seite"><div class="w"><div class="form-kopf"><h1>Was ist Ihre Immobilie wert?</h1><p class="lead">Ein paar Klicks, etwa zwei Minuten. Die Auswertung kommt von uns, nicht von einem Algorithmus.</p></div><Bewertungsformular /></div></section>
+<Auftakt formular src={bild('wohnung-frankfurt-sachsenhausen')} alt="Wohnhaus in Frankfurt Sachsenhausen"><h1>Was ist Ihre Immobilie wert?</h1><p class="lead">Ein paar Klicks, etwa zwei Minuten. Die Auswertung kommt von uns, nicht von einem Algorithmus.</p></Auftakt>
+<section class="band form-seite"><div class="w"><Bewertungsformular /></div></section>
 <Fragen fragen={fragen} titel="Fragen zur Bewertung" text="So kommt der Wert Ihrer Immobilie zustande." />
 </Seite>

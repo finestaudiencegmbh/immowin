@@ -3,4 +3,4 @@ import { regionen } from '../data/regionen';
 ---
 <section class="regionen"><div class="w"><h2 class="zeig">In diesen Regionen verkaufen wir</h2></div>
 <div class="karte3d"><canvas aria-hidden="true"></canvas><span class="karte-turm" aria-hidden="true">Taunusturm</span><a class="karte-schild" href="/immobilienmakler/frankfurt" tabindex="-1" aria-hidden="true"></a></div>
-<div class="w"><ul class="orte zeig">{regionen.map((r) => <li><a href={`/immobilienmakler/${r.slug}`} data-region={r.slug}>{r.name}</a></li>)}</ul><p class="quelle">Kartendaten: © GeoBasis-DE / BKG, vereinfacht</p></div></section>
+<div class="w"><ul class="orte zeig">{regionen.map((r) => <li><a href={`/immobilienmakler/${r.slug}`} data-region={r.slug}>{r.name}</a></li>)}</ul></div></section>

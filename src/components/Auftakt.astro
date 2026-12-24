@@ -1,5 +1,5 @@
 ---
 import HeroRahmen from './HeroRahmen.astro';
-const { src, alt, text } = Astro.props;
+const { src, alt, text, formular = false } = Astro.props;
 ---
-<HeroRahmen src={src} alt={alt} klasse="unterseite" bildtext={text}><slot /></HeroRahmen>
+<HeroRahmen src={src} alt={alt} klasse={`unterseite${formular ? ' mit-formular' : ''}`} bildtext={text}><slot /></HeroRahmen>

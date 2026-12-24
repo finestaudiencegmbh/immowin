@@ -1,9 +1,10 @@
 ---
-import Seite from '../layouts/Seite.astro'; import Objekte from '../components/Objekte.astro'; import Bewertungen from '../components/Bewertungen.astro'; import { objekte } from '../data/objekte';
+import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/Auftakt.astro'; import Objekte from '../components/Objekte.astro'; import Bewertungen from '../components/Bewertungen.astro'; import { objekte, bild } from '../data/objekte';
 const gruppen = ['Alle', 'Wohnung', 'Haus', 'Mehrfamilienhaus', 'Gewerbe'];
 ---
 <Seite titel="Referenzen: Vermittelte Immobilien im Rhein-Main-Gebiet" beschreibung="Über 250 Immobilien hat Immowin vermittelt. Eine Auswahl an Wohnungen, Häusern und Gewerbeimmobilien in Frankfurt, Hanau, Offenbach und Umgebung." pfad={[{ name: 'Referenzen' }]}>
-<section class="band" style="padding-top:clamp(40px,6vw,92px)"><div class="w"><div class="kopf"><h1>Vermittelte Immobilien im Rhein-Main-Gebiet</h1><p class="lead">Über 250 Immobilien haben wir bisher erfolgreich vermittelt. Hier sehen Sie eine Auswahl.</p></div><div class="filter" role="group" aria-label="Nach Art filtern">{gruppen.map((g) => <button type="button" aria-pressed={g === 'Alle' ? 'true' : 'false'}>{g}</button>)}</div><Objekte liste={objekte} /></div></section><Bewertungen /></Seite>
+<Auftakt src={bild('stilvilla-hanau')} alt="Stilvilla mit großem Dach in Hanau" text="Stilvilla in Hanau"><h1>Vermittelte Immobilien im Rhein-Main-Gebiet</h1><p class="lead">Über 250 Immobilien haben wir bisher erfolgreich vermittelt. Hier sehen Sie eine Auswahl.</p></Auftakt>
+<section class="band"><div class="w"><div class="filter" role="group" aria-label="Nach Art filtern">{gruppen.map((g) => <button type="button" aria-pressed={g === 'Alle' ? 'true' : 'false'}>{g}</button>)}</div><Objekte liste={objekte} /></div></section><Bewertungen /></Seite>
 <script>
 const knoepfe = document.querySelectorAll<HTMLButtonElement>('.filter button');
 knoepfe.forEach((k) => k.addEventListener('click', () => { knoepfe.forEach((x) => x.setAttribute('aria-pressed', String(x === k))); document.querySelectorAll<HTMLElement>('.objekt').forEach((o) => { o.hidden = k.textContent !== 'Alle' && o.dataset.gruppe !== k.textContent; }); }));

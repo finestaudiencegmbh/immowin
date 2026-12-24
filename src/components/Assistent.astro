@@ -18,8 +18,10 @@ document.querySelectorAll<HTMLElement>('.assistent').forEach((box) => {
   const form = box.querySelector('form')!, alle = [...form.querySelectorAll<HTMLElement>('.schritt')], weiter = form.querySelector<HTMLButtonElement>('.weiter')!, zurueck = form.querySelector<HTMLButtonElement>('.zurueck')!;
   const fehler = form.querySelector<HTMLElement>('.fehler')!, stand = form.querySelector('.stand')!, balken = form.querySelector<HTMLElement>('.fortschritt i')!, liste = box.querySelector('.antworten')!, rechner = !form.classList.contains('anfrage');
   let jetzt = alle[0], weit = 0, timer = 0; form.noValidate = true;
-  const art = () => form.querySelector<HTMLInputElement>('[data-art]:checked')?.dataset.art ?? '';
-  const passt = (el: HTMLElement) => !el.dataset.fuer || !art() || el.dataset.fuer.split(' ').includes(art());
+  const art = () => form.querySelector<HTMLInputElement>('[data-art]:checked:not(:disabled)')?.dataset.art ?? '';
+  const anliegen = () => form.querySelector<HTMLInputElement>('[name=anliegen]:checked')?.value;
+  // data-fuer: nur bei diesen Objektarten, data-wenn: nur bei diesen Anliegen
+  const passt = (el: HTMLElement) => (!el.dataset.fuer || !art() || el.dataset.fuer.split(' ').includes(art())) && (!el.dataset.wenn || !anliegen() || el.dataset.wenn.split('|').includes(anliegen()!));
   const reihe = () => alle.filter(passt);
   const felder = (el: HTMLElement) => [...el.querySelectorAll<HTMLInputElement>('input:not([type=range]),textarea')].filter((f) => !f.disabled);
 
@@ -44,7 +46,7 @@ document.querySelectorAll<HTMLElement>('.assistent').forEach((box) => {
   });
 
   const passe = () => {
-    form.querySelectorAll<HTMLElement>('[data-fuer]').forEach((el) => { const an = passt(el); if (!el.classList.contains('schritt')) el.hidden = !an; el.querySelectorAll<HTMLInputElement>('input').forEach((f) => (f.disabled = !an)); });
+    form.querySelectorAll<HTMLElement>('[data-fuer],[data-wenn]').forEach((el) => { const an = passt(el); if (!el.classList.contains('schritt')) el.hidden = !an; el.querySelectorAll<HTMLInputElement>('input').forEach((f) => (f.disabled = !an)); });
     form.querySelectorAll('.regler').forEach((r) => r.dispatchEvent(new Event('stelle')));
     const bilder = [...box.querySelectorAll<HTMLElement>('.a-foto')], b = bilder.find((x) => x.dataset.bild === art()) ?? bilder[0]; bilder.forEach((x) => x.classList.toggle('an', x === b));
     const weg = form.querySelector<HTMLInputElement>('[name=kontaktweg]:checked'), tel = form.querySelector<HTMLInputElement>('[name=telefon]');

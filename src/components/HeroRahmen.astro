@@ -16,7 +16,7 @@ const setze = () => {
     // Weißes Menü nur, solange das Foto wirklich hinter dem Menü liegt.
     foto ||= bild.getBoundingClientRect().bottom > 70;
     if (ruhig || p >= 1) continue;
-    text.style.opacity = String(1 - p * 1.6); text.style.transform = `translateY(${p * 90}px)`;
+    text.style.opacity = String(Math.max(0, 1 - p * (hero.classList.contains('mit-formular') ? 3.4 : 1.6))); text.style.transform = `translateY(${p * 90}px)`;
   }
   wurzel.classList.toggle('foto', foto);
 };
