@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
 import Hero from '../components/Hero.astro'; import Karten from '../components/Karten.astro'; import Kunden from '../components/Kunden.astro'; import Buehne from '../components/Buehne.astro'; import Icon from '../components/Icon.astro'; import Objekte from '../components/Objekte.astro'; import Ablauf from '../components/Ablauf.astro'; import Bewertungen from '../components/Bewertungen.astro'; import Fragen from '../components/Fragen.astro';
 import { bild, objekte } from '../data/objekte'; import { regionen } from '../data/regionen'; import { verkauf } from '../data/ablauf';
-import elias from '../assets/team/elias-schmitt.jpg'; import susanne from '../assets/team/susanne-degenhardt.jpg';
+import Team from '../components/Team.astro';
 const fragen = [
   { f: 'Was kostet die Bewertung meiner Immobilie?', a: 'Nichts. Die Bewertung und das erste Beratungsgespräch sind für Verkäufer kostenlos und unverbindlich.' },
   { f: 'Wie lange dauert der Verkauf?', a: 'In der Regel finden wir innerhalb von 4 bis 6 Wochen einen Käufer. Lage, Zustand, Preis und vollständige Unterlagen haben darauf großen Einfluss.' },
@@ -20,7 +19,7 @@ const fragen = [
 <section class="band" style="padding-top:0"><div class="w kopf zeig" style="max-width:none"><h2>Von uns vermittelt</h2></div><Objekte liste={objekte.slice(0, 9)} film /><div class="w leiste"><a class="mehr" href="/referenzen">Alle Referenzen</a><div class="pfeile"><button type="button" aria-label="Zurück"><Icon n="winkel" /></button><button type="button" aria-label="Weiter"><Icon n="winkel" /></button></div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><div class="ablauf-kopf zeig"><h2>In fünf Schritten verkauft</h2><p class="lead">Sie wissen jederzeit, was gerade passiert und was als Nächstes kommt.</p></div><Ablauf schritte={verkauf}><a class="btn" href="/kontakt">Beratung vereinbaren</a></Ablauf></div></section>
 <Bewertungen />
-<section class="band" style="padding-top:0"><div class="w zwei mitte"><div class="team"><figure class="mensch zeig"><Image src={elias} alt="Elias Schmitt von Immowin Immobilien" widths={[400, 800]} sizes="(max-width:800px) 45vw, 23vw" /></figure><figure class="mensch zeig"><Image src={susanne} alt="Susanne Degenhardt von Immowin Immobilien" widths={[400, 800]} sizes="(max-width:800px) 45vw, 23vw" /></figure></div><div class="stapel zeig"><h2>Unsere Adresse ist der Taunusturm</h2><p class="lead">Mitten im Frankfurter Bankenviertel planen wir Ihren Verkauf. Wir kennen den Markt zwischen Frankfurt und Hanau, wir sagen offen, welcher Preis erreichbar ist, und wir verhandeln, bis das Ergebnis stimmt.</p><a class="mehr" href="/ueber-uns">Das ist Immowin</a></div></div></section>
+<section class="band team-band"><div class="w"><div class="ablauf-kopf zeig"><h2>Unsere Adresse ist der Taunusturm</h2><p class="lead">Mitten im Frankfurter Bankenviertel planen wir Ihren Verkauf. Wir kennen den Markt zwischen Frankfurt und Hanau, wir sagen offen, welcher Preis erreichbar ist, und wir verhandeln, bis das Ergebnis stimmt.</p><a class="mehr" href="/ueber-uns">Das ist Immowin</a></div><Team /></div></section>
 <section class="band" style="padding-top:0"><div class="w"><p class="lead zeig" style="margin-bottom:28px">In diesen Regionen verkaufen wir.</p><ul class="orte zeig">{regionen.map((r) => <li><a href={`/immobilienmakler/${r.slug}`}>{r.name}</a></li>)}</ul></div></section>
 <section class="band farbe"><div class="w zwei mitte"><h2 class="zeig">Sie möchten kaufen?</h2><div class="stapel zeig"><p class="lead">Lassen Sie sich vormerken. Dann erfahren Sie von neuen Immobilien, bevor sie öffentlich angeboten werden.</p><div class="btns"><a class="btn hell" href="/immobilie-kaufen">Suchprofil anlegen</a><a class="btn glas" href="/kaufnebenkosten-rechner">Kaufnebenkosten berechnen</a></div></div></div></section>
 <Fragen fragen={fragen} />
