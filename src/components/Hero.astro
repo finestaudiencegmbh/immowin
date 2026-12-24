@@ -10,9 +10,11 @@ const hero = document.querySelector<HTMLElement>('.hero')!, bild = hero.querySel
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const setze = () => {
   const h = hero.offsetHeight, p = h ? Math.min(1, Math.max(0, scrollY / h)) : 1;
-  wurzel.classList.toggle('foto', h > 0 && document.querySelector('.hero-bild')!.getBoundingClientRect().bottom > 70);
+  if (!ruhig && h) bild.style.setProperty('--p', String(p));
+  // Weißes Menü nur, solange das Foto wirklich hinter dem Menü liegt.
+  wurzel.classList.toggle('foto', h > 0 && bild.getBoundingClientRect().bottom > 70);
   if (ruhig || p >= 1) return;
-  bild.style.setProperty('--p', String(p)); text.style.opacity = String(1 - p * 1.6); text.style.transform = `translateY(${p * 90}px)`;
+  text.style.opacity = String(1 - p * 1.6); text.style.transform = `translateY(${p * 90}px)`;
 };
 addEventListener('scroll', setze, { passive: true }); addEventListener('resize', setze); setze();
 </script>
