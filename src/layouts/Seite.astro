@@ -64,12 +64,5 @@ document.querySelectorAll<HTMLElement>('.aussage p').forEach((p) => {
   const setze = () => { const r = p.closest('.aussage')!.getBoundingClientRect(), t = (innerHeight * 0.35 - r.top) / (r.height - innerHeight * 1.05); worte.forEach((w, i) => w.classList.toggle('an', t > i / worte.length)); };
   addEventListener('scroll', setze, { passive: true }); setze();
 });
-document.querySelectorAll<HTMLElement>('.film').forEach((film) => {
-  const [zurueck, vor] = document.querySelectorAll<HTMLButtonElement>('.leiste .pfeile button'); if (!vor) return;
-  const weiter = (r: number) => film.scrollBy({ left: r * (film.firstElementChild!.clientWidth + 24), behavior: 'smooth' });
-  zurueck.addEventListener('click', () => weiter(-1)); vor.addEventListener('click', () => weiter(1));
-  const stand = () => { zurueck.disabled = film.scrollLeft < 8; vor.disabled = film.clientWidth > 0 && film.scrollLeft > film.scrollWidth - film.clientWidth - 8; };
-  film.addEventListener('scroll', stand, { passive: true }); stand();
-});
 </script>
 </body></html>

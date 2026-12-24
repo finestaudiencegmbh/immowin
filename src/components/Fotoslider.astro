@@ -1,0 +1,72 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import sharp from 'sharp';
+import Icon from './Icon.astro';
+// datei: Pfad unter src/assets. titel und ort erscheinen, wenn gesetzt, unten im Foto.
+interface Foto { src: ImageMetadata; datei: string; alt: string; titel?: string; ort?: string }
+const { fotos, name, richtung = 1 } = Astro.props as { fotos: Foto[]; name: string; richtung?: 1 | -1 };
+// Der Schatten nimmt die Farben des Fotos auf: eine winzige, hochgezogene Kopie kostet beim Bewegen keine Leistung.
+const karten = await Promise.all(fotos.map(async (f) => {
+  const klein = await sharp(`src/assets/${f.datei}`).resize(12, 9, { fit: 'fill' }).blur(1.2).modulate({ saturation: 1.4, brightness: 0.95 }).png().toBuffer();
+  return { ...f, farbe: `url(data:image/png;base64,${klein.toString('base64')})` };
+}));
+---
+<div class="fotoslider" data-richtung={richtung}><div class="band-lauf" tabindex="0" role="group" aria-label={name}><div class="band-zug">{[0, 1].map((satz) => karten.map((k) => <figure aria-hidden={satz ? 'true' : undefined}><div class="karte" style={{ '--farbe': k.farbe }}><div><Image src={k.src} alt={satz ? '' : k.alt} widths={[440, 760, 1080]} sizes="(max-width:800px) 78vw, 460px" draggable="false" />{k.titel && <figcaption><b>{k.titel}</b><span>{k.ort}</span></figcaption>}</div></div></figure>))}</div></div><div class="w slider-fuss"><div class="pfeile" role="group" aria-label={`${name}, blättern`}><button type="button" data-schritt="-1" aria-label="Zurück"><Icon n="winkel" /></button><button type="button" data-schritt="1" aria-label="Weiter"><Icon n="winkel" /></button></div><slot /></div></div>
+<script>
+// Der Zug bewegt sich per transform auf der Grafikkarte. Alle Eingaben ändern nur Ort und Tempo, eine einzige Schleife zeichnet.
+document.querySelectorAll<HTMLElement>('.fotoslider').forEach((slider) => {
+const lauf = slider.querySelector<HTMLElement>('.band-lauf')!, zug = lauf.querySelector<HTMLElement>('.band-zug')!;
+const bilder = [...zug.children] as HTMLElement[], TEMPO = 0.045 * Number(slider.dataset.richtung);
+let ort = 0, tempo = 0, fenster = 0, rest = 0, satz = 0, breite = 0, zuletzt = 0, warten = 0, laeuft = false, sichtbar = false, maus = false;
+const gestoppt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let griff: { id: number; x: number; t: number; zieht: boolean } | null = null, gezogen = false;
+const miss = () => { fenster = lauf.clientWidth; breite = bilder[1].offsetLeft - bilder[0].offsetLeft; satz = bilder[bilder.length / 2].offsetLeft - bilder[0].offsetLeft; };
+const gross = () => zug.querySelector('.gross-bild');
+const pause = (ms: number) => { warten = performance.now() + ms; };
+const male = () => { if (satz) ort = ((ort % satz) + satz) % satz; zug.style.transform = `translate3d(${-ort}px,0,0)`; woelbe(); };
+// Sanfte Wölbung: Karten am Rand drehen sich leicht zur Mitte. Nur sichtbare Karten werden angefasst.
+const woelbe = () => {
+  if (!breite) return;
+  const erste = Math.max(0, Math.floor(ort / breite) - 1), letzte = Math.min(bilder.length - 1, Math.ceil((ort + fenster) / breite) + 1);
+  for (let i = erste; i <= letzte; i++) {
+    const d = Math.max(-1, Math.min(1, (i * breite + breite / 2 - ort - fenster / 2) / (fenster / 2 + breite / 2)));
+    bilder[i].style.transform = `perspective(1300px) rotateY(${-d * 24}deg) scale(${1 - Math.abs(d) * 0.07})`;
+  }
+};
+const takt = (t: number) => {
+  if (!sichtbar) { laeuft = false; return; }
+  const dt = Math.min(50, Math.max(0, t - zuletzt)); zuletzt = t;
+  if (!griff?.zieht) {
+    const ziel = gestoppt || maus || lauf.matches(':focus-visible') || gross() || t < warten ? 0 : TEMPO;
+    tempo += (ziel - tempo) * (1 - Math.exp(-dt / 260));
+    const s = rest * (1 - Math.exp(-dt / 130)); rest = Math.abs(rest) < 0.05 ? 0 : rest - s;
+    ort += tempo * dt + s;
+  }
+  male(); requestAnimationFrame(takt);
+};
+const schritt = (r: number) => { pause(3000); rest += r * breite; };
+lauf.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') maus = true; });
+lauf.addEventListener('pointerleave', () => { maus = false; });
+lauf.addEventListener('pointerdown', (e) => { if (e.button) return; griff = { id: e.pointerId, x: e.clientX, t: e.timeStamp, zieht: false }; gezogen = false; });
+lauf.addEventListener('pointermove', (e) => {
+  if (griff?.id !== e.pointerId) return;
+  const dx = e.clientX - griff.x;
+  if (!griff.zieht) { if (Math.abs(dx) < 7) return; griff.zieht = gezogen = true; rest = tempo = 0; lauf.setPointerCapture(e.pointerId); lauf.classList.add('zieht'); griff.x = e.clientX; griff.t = e.timeStamp; return; }
+  const dt = Math.max(1, e.timeStamp - griff.t); ort -= dx; tempo = tempo * 0.6 - (dx / dt) * 0.4; griff.x = e.clientX; griff.t = e.timeStamp;
+});
+const los = (e: PointerEvent) => { if (griff?.id !== e.pointerId) return; if (griff.zieht) { if (e.timeStamp - griff.t > 90) tempo = 0; tempo = Math.max(-2.5, Math.min(2.5, tempo)); pause(1600); } griff = null; lauf.classList.remove('zieht'); };
+lauf.addEventListener('pointerup', los); lauf.addEventListener('pointercancel', los);
+lauf.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); tempo = 0; ort += e.deltaX; pause(1200); }, { passive: false });
+lauf.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); schritt(e.key === 'ArrowRight' ? 1 : -1); } });
+document.addEventListener('click', (e) => {
+  if (gezogen) { gezogen = false; return; }
+  const ziel = (e.target as HTMLElement).closest<HTMLElement>('.band-zug figure'), f = ziel && zug.contains(ziel) ? ziel : null, alt = gross(); alt?.classList.remove('gross-bild'); if (f && f !== alt) f.classList.add('gross-bild');
+});
+slider.querySelectorAll<HTMLButtonElement>('[data-schritt]').forEach((k) => k.addEventListener('click', () => schritt(Number(k.dataset.schritt))));
+addEventListener('resize', miss); new ResizeObserver(miss).observe(zug);
+// Fotos laden, bevor der Slider ins Bild kommt, damit unterwegs nichts nachlädt.
+const vorab = new IntersectionObserver(([e]) => { if (e.isIntersecting) { zug.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); vorab.disconnect(); } }, { rootMargin: '1200px' }); vorab.observe(lauf);
+new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar && !laeuft) { laeuft = true; miss(); zuletzt = performance.now(); requestAnimationFrame(takt); } }).observe(lauf);
+});
+</script>

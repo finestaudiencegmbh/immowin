@@ -17,8 +17,8 @@ const weich = (x: number, von: number, bis: number) => { const t = Math.min(1, M
 const setze = () => {
   const r = weg.getBoundingClientRect(), v = halt.offsetHeight; if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
   // Das Bild wächst beim Hereinscrollen aus dem Weiß auf volle Breite und zieht sich am Ende wieder zusammen.
-  const rein = weich(1 - r.top / v, 0, 1), raus = weich(r.bottom / v, 0, 1), rand = 1 - Math.min(rein, raus);
-  grund.style.clipPath = `inset(0 ${rand * 9}% round ${rand * 72}px)`; grund.style.opacity = String(0.15 + 0.85 * weich(1 - r.top / v, 0.05, 0.75));
+  const rein = weich(1 - r.top / v, 0, 1), raus = weich(r.bottom / v, 0, 1), rand = 1 - rein, ende = 1 - raus;
+  grund.style.clipPath = `inset(0 ${rand * 9}% round ${rand * 72}px)`; halt.style.clipPath = ende > 0 ? `inset(0 ${ende * 3}% round ${ende * 72}px)` : 'none'; grund.style.opacity = String(0.15 + 0.85 * weich(1 - r.top / v, 0.05, 0.75));
   // Erst steht die Headline groß im Bild, dann wird sie klein und bleibt über den Karten stehen. Jede Karte hält lange still.
   const p = -r.top / (r.height - v), auf = weich(p, 0.09, 0.21), l = auf - 1 + weich(p, 0.41, 0.51) + weich(p, 0.71, 0.81);
   const oben = karten[0].offsetTop, hoehe = titel.offsetHeight, klein = Math.min(innerWidth > 800 ? 0.42 : 0.5, (oben - 90) / hoehe), mitte = (64 + v) / 2, ziel = oben - 13 - (hoehe * klein) / 2;
