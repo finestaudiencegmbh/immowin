@@ -2,7 +2,8 @@
 import Icon from './Icon.astro';
 const { schritte } = Astro.props as { schritte: { i: string; h: string; t: string }[] };
 ---
-<ol class="ablauf">{schritte.map((s) => <li><span class="knoten"><Icon n={s.i} /></span><div><h3>{s.h}</h3><p>{s.t}</p></div></li>)}</ol>
+<ol class:list={['ablauf', { auslauf: Astro.slots.has('default') }]}>{schritte.map((s) => <li><span class="knoten"><Icon n={s.i} /></span><div><h3>{s.h}</h3><p>{s.t}</p></div></li>)}</ol>
+{Astro.slots.has('default') && <div class="ablauf-ende zeig"><slot /></div>}
 <script>
 // Die Linie füllt sich mit dem Scrollen, erreichte Schritte werden blau.
 const listen = [...document.querySelectorAll<HTMLElement>('.ablauf')];
