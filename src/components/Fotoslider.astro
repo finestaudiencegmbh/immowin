@@ -2,7 +2,6 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import sharp from 'sharp';
-import Icon from './Icon.astro';
 // datei: Pfad unter src/assets. titel und ort erscheinen, wenn gesetzt, unten im Foto.
 interface Foto { src: ImageMetadata; datei: string; alt: string; titel?: string; ort?: string }
 const { fotos, name } = Astro.props as { fotos: Foto[]; name: string };
@@ -12,7 +11,7 @@ const karten = await Promise.all(fotos.map(async (f) => {
   return { ...f, farbe: `url(data:image/png;base64,${klein.toString('base64')})` };
 }));
 ---
-<div class="fotoslider"><div class="band-lauf" tabindex="0" role="group" aria-label={name}><div class="band-zug">{[0, 1].map((satz) => karten.map((k) => <figure aria-hidden={satz ? 'true' : undefined}><div class="karte" style={{ '--farbe': k.farbe }}><div><Image src={k.src} alt={satz ? '' : k.alt} widths={[440, 760, 1080]} sizes="(max-width:800px) 78vw, 460px" draggable="false" />{k.titel && <figcaption><b>{k.titel}</b><span>{k.ort}</span></figcaption>}</div></div></figure>))}</div></div><div class="w slider-fuss"><div class="pfeile" role="group" aria-label={`${name}, blättern`}><button type="button" data-schritt="-1" aria-label="Zurück"><Icon n="winkel" /></button><button type="button" data-schritt="1" aria-label="Weiter"><Icon n="winkel" /></button></div><slot /></div></div>
+<div class="fotoslider"><div class="band-lauf" tabindex="0" role="group" aria-label={name}><div class="band-zug">{[0, 1].map((satz) => karten.map((k) => <figure aria-hidden={satz ? 'true' : undefined}><div class="karte" style={{ '--farbe': k.farbe }}><div><Image src={k.src} alt={satz ? '' : k.alt} widths={[440, 760, 1080]} sizes="(max-width:800px) 78vw, 460px" draggable="false" />{k.titel && <figcaption><b>{k.titel}</b><span>{k.ort}</span></figcaption>}</div></div></figure>))}</div></div>{Astro.slots.has('default') && <div class="w slider-fuss"><slot /></div>}</div>
 <script>
 // Der Zug bewegt sich per transform auf der Grafikkarte. Alle Eingaben ändern nur Ort und Tempo, eine einzige Schleife zeichnet.
 document.querySelectorAll<HTMLElement>('.fotoslider').forEach((slider) => {
@@ -63,7 +62,6 @@ document.addEventListener('click', (e) => {
   if (gezogen) { gezogen = false; return; }
   const ziel = (e.target as HTMLElement).closest<HTMLElement>('.band-zug figure'), f = ziel && zug.contains(ziel) ? ziel : null, alt = gross(); alt?.classList.remove('gross-bild'); if (f && f !== alt) f.classList.add('gross-bild');
 });
-slider.querySelectorAll<HTMLButtonElement>('[data-schritt]').forEach((k) => k.addEventListener('click', () => schritt(Number(k.dataset.schritt))));
 addEventListener('resize', miss); new ResizeObserver(miss).observe(zug);
 // Fotos laden, bevor der Slider ins Bild kommt, damit unterwegs nichts nachlädt.
 const vorab = new IntersectionObserver(([e]) => { if (e.isIntersecting) { zug.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); vorab.disconnect(); } }, { rootMargin: '1200px' }); vorab.observe(lauf);
