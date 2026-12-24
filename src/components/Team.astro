@@ -4,7 +4,7 @@ import elias from '../assets/team/elias-schmitt.jpg';
 import susanne from '../assets/team/susanne-degenhardt.jpg';
 const team = [
   { bild: elias, name: 'Elias Schmitt', rolle: 'Inhaber', alt: 'Elias Schmitt im blauen Anzug' },
-  { bild: susanne, name: 'Susanne Degenhardt', rolle: 'Immowin Immobilien', alt: 'Susanne Degenhardt vor einem Bürogebäude' },
+  { bild: susanne, name: 'Susanne Degenhardt', rolle: 'Backoffice', alt: 'Susanne Degenhardt vor einem Bürogebäude' },
 ];
 ---
-<div class="team">{team.map((m) => <figure class="mensch zeig"><Image src={m.bild} alt={m.alt} widths={[600, 900, 1122]} sizes="(max-width:700px) 92vw, 46vw" /><figcaption><b>{m.name}</b>{m.rolle}</figcaption></figure>)}</div>
+<div class="team">{team.map((m) => <figure class="mensch zeig"><Image src={m.bild} alt={m.alt} widths={[400, 600, 900]} sizes="(max-width:800px) 46vw, 370px" /><figcaption><b>{m.name}</b>{m.rolle}</figcaption></figure>)}</div>
