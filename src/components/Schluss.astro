@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const arten = [['wohnung', 'Wohnung'], ['haus', 'Haus'], ['mehrfamilienhaus', 'Mehrfamilienhaus'], ['grundstueck', 'Grundstück'], ['gewerbe', 'Gewerbe']];
+---
+<section class="band schluss"><div class="w"><h2 class="zeig">Was ist Ihre Immobilie wert?</h2><p class="lead zeig">Wählen Sie Ihre Immobilie aus. Der Rest dauert etwa zwei Minuten.</p><div class="arten zeig">{arten.map(([k, n]) => <a href={`/immobilienbewertung?art=${k}`}><Icon n={k} />{n}</a>)}</div></div></section>

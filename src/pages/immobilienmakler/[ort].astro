@@ -1,11 +1,11 @@
 ---
-import Glasboxen from '../../components/Glasboxen.astro'; import skyline from '../../assets/skyline-frankfurt.jpg'; import abend from '../../assets/villa-abend.jpg'; import Seite from '../../layouts/Seite.astro'; import Auftakt from '../../components/Auftakt.astro'; import Objekte from '../../components/Objekte.astro'; import Fragen from '../../components/Fragen.astro'; import Bewertungen from '../../components/Bewertungen.astro';
-import { bild, objekte } from '../../data/objekte'; import { regionen } from '../../data/regionen';
+import Schluss from '../../components/Schluss.astro'; import Glasboxen from '../../components/Glasboxen.astro'; import turm from '../../assets/taunusturm.jpg'; import garten from '../../assets/villa-garten.jpg'; import abend from '../../assets/villa-abend.jpg'; import Seite from '../../layouts/Seite.astro'; import Auftakt from '../../components/Auftakt.astro'; import Objekte from '../../components/Objekte.astro'; import Fragen from '../../components/Fragen.astro'; import Bewertungen from '../../components/Bewertungen.astro';
+import { objekte } from '../../data/objekte'; import { regionen } from '../../data/regionen';
 export const getStaticPaths = () => regionen.map((r) => ({ params: { ort: r.slug }, props: { r } }));
-const { r } = Astro.props; const eigene = objekte.filter((o) => o.region === r.slug); const titelbild = objekte.find((o) => o.datei === r.bild)!;
+const { r } = Astro.props; const eigene = objekte.filter((o) => o.region === r.slug);
 ---
-<Seite titel={r.titel} beschreibung={r.beschreibung} pfad={[{ name: `Immobilienmakler ${r.name}` }]} fragen={r.fragen}>
-<Auftakt src={bild(r.bild)} alt={`${titelbild.art} in ${titelbild.ort}`} text={`${titelbild.art} in ${titelbild.ort}`}><h1>Immobilienmakler {r.in}</h1><p class="lead">{r.intro}</p><div class="btns"><a class="btn" href="/immobilienbewertung">Immobilie bewerten lassen</a><a class="btn zweit" href="/kontakt">Beratung vereinbaren</a></div></Auftakt>
-<Glasboxen titel={`Worauf es beim Verkauf ${r.in} ankommt`} bild={r.slug === 'frankfurt' ? skyline : abend} punkte={r.abschnitte} />
+<Seite titel={r.titel} beschreibung={r.beschreibung} pfad={[{ name: `Immobilienmakler ${r.name}` }]} fragen={r.fragen} schluss={false}>
+<Auftakt {...r.bild}><h1>Immobilienmakler {r.in}</h1><p class="lead">{r.intro}</p><div class="btns"><a class="btn" href="/immobilienbewertung">Immobilie bewerten lassen</a><a class="btn zweit" href="/kontakt">Beratung vereinbaren</a></div></Auftakt>
+<Glasboxen titel={`Worauf es beim Verkauf ${r.in} ankommt`} bild={r.slug === 'frankfurt' ? turm : r.slug === 'wiesbaden' ? garten : abend} punkte={r.abschnitte} />
 {eigene.length > 1 && <section class="band"><div class="w"><div class="kopf zeig"><h2>Vermittelte Immobilien {r.in}</h2></div><Objekte liste={eigene} /></div></section>}
-<Bewertungen /><section class="band" style="padding-top:0"><div class="w stapel"><h2>Hier sind wir unter anderem tätig</h2><ul class="liste">{r.orte.map((o) => <li>{o}</li>)}</ul></div></section><Fragen fragen={r.fragen} /></Seite>
+<Bewertungen /><section class="band" style="padding-top:0"><div class="w stapel"><h2>Hier sind wir unter anderem tätig</h2><ul class="liste">{r.orte.map((o) => <li>{o}</li>)}</ul></div></section><Schluss /><Fragen fragen={r.fragen} /></Seite>

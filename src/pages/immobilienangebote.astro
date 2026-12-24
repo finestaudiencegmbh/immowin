@@ -1,7 +1,7 @@
 ---
-import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/Auftakt.astro'; import abend from '../assets/villa-abend.jpg'; import Inserate from '../components/Inserate.astro';
+import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/Auftakt.astro'; import skyline from '../assets/skyline-frankfurt.jpg'; import Inserate from '../components/Inserate.astro';
 ---
 <Seite titel="Immobilienangebote Frankfurt und Rhein-Main | Immowin" beschreibung="Aktuelle Wohnungen, Häuser und Anlageobjekte von Immowin Immobilien in Frankfurt, Offenbach, Hanau und dem Rhein-Main-Gebiet." pfad={[{ name: 'Immobilienangebote' }]} schluss={false}>
-<Auftakt src={abend} alt="Moderne Villa am Abend"><h1>Unsere aktuellen Immobilien</h1><p class="lead">Wohnungen, Häuser und Anlageobjekte im Rhein&#8209;Main&#8209;Gebiet. Ein Klick öffnet das vollständige Exposé bei ImmoScout24.</p></Auftakt>
+<Auftakt src={skyline} alt="Skyline von Frankfurt am Main am Abend"><h1>Unsere aktuellen Immobilien</h1><p class="lead">Wohnungen, Häuser und Anlageobjekte im Rhein&#8209;Main&#8209;Gebiet. Ein Klick öffnet das vollständige Exposé bei ImmoScout24.</p></Auftakt>
 <section class="band"><div class="w"><Inserate /></div></section>
 <section class="band farbe"><div class="w"><div class="ablauf-kopf zeig"><h2>Nichts Passendes dabei?</h2><p class="lead">Sagen Sie uns, was Sie suchen. Dann melden wir uns, bevor die nächste Immobilie öffentlich angeboten wird.</p><a class="btn hell" href="/immobilie-kaufen">Suchprofil anlegen</a></div></div></section></Seite>

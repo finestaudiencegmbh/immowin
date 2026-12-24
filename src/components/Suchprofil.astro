@@ -1,8 +1,8 @@
 ---
 import Assistent from './Assistent.astro'; import Wahl from './Wahl.astro'; import Regler from './Regler.astro'; import Zaehler from './Zaehler.astro'; import KontaktSchritt from './KontaktSchritt.astro';
-import { arten, artBilder } from '../data/formulare'; import { regionen } from '../data/regionen'; import { bild } from '../data/objekte';
+import { arten, artBilder } from '../data/formulare'; import { regionen } from '../data/regionen'; import esszimmer from '../assets/esszimmer.jpg';
 ---
-<Assistent formular="Suchprofil" knopf="Suchprofil absenden" titel="Ihr Suchprofil" bilder={{ start: bild('neubauwohnung-hanau'), ...artBilder }}>
+<Assistent formular="Suchprofil" knopf="Suchprofil absenden" titel="Ihr Suchprofil" bilder={{ start: esszimmer, ...artBilder }}>
 <section class="schritt"><h2 tabindex="-1">Was suchen Sie?</h2><Wahl name="gesucht" titel="Art der Immobilie" optionen={arten} pflicht /></section>
 <section class="schritt"><div><h2 tabindex="-1">Wo möchten Sie kaufen?</h2><p>Tippen Sie an, was infrage kommt. Mehrere Orte sind möglich.</p></div><div class="orte-wahl">{regionen.map((r) => <button type="button" aria-pressed="false">{r.name}</button>)}</div><div class="feld"><label for="s-ort">Ihre Wunschorte</label><input id="s-ort" name="ort" required maxlength="200" placeholder="Oder hier eintippen" data-fehler="Bitte wählen Sie mindestens einen Ort."></div></section>
 <section class="schritt"><h2 tabindex="-1">Was darf sie kosten?</h2><Regler id="s-budget" name="budget" titel="Budget bis" einheit="€" min={50000} max={2000000} schritt={10000} start={400000} /><Zaehler id="s-zimmer" name="zimmer" titel="Zimmer mindestens" einheit="Zimmer" start="3" fuer="wohnung haus" /></section>

@@ -14,5 +14,5 @@ const setze = () => listen.forEach((l) => {
   l.style.setProperty('--ende', `${r.bottom - k[k.length - 1]}px`);
   [...l.children].forEach((e, i) => e.classList.toggle('an', k[i] <= mitte));
 });
-addEventListener('scroll', setze, { passive: true }); addEventListener('resize', setze); setze();
+let wartet = false; addEventListener('scroll', () => { if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; setze(); }); } }, { passive: true }); addEventListener('resize', setze); setze();
 </script>

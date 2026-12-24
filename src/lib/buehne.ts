@@ -26,8 +26,9 @@ export function starte(buehne: HTMLElement) {
   let renderer: T.WebGLRenderer;
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { buehne.classList.add('ohne3d'); return; }
   const mobil = matchMedia('(max-width:800px)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobil ? 1.75 : 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  let dichte = Math.min(devicePixelRatio, mobil ? 1.6 : 2), langsam = 0, stand = NaN;
+  renderer.setPixelRatio(dichte);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   const szene = new T.Scene(), kamera = new T.PerspectiveCamera(26, 1, 1, 200);
   const pm = new T.PMREMGenerator(renderer); szene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
@@ -46,18 +47,22 @@ export function starte(buehne: HTMLElement) {
 
   function bild(jetzt: number) {
     laeuft = false; if (!sichtbar || !b || !h) return;
-    const dt = Math.min(0.05, (jetzt - letzte) / 1000 || 0.016); letzte = jetzt;
+    const luecke = jetzt - letzte, dt = Math.min(0.05, luecke / 1000 || 0.016); letzte = jetzt;
+    // Kommt ein Gerät nicht hinterher, wird das Bild etwas gröber gerechnet statt zu ruckeln.
+    langsam = luecke > 24 && luecke < 200 ? langsam + 1 : Math.max(0, langsam - 0.5); if (langsam > 14 && dichte > 1) { dichte = Math.max(1, dichte - 0.3); langsam = 0; renderer.setPixelRatio(dichte); renderer.setSize(b, h, false); }
     const zug = ruhig ? 1 : 1 - Math.exp(-dt * 7); p += (ziel - p) * zug; mx += (zx - mx) * zug * 0.5; my += (zy - my) * zug * 0.5;
     const l = lage(p), start = ruhig ? 1 : anfang ? Math.min(1, Math.max(0, jetzt - anfang) / 2100) : 0, bau = (1 - start) ** 3, flach = h <= 520, schmal = !flach && (b <= 800 || b <= h);
     haus.g.og.position.y = haus.ogY + l.og + bau * 6; haus.g.dach.position.y = haus.dachY + l.dach + bau * 13;
+    // Schatten nur neu berechnen, wenn sich am Haus wirklich etwas bewegt.
+    const neu = haus.g.og.position.y * 31 + haus.g.dach.position.y; if (neu !== stand) { stand = neu; renderer.shadowMap.needsUpdate = true; }
     haus.m.rasen.color.copy(rasen).lerp(blau, l.lage * 0.92);
     const n = l.nacht; szene.environmentIntensity = 0.62 - n * 0.53; sonne.intensity = 2.6 - n * 1.7; sonne.color.set(n > 0.5 ? '#6f8fff' : '#fff3e2');
     haus.lichter.forEach((x) => (x.intensity = n * 34)); haus.m.glas.emissiveIntensity = n * 0.75; haus.m.lampe.emissiveIntensity = n * 3; haus.m.wasser.emissiveIntensity = n * 0.75;
     renderer.toneMappingExposure = 1.02 + n * 0.12; (boden.material as T.ShadowMaterial).opacity = 0.13 + n * 0.25;
-    const seite = b / h, faktor = schmal ? Math.max(1.12, 1.02 / seite) : Math.max(1, 1.55 / seite), abstand = l.abstand * faktor * (1 + bau * 0.12);
+    const seite = b / h, faktor = schmal ? Math.max(1.12, 1.02 / seite) * (h < 720 ? 1.07 : 1) : Math.max(1, 1.55 / seite), abstand = l.abstand * faktor * (1 + bau * 0.12);
     const w = T.MathUtils.degToRad(l.winkel + mx * 7 - bau * 40), e = T.MathUtils.degToRad(l.hoehe + my * 3), mitte = 2.6 + (l.og + l.dach) * 0.32;
     kamera.aspect = seite; kamera.position.set(Math.sin(w) * Math.cos(e) * abstand, mitte + Math.sin(e) * abstand, Math.cos(w) * Math.cos(e) * abstand); kamera.lookAt(0, mitte, 0);
-    kamera.setViewOffset(b, h, schmal ? 0 : -(flach ? 0.22 : l.dx) * b, (schmal ? l.mdy : flach ? -0.04 : l.dy) * h, b, h); kamera.updateMatrixWorld();
+    kamera.setViewOffset(b, h, schmal ? 0 : -(flach ? 0.22 : l.dx) * b, (schmal ? l.mdy - (h < 720 ? 0.045 : 0) : flach ? -0.04 : l.dy) * h, b, h); kamera.updateMatrixWorld();
     halt.style.backgroundColor = `#${f.copy(weiss).lerp(nachtblau, n).getHexString()}`; document.documentElement.classList.toggle('nachts', n > 0.45 && halt.getBoundingClientRect().bottom > 40);
     renderer.render(szene, kamera);
     for (const t of texte) { const von = +t.dataset.von!, bis = +t.dataset.bis!, a = von <= 0 ? 1 : Math.min(1, Math.max(0, (p - von) / 0.045)), z = bis >= 1 ? 1 : Math.min(1, Math.max(0, (bis - p) / 0.045)), o = Math.min(a, z); t.style.opacity = String(o); t.style.transform = `translateY(${ruhig ? 0 : (1 - a) * 36 - (1 - z) * 36}px)`; t.style.visibility = o < 0.02 ? 'hidden' : 'visible'; }
@@ -71,6 +76,8 @@ export function starte(buehne: HTMLElement) {
   // Das Haus setzt sich erst zusammen, wenn es wirklich zu sehen ist.
   const los1 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { anfang = performance.now(); los1.disconnect(); los(); } }, { rootMargin: '0px 0px -45%' }); los1.observe(buehne);
   new ResizeObserver(groesse).observe(halt);
+  // Einmal vorab zeichnen, damit beim Hereinscrollen nichts mehr vorbereitet werden muss.
+  setTimeout(() => { if (sichtbar || !b || !h) return; kamera.aspect = b / h; kamera.position.set(20, 12, 40); kamera.lookAt(0, 2.6, 0); kamera.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; renderer.render(szene, kamera); }, 900);
   new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) { messe(); los(); } else document.documentElement.classList.remove('nachts'); }).observe(buehne);
 }
 document.querySelectorAll<HTMLElement>('.buehne').forEach(starte);
