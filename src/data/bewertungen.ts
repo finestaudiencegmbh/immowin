@@ -3,7 +3,7 @@
  * Texte immer wörtlich übernehmen, Tippfehler inklusive. Gekürzte Stellen mit […] kennzeichnen.
  */
 export interface Bewertung { name: string; text: string; sterne: 1 | 2 | 3 | 4 | 5; datum?: string }
-export const gesamt = '5,0 von 5 Sternen bei über 80 Google Bewertungen';
+export const gesamt = '5,0 von 5 Sternen bei Google';
 export const bewertungen: Bewertung[] = [
   { name: 'Karla Schäfer', sterne: 5, text: 'Wir haben uns von Anfang an sehr wohl gefühlt. Herr Schmitt hat immer super schnell geantwortet und alle unsere Fragen geklärt. Er ist leidenschaftlich bei seiner Arbeit dabei und wirkt dabei keineswegs aufgesetzt. Wir können ihn herzlich weiterempfehlen.' },
   { name: 'Sandra Schmitz', sterne: 5, text: 'Herr Schmitt hat uns beim Verkauf unserer Eigentumswohnung hervorragend begleitet. Die gesamte Abwicklung verlief professionell, zuverlässig und unkompliziert. Dank seiner kompetenten Beratung, seiner guten Erreichbarkeit und seines Engagements fühlten wir uns bestens betreut. Wir können Herrn Schmitt weiterempfehlen und bedanken uns für die angenehme Zusammenarbeit. […]' },
