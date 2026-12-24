@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import turm from '../assets/taunusturm.jpg';
 ---
 <section class="hero"><div class="hero-bild"><Image src={turm} alt="Der Taunusturm in Frankfurt am Main vor blauem Himmel" widths={[900, 1600, 2400]} sizes="100vw" quality={78} loading="eager" fetchpriority="high" /></div>
-<div class="w hero-text"><h1><small>Immobilienmakler für Frankfurt und Rhein-Main</small>Wir verkaufen Frankfurt.</h1><p class="lead">Aus dem Taunusturm vermarkten wir Wohnungen, Häuser und Mehrfamilienhäuser in der ganzen Region.</p><div class="btns"><a class="btn hell" href="/immobilienbewertung">Immobilie bewerten lassen</a><a class="btn glas" href="/kontakt">Beratung vereinbaren</a></div>
+<div class="w hero-text"><h1><small>Immobilienmakler für Frankfurt und Rhein-Main</small>Wir verkaufen Frankfurt.</h1><p class="lead">Aus dem Taunusturm vermarkten wir Wohnungen, Häuser und Mehrfamilienhäuser in der ganzen Region.</p><div class="btns"><a class="btn hell" href="/immobilienbewertung">Immobilie bewerten lassen</a><a class="btn glas" href="/kontakt">Kontakt aufnehmen</a></div>
 <ul class="fakten"><li><b>Über 250</b>vermittelte Immobilien</li><li><b>4 bis 6 Wochen</b>bis zum Käufer, in der Regel</li><li><b>Taunusturm</b>Taunustor 1, Frankfurt</li></ul></div></section>
 <script>
 const hero = document.querySelector<HTMLElement>('.hero')!, bild = hero.querySelector<HTMLElement>('.hero-bild')!, text = hero.querySelector<HTMLElement>('.hero-text')!, wurzel = document.documentElement;
