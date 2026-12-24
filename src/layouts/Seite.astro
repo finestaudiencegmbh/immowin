@@ -42,7 +42,7 @@ if (fragen) graph.push({ '@type': 'FAQPage', mainEntity: fragen.map((q) => ({ '@
 </div></header>
 <main id="inhalt">
 <slot />
-{schluss && <section class="band schluss"><div class="w"><h2 class="zeig">Was ist Ihre Immobilie wert?</h2><p class="lead zeig">Zwei Minuten für Ihre Angaben. Die Einschätzung kommt persönlich von Elias Schmitt.</p><div class="arten zeig">{arten.map(([k, n]) => <a href={`/immobilienbewertung?art=${k}`}><Icon n={k} />{n}</a>)}</div><a class="mehr zeig" href={`tel:${firma.telefonLink}`}>Oder anrufen: {firma.telefon}</a></div></section>}
+{schluss && <section class="band schluss"><div class="w"><h2 class="zeig">Was ist Ihre Immobilie wert?</h2><p class="lead zeig">Zwei Minuten für Ihre Angaben. Die Auswertung kommt von uns, nicht von einem Algorithmus.</p><div class="arten zeig">{arten.map(([k, n]) => <a href={`/immobilienbewertung?art=${k}`}><Icon n={k} />{n}</a>)}</div><a class="mehr zeig" href={`tel:${firma.telefonLink}`}>Oder anrufen: {firma.telefon}</a></div></section>}
 </main>
 <footer class="fuss"><div class="w"><div class="gitter">
 <div><a class="logo" href="/" aria-label="Immowin Immobilien, Startseite"><Logo /></a><address>{firma.gebaeude}, {firma.strasse}<br>{firma.plz} {firma.ort}<br><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br><a href={`mailto:${firma.email}`}>{firma.email}</a></address></div>

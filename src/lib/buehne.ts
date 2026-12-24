@@ -39,8 +39,8 @@ export function starte(buehne: HTMLElement) {
 
   const weiss = new T.Color('#ffffff'), nachtblau = new T.Color('#0b1632'), f = new T.Color(), rasen = haus.m.rasen.color.clone(), blau = new T.Color('#1b2f63'), v = new T.Vector3();
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let b = 0, h = 0, ziel = 0, p = 0, mx = 0, my = 0, zx = 0, zy = 0, sichtbar = true, laeuft = false, letzte = 0;
-  const anfang = performance.now();
+  let b = 0, h = 0, ziel = 0, p = 0, mx = 0, my = 0, zx = 0, zy = 0, sichtbar = false, laeuft = false, letzte = 0;
+  let anfang = 0;
   const messe = () => { const r = buehne.getBoundingClientRect(); ziel = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - halt.clientHeight))); };
   const groesse = () => { b = halt.clientWidth; h = halt.clientHeight; if (!b || !h) return; renderer.setSize(b, h, false); messe(); los(); };
 
@@ -48,7 +48,7 @@ export function starte(buehne: HTMLElement) {
     laeuft = false; if (!sichtbar || !b || !h) return;
     const dt = Math.min(0.05, (jetzt - letzte) / 1000 || 0.016); letzte = jetzt;
     const zug = ruhig ? 1 : 1 - Math.exp(-dt * 7); p += (ziel - p) * zug; mx += (zx - mx) * zug * 0.5; my += (zy - my) * zug * 0.5;
-    const l = lage(p), start = ruhig ? 1 : Math.min(1, (jetzt - anfang) / 2100), bau = (1 - start) ** 3, flach = h <= 520, schmal = !flach && (b <= 800 || b <= h);
+    const l = lage(p), start = ruhig ? 1 : anfang ? Math.min(1, Math.max(0, jetzt - anfang) / 2100) : 0, bau = (1 - start) ** 3, flach = h <= 520, schmal = !flach && (b <= 800 || b <= h);
     haus.g.og.position.y = haus.ogY + l.og + bau * 6; haus.g.dach.position.y = haus.dachY + l.dach + bau * 13;
     haus.m.rasen.color.copy(rasen).lerp(blau, l.lage * 0.92);
     const n = l.nacht; szene.environmentIntensity = 0.62 - n * 0.53; sonne.intensity = 2.6 - n * 1.7; sonne.color.set(n > 0.5 ? '#6f8fff' : '#fff3e2');
@@ -63,11 +63,13 @@ export function starte(buehne: HTMLElement) {
     for (const t of texte) { const von = +t.dataset.von!, bis = +t.dataset.bis!, a = von <= 0 ? 1 : Math.min(1, Math.max(0, (p - von) / 0.045)), z = bis >= 1 ? 1 : Math.min(1, Math.max(0, (bis - p) / 0.045)), o = Math.min(a, z); t.style.opacity = String(o); t.style.transform = `translateY(${ruhig ? 0 : (1 - a) * 36 - (1 - z) * 36}px)`; t.style.visibility = o < 0.02 ? 'hidden' : 'visible'; }
     for (const t of marken) { const [von, bis] = t.dataset.zeit!.split(' ').map(Number), an = p > von && p < bis; t.classList.toggle('an', an); if (!an) continue; const [x, y, z] = t.dataset.punkt!.split(' ').map(Number); v.set(x, y, z).applyMatrix4(haus.g[t.dataset.teil as keyof typeof haus.g].matrixWorld).project(kamera); t.style.transform = `translate(${((v.x + 1) / 2) * b}px,${((1 - v.y) / 2) * h}px)`; }
     buehne.classList.add('bereit');
-    if (start < 1 || Math.abs(ziel - p) > 0.0002 || Math.abs(zx - mx) + Math.abs(zy - my) > 0.003) los();
+    if ((anfang && start < 1) || Math.abs(ziel - p) > 0.0002 || Math.abs(zx - mx) + Math.abs(zy - my) > 0.003) los();
   }
   function los() { if (!laeuft) { laeuft = true; requestAnimationFrame(bild); } }
   addEventListener('scroll', () => { if (!sichtbar) return; messe(); los(); }, { passive: true });
   if (matchMedia('(hover:hover)').matches && !ruhig) halt.addEventListener('pointermove', (e) => { zx = e.clientX / b - 0.5; zy = e.clientY / h - 0.5; los(); });
+  // Das Haus setzt sich erst zusammen, wenn es wirklich zu sehen ist.
+  const los1 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { anfang = performance.now(); los1.disconnect(); los(); } }, { rootMargin: '0px 0px -45%' }); los1.observe(buehne);
   new ResizeObserver(groesse).observe(halt);
   new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) { messe(); los(); } else document.documentElement.classList.remove('nachts'); }).observe(buehne);
 }

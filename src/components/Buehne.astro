@@ -9,7 +9,7 @@ const marken = [
 ---
 <section class="buehne"><div class="halt"><canvas aria-hidden="true"></canvas>
 {marken.map(([z, t, p, n]) => <div class="marke" aria-hidden="true" data-zeit={z} data-teil={t} data-punkt={p}><span>{n}</span></div>)}
-<div class="szene auftakt" data-von="0" data-bis=".1"><h1><small>Immobilienmakler für Frankfurt und Rhein-Main</small>Was steckt in Ihrer Immobilie?</h1><div class="btns"><a class="btn" href="/immobilienbewertung">Kostenlos bewerten lassen</a></div></div>
+<div class="szene auftakt" data-von="0" data-bis=".1"><h2>Was steckt in Ihrer Immobilie?</h2><p class="lead">Scrollen Sie durch das Haus.</p></div>
 <Image class="poster" src={poster} alt="Architekturmodell eines modernen Hauses mit Garten und Pool" widths={[800, 1400]} sizes="94vw" />
 <div class="szene" data-von=".14" data-bis=".31"><h2>Die Lage</h2><p class="lead">Zwei Straßen weiter kann ein ganz anderer Preis gelten. Wir vergleichen mit dem, was in Ihrer direkten Umgebung verkauft wurde.</p></div>
 <div class="szene" data-von=".36" data-bis=".54"><h2>Der Zustand</h2><p class="lead">Dach, Fenster, Fassade, Technik. Wir sehen uns alles vor Ort an und sagen Ihnen, was den Preis hebt und was ihn drückt.</p></div>
