@@ -4,8 +4,7 @@ import villa from '../assets/villa-abend.jpg';
 import { bild } from '../data/objekte';
 const pruefung = ['Persönliches Gespräch vor der Besichtigung', 'Finanzierungsbestätigung der Bank', 'Zeitplan bis zum Notartermin'];
 ---
-<section class="glas-buehne"><div class="w kopf zeig"><h2>Hier geht beim Privatverkauf Geld verloren</h2></div>
-<div class="glas-weg"><div class="glas-halt"><Image class="glas-grund" src={villa} alt="" widths={[900, 1600, 2400]} sizes="100vw" />
+<section class="glas-buehne"><div class="glas-weg"><div class="glas-halt"><div class="glas-grund"><Image src={villa} alt="" widths={[900, 1600, 2400]} sizes="100vw" /></div><h2>Hier geht beim Privatverkauf Geld verloren</h2>
 <article class="glas-karte"><div><h3>Beim Preis</h3><p class="lead">Zu hoch gestartet, bleibt die Immobilie liegen und muss sichtbar günstiger werden. Zu niedrig gestartet, verschenken Sie Geld. Wir belegen den Preis mit Marktdaten und dem Zustand vor Ort.</p></div>
 <svg class="kurve" viewBox="0 0 520 330" role="img" aria-label="Schema: Ein zu hoher Startpreis sinkt in Stufen unter den realistischen Preis"><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" stroke="#7f8ba6" d="M10 60h130v62h120v62h120v70h130" /><path pathLength="1" stroke="#14234a" d="M10 160h250" /></g><circle cx="264" cy="160" r="11" fill="#14234a" /><text x="10" y="38">Zu hoch gestartet</text><text class="gut" x="10" y="196">Realistisch gestartet</text><text class="gut" x="286" y="150">Verkauft</text><text x="10" y="318">Schematische Darstellung</text></svg></article>
 <article class="glas-karte"><div><h3>Beim ersten Eindruck</h3><p class="lead">Interessenten entscheiden auf dem Handy in wenigen Sekunden. Gute Fotos, ein klarer Text und vollständige Angaben bringen mehr passende Anfragen.</p></div><div class="handy" aria-hidden="true"><div><Image src={bild('stadtvilla-hanau-steinheim')} alt="" widths={[300, 600]} sizes="270px" /><b>Stadtvilla</b><p>Hanau-Steinheim</p><i></i><i></i><i></i></div></div></article>
@@ -13,14 +12,21 @@ const pruefung = ['Persönliches Gespräch vor der Besichtigung', 'Finanzierungs
 <div class="punkte-stand" aria-hidden="true"><i></i><i></i><i></i></div>
 </div></div></section>
 <script>
-const weg = document.querySelector<HTMLElement>('.glas-weg')!, halt = weg.querySelector<HTMLElement>('.glas-halt')!, karten = [...weg.querySelectorAll<HTMLElement>('.glas-karte')], stand = [...weg.querySelectorAll('.punkte-stand i')];
-// Anteil des Scrollwegs: Jede Karte steht lange still, dazwischen liegt nur ein kurzer Wechsel.
-const lage = (p: number) => { const w = (von: number, bis: number) => { const t = Math.min(1, Math.max(0, (p - von) / (bis - von))); return t * t * (3 - 2 * t); }; return w(0.24, 0.38) + w(0.62, 0.76); };
+const weg = document.querySelector<HTMLElement>('.glas-weg')!, halt = weg.querySelector<HTMLElement>('.glas-halt')!, grund = weg.querySelector<HTMLElement>('.glas-grund')!, titel = weg.querySelector<HTMLElement>('h2')!, karten = [...weg.querySelectorAll<HTMLElement>('.glas-karte')], punkte = weg.querySelector<HTMLElement>('.punkte-stand')!;
+const weich = (x: number, von: number, bis: number) => { const t = Math.min(1, Math.max(0, (x - von) / (bis - von))); return t * t * (3 - 2 * t); };
 const setze = () => {
-  const r = weg.getBoundingClientRect(); if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
-  const l = lage(-r.top / (r.height - halt.offsetHeight));
-  karten.forEach((k, i) => { const t = l - i; k.style.transform = t < 0 ? `translateY(${-t * 120}%)` : `scale(${1 - t * 0.08})`; k.style.opacity = String(t > 0 ? Math.max(0, 1 - t * 1.4) : 1); k.style.visibility = t <= -1 || t >= 0.75 ? 'hidden' : 'visible'; });
-  stand.forEach((s, i) => s.classList.toggle('an', Math.round(l) === i));
+  const r = weg.getBoundingClientRect(), v = halt.offsetHeight; if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
+  // Das Bild wächst beim Hereinscrollen aus dem Weiß auf volle Breite und zieht sich am Ende wieder zusammen.
+  const rein = weich(1 - r.top / v, 0, 1), raus = weich(r.bottom / v, 0, 1), rand = 1 - Math.min(rein, raus);
+  grund.style.clipPath = `inset(0 ${rand * 9}% round ${rand * 72}px)`; grund.style.opacity = String(0.15 + 0.85 * weich(1 - r.top / v, 0.05, 0.75));
+  // Erst steht die Headline groß im Bild, dann wird sie klein und bleibt über den Karten stehen. Jede Karte hält lange still.
+  const p = -r.top / (r.height - v), auf = weich(p, 0.09, 0.21), l = auf - 1 + weich(p, 0.41, 0.51) + weich(p, 0.71, 0.81);
+  const oben = karten[0].offsetTop, hoehe = titel.offsetHeight, klein = Math.min(innerWidth > 800 ? 0.42 : 0.5, (oben - 90) / hoehe), mitte = (64 + v) / 2, ziel = oben - 13 - (hoehe * klein) / 2;
+  titel.style.transform = `translateY(${mitte + (ziel - mitte) * auf - hoehe / 2}px) scale(${1 + (klein - 1) * auf})`;
+  titel.style.opacity = String(weich(1 - r.top / v, 0.5, 0.95) * (v < 700 && (innerWidth < 700 || v < 520) ? 1 - auf : 1));
+  grund.style.setProperty('--dunkel', String(1 - auf * 0.55));
+  karten.forEach((k, i) => { const t = l - i; k.style.transform = t < 0 ? `translateY(${-t * (v - oben + 30)}px)` : `scale(${1 - t * 0.08})`; k.style.opacity = String(t > 0 ? Math.max(0, 1 - t * 1.4) : 1); k.style.visibility = t <= -1 || t >= 0.75 ? 'hidden' : 'visible'; });
+  punkte.style.opacity = String(auf); [...punkte.children].forEach((s, i) => s.classList.toggle('an', Math.max(0, Math.round(l)) === i));
 };
-addEventListener('scroll', setze, { passive: true }); addEventListener('resize', setze); setze();
+addEventListener('scroll', setze, { passive: true }); addEventListener('resize', setze); document.fonts?.ready.then(setze); setze();
 </script>
