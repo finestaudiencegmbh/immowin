@@ -1,0 +1,5 @@
+---
+// Eine Google Bewertung. Lange Texte sind eingeklappt, der Knopf erscheint nur, wenn wirklich etwas fehlt.
+const { b, klasse, zeit = false } = Astro.props;
+---
+<blockquote class={klasse}><div class="sterne" role="img" aria-label="5 von 5 Sternen">{Array.from({ length: 5 }, () => <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-stern" /></svg>)}</div><div class="s-text"><p set:text={b.text} /><button class="s-mehr" type="button" aria-expanded="false" hidden>Weiterlesen</button></div><footer><span class="google" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-google" /></svg><i><svg viewBox="0 0 24 24"><path d="m6.500 12.500 3.700 3.700 7.300-8" /></svg></i></span><b>{b.name}</b><span>{zeit ? `Google, ${b.zeit}` : 'Google Bewertung'}</span></footer></blockquote>

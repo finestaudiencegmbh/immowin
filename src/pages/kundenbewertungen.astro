@@ -1,0 +1,13 @@
+---
+import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/Auftakt.astro'; import Stimme from '../components/Stimme.astro'; import StimmenSymbole from '../components/StimmenSymbole.astro';
+import { auswahl, weitere, gesamt, stand } from '../data/bewertungen'; import abend from '../assets/villa-abend.jpg';
+---
+<Seite titel="Bewertungen und Erfahrungen mit Immowin Immobilien" beschreibung="Was Verkäufer und Käufer über Immowin Immobilien aus Frankfurt sagen. Originalbewertungen von Google aus dem ganzen Rhein-Main-Gebiet." pfad={[{ name: 'Kundenbewertungen' }]}>
+<Auftakt src={abend} alt="Moderne Villa am Abend"><h1>Das sagen unsere Kunden</h1><p class="lead">{gesamt}. Hier lesen Sie, wie Verkäufer und Käufer die Zusammenarbeit mit uns erlebt haben.</p></Auftakt>
+<section class="band alle-band"><StimmenSymbole /><div class="w"><div class="wand">{[...auswahl, ...weitere].map((b) => <Stimme b={b} klasse="stimme-klein" zeit />)}</div><button class="mehr-knopf wand-knopf" type="button"><span>Mehr anzeigen</span></button><p class="quelle">Quelle: Google Unternehmensprofil von Immowin Immobilien. Die Texte sind wörtlich übernommen, die Zeitangaben beziehen sich auf den {stand}.</p></div></section></Seite>
+<script>
+// Zwölf Bewertungen stehen sofort da, jeder Klick zeigt die nächsten vier.
+const wand = document.querySelector<HTMLElement>('.wand')!, knopf = document.querySelector<HTMLButtonElement>('.wand-knopf')!, karten = [...wand.children] as HTMLElement[]; let sichtbar = 12;
+const zeige = () => { karten.forEach((k, i) => { k.hidden = i >= sichtbar; }); knopf.hidden = sichtbar >= karten.length; dispatchEvent(new Event('stimmen')); };
+zeige(); knopf.addEventListener('click', () => { sichtbar += 4; zeige(); });
+</script>

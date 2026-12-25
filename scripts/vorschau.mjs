@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import path from 'node:path';
 const von = path.resolve('dist/client'), nach = path.resolve(process.argv[2] ?? 'vorschau');
 fs.rmSync(path.join(nach, 'd'), { recursive: true, force: true }); fs.mkdirSync(path.join(nach, 'd'), { recursive: true });
-const seiten = { start: 'index', verkaufen: 'immobilie-verkaufen', kaufen: 'immobilie-kaufen', angebote: 'immobilienangebote', bewertung: 'immobilienbewertung', nebenkosten: 'kaufnebenkosten-rechner', referenzen: 'referenzen', 'ueber-uns': 'ueber-uns', kontakt: 'kontakt', ...Object.fromEntries(['frankfurt', 'hanau', 'offenbach', 'wiesbaden', 'main-kinzig-kreis', 'kreis-offenbach'].map((o) => ['makler-' + o, 'immobilienmakler/' + o])), impressum: 'impressum', datenschutz: 'datenschutz', danke: 'danke' };
+const seiten = { start: 'index', verkaufen: 'immobilie-verkaufen', kaufen: 'immobilie-kaufen', angebote: 'immobilienangebote', bewertung: 'immobilienbewertung', nebenkosten: 'kaufnebenkosten-rechner', referenzen: 'referenzen', kundenbewertungen: 'kundenbewertungen', 'ueber-uns': 'ueber-uns', kontakt: 'kontakt', ...Object.fromEntries(['frankfurt', 'hanau', 'offenbach', 'wiesbaden', 'main-kinzig-kreis', 'kreis-offenbach'].map((o) => ['makler-' + o, 'immobilienmakler/' + o])), impressum: 'impressum', datenschutz: 'datenschutz', danke: 'danke' };
 const lies = (n) => fs.readFileSync(path.join(von, n + '.html'), 'utf8');
 const ziel = Object.fromEntries(Object.entries(seiten).map(([k, v]) => ['/' + (v === 'index' ? '' : v), k]));
 const kopie = (datei) => { const kurz = path.basename(datei).replace(/\.[^.]+(\.\w+)$/, '$1'); fs.copyFileSync(path.join(von, datei), path.join(nach, 'd', kurz)); return 'd/' + kurz; };
