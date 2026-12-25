@@ -203,3 +203,4 @@ main{background:#fff}html.foto body{background:var(--nacht)}
 /* Footer am Handy: Kontakt über die volle Breite, damit E-Mail und Adresse nie umbrechen */
 @media(max-width:860px){.fuss .gitter>:first-child,.fuss .regional{grid-column:1/-1}.fuss .regional{order:1}.fuss .regional ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.unten span{flex:0 0 100%}.fuss a,.unten span{white-space:nowrap}}
 @media(max-width:800px) and (min-height:521px){.mit-iphone .iphone{--i:clamp(196px,28svh,236px)}}
+.glas-halt h2{will-change:auto}.glas-halt h2 span{display:inline-block;transform-origin:0 0;will-change:transform}.pruefung li{min-width:0;overflow-wrap:anywhere;hyphens:auto}
