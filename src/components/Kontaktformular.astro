@@ -1,8 +1,7 @@
 ---
-import Assistent from './Assistent.astro'; import Wahl from './Wahl.astro'; import KontaktSchritt from './KontaktSchritt.astro'; import { arten } from '../data/formulare'; import { firma } from '../data/firma'; import skyline from '../assets/skyline-frankfurt.jpg';
+import Assistent from './Assistent.astro'; import Wahl from './Wahl.astro'; import KontaktSchritt from './KontaktSchritt.astro'; import { arten } from '../data/formulare'; import skyline from '../assets/skyline-frankfurt.jpg';
 ---
-<Assistent formular="Kontakt" knopf="Nachricht senden" titel="Oder direkt anrufen" bilder={{ start: skyline }}>
-<p slot="seite" class="a-kontakt"><a class="nummer" href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><a href={`mailto:${firma.email}`}>{firma.email}</a><span>{firma.gebaeude}, {firma.strasse}<br>{firma.plz} {firma.ort}</span></p>
+<Assistent formular="Kontakt" knopf="Nachricht senden" titel="Ihre Anfrage" bilder={{ start: skyline }}>
 <section class="schritt"><h2 tabindex="-1">Worum geht es?</h2><Wahl name="anliegen" titel="Anliegen" pflicht optionen={[{ wert: 'Ich möchte verkaufen', icon: 'schluessel' }, { wert: 'Ich möchte kaufen', icon: 'suche' }, { wert: 'Ich möchte den Wert wissen', icon: 'analyse' }, { wert: 'Etwas anderes', icon: 'brief' }]} /></section>
 <section class="schritt" data-wenn="Ich möchte verkaufen|Ich möchte kaufen|Ich möchte den Wert wissen"><h2 tabindex="-1">Um welche Immobilie geht es?</h2><Wahl name="objektart" titel="Art der Immobilie" pflicht optionen={arten} /></section>
 <section class="schritt"><h2 tabindex="-1">Wie möchten Sie mit uns sprechen?</h2><Wahl name="kontaktweg" titel="Kontaktweg" pflicht optionen={[{ wert: 'Am Telefon', icon: 'telefon' }, { wert: 'Per E-Mail', icon: 'brief' }, { wert: 'Im Taunusturm', icon: 'wohnung' }]} /></section>

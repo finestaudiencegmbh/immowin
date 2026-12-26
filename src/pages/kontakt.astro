@@ -1,6 +1,7 @@
 ---
-import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/Auftakt.astro'; import turm from '../assets/taunusturm.jpg'; import Kontaktformular from '../components/Kontaktformular.astro';
+import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/Auftakt.astro'; import turm from '../assets/taunusturm.jpg'; import Icon from '../components/Icon.astro'; import { firma } from '../data/firma'; import Kontaktformular from '../components/Kontaktformular.astro';
 ---
 <Seite titel="Kontakt | Immowin Immobilien Frankfurt am Main" beschreibung="Kontakt zu Immowin Immobilien im Taunusturm Frankfurt. Telefon 069 150 295 59. Vereinbaren Sie Ihr kostenloses Beratungsgespräch." pfad={[{ name: 'Kontakt' }]} schluss={false}>
-<Auftakt formular src={turm} alt="Der Taunusturm in Frankfurt am Main"><h1>Sprechen Sie mit uns</h1><p class="lead">Ein paar kurze Fragen, dann melden wir uns bei Ihnen.</p></Auftakt>
+<Auftakt formular src={turm} alt="Der Taunusturm in Frankfurt am Main"><h1>Sprechen Sie mit uns</h1><p class="lead">Rufen Sie direkt an oder beantworten Sie unten ein paar kurze Fragen. Dann melden wir uns bei Ihnen.</p>
+<div class="wege"><a class="anruf" href={`tel:${firma.telefonLink}`}><Icon n="telefon" /><span>Direkt anrufen<b>{firma.telefon}</b></span></a><a href={`mailto:${firma.email}`}><Icon n="brief" /><span>E-Mail schreiben<b>{firma.email}</b></span></a><p><Icon n="ort" /><span>{firma.gebaeude}, {firma.strasse}<b>{firma.plz} {firma.ort}</b></span></p></div></Auftakt>
 <section class="band form-seite"><div class="w"><Kontaktformular /></div></section></Seite>
