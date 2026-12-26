@@ -3,5 +3,6 @@ import Seite from '../layouts/Seite.astro'; import Auftakt from '../components/A
 ---
 <Seite titel="Kontakt | Immowin Immobilien Frankfurt am Main" beschreibung="Kontakt zu Immowin Immobilien im Taunusturm Frankfurt. Telefon 069 150 295 59. Vereinbaren Sie Ihr kostenloses Beratungsgespräch." pfad={[{ name: 'Kontakt' }]} schluss={false}>
 <Auftakt formular src={turm} alt="Der Taunusturm in Frankfurt am Main"><h1>Sprechen Sie mit uns</h1><p class="lead">Rufen Sie direkt an oder beantworten Sie unten ein paar kurze Fragen. Dann melden wir uns bei Ihnen.</p>
-<div class="wege"><a class="anruf" href={`tel:${firma.telefonLink}`}><Icon n="telefon" /><span>Direkt anrufen<b>{firma.telefon}</b></span></a><a href={`mailto:${firma.email}`}><Icon n="brief" /><span>E-Mail schreiben<b>{firma.email}</b></span></a><p><Icon n="ort" /><span>{firma.gebaeude}, {firma.strasse}<b>{firma.plz} {firma.ort}</b></span></p></div></Auftakt>
+<div class="wege"><a class="anruf" href={`tel:${firma.telefonLink}`}><Icon n="telefon" /><span>Direkt anrufen<b>{firma.telefon}</b></span></a><a href={`mailto:${firma.email}`}><Icon n="brief" /><span>E-Mail schreiben<b>{firma.email}</b></span></a><p><Icon n="ort" /><span>{firma.gebaeude}, {firma.strasse}<b>{firma.plz} {firma.ort}</b></span></p></div>
+<p class="zeiten"><Icon n="uhr" /><span><b>{firma.zeiten}</b><span class="so">Sonntag geschlossen</span></span></p></Auftakt>
 <section class="band form-seite"><div class="w"><Kontaktformular /></div></section></Seite>

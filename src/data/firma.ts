@@ -9,5 +9,6 @@ export const firma = {
   gebaeude: 'Taunusturm',
   plz: '60310',
   ort: 'Frankfurt am Main',
+  zeiten: 'Montag bis Samstag 9 bis 19 Uhr',
   instagram: 'https://www.instagram.com/immowin_immobilien',
 };
