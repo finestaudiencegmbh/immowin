@@ -4,15 +4,15 @@ const lose = /^(in|im|am|an|auf|der|die|das|den|dem|ein|eine|und|oder|für|zu|zu
 const mass = document.createElement('div'); mass.setAttribute('aria-hidden', 'true');
 mass.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;white-space:pre;contain:strict';
 
-export function teile(breiten: number[], luecke: number, platz: number, woerter: string[]): number[] | null {
+export function teile(breiten: number[], luecke: number, platz: number, woerter: string[], spiel = 0.5): number[] | null {
   const n = breiten.length; let ergebnis: number[] | null = null;
   const weite = (a: number, e: number) => { let w = luecke * (e - a - 1); for (let i = a; i < e; i++) w += breiten[i]; return w; };
   const mindestens = (() => { let z = 1, w = 0; for (const b of breiten) { if (w && w + luecke + b > platz) { z++; w = b; } else w += (w ? luecke : 0) + b; } return z; })();
   for (let zeilen = mindestens; zeilen <= Math.min(n, mindestens + 1) && !ergebnis; zeilen++) {
     let best = Infinity;
     const suche = (ab: number, rest: number, vorher: number, summe: number, schnitte: number[]) => {
-      if (rest === 1) { const w = weite(ab, n); if (w > vorher + 0.5) return; const s = summe + w * w; if (s < best) { best = s; ergebnis = schnitte; } return; }
-      for (let e = ab + 1; e <= n - rest + 1; e++) { const w = weite(ab, e); if (w > vorher + 0.5) break; suche(e, rest - 1, w, summe + w * w + (lose.test(woerter[e - 1]) ? platz * platz * 0.12 : 0), [...schnitte, e]); }
+      if (rest === 1) { const w = weite(ab, n); if (w > platz || w > vorher + spiel) return; const s = summe + w * w; if (s < best) { best = s; ergebnis = schnitte; } return; }
+      for (let e = ab + 1; e <= n - rest + 1; e++) { const w = weite(ab, e); if (w > platz || w > vorher + spiel) break; suche(e, rest - 1, w, summe + w * w + (lose.test(woerter[e - 1]) ? platz * platz * 0.12 : 0), [...schnitte, e]); }
     };
     suche(0, zeilen, platz, 0, []);
   }
@@ -32,7 +32,7 @@ function forme(el: HTMLElement) {
   for (let f = 1; f >= kleinste - 0.001; f -= 0.04) {
     if (f < 1) el.style.fontSize = `${groesse * f}px`;
     if (!fest) el.style.width = '100%'; const platz = el.clientWidth - 1; el.style.width = '';
-    const schnitte = teile(breiten.map((b) => b * f), luecke * f, platz, knoten.map((k) => k.wort)); if (!schnitte) continue;
+    const schnitte = teile(breiten.map((b) => b * f), luecke * f, platz, knoten.map((k) => k.wort), el.closest('.start') ? platz * 0.04 : 0.5); if (!schnitte) continue;
     for (const i of [...schnitte].reverse()) {
       const br = document.createElement('br'), k = knoten[i]; br.className = 'zeile';
       // Der Umbruch gehört vor das Wort, bei einzeln bewegten Wörtern vor deren Hülle.

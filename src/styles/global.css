@@ -252,8 +252,8 @@ main{background:#fff}html.foto body{background:var(--nacht)}
 main p:not(#x),main :is(li,dd,dt,small,figcaption):not(#x),.fuss :is(p,address,li):not(#x){line-height:1.3}
 .fuss address a{display:inline-block;padding-block:4px}
 @media(min-width:901px){main p{max-width:68ch}.hero.hero.hero .lead,.ablauf-kopf.ablauf-kopf .lead,.form-kopf .lead{max-width:min(100%,70ch)}}
-/* Startseite am Handy: zwei Zeilen, die obere füllt die Breite */
-@media(max-width:700px){.hero.hero.hero.start h1{max-width:none;font-size:min(3.2rem,7.3vw);line-height:1.08}}
+/* Startseite am Handy: große Headline, die obere Zeile füllt die Breite */
+@media(max-width:700px){.hero.hero.hero.start h1{max-width:none;font-size:min(4.4rem,11.6vw);line-height:1}}
 @media(max-width:700px){.hero.start .lead span{display:block;white-space:nowrap}.hero.start .lead .trennt::after{content:'-'}.hero.hero.start:not(.mit-formular) .lead{max-width:none;font-size:min(1.18rem,4.85vw)}}
 /* Weniger Weißraum zwischen Kundenslider und Bewertungen */
 .kunden.kunden{padding-bottom:0!important}.kunden+.stimmen-band{padding-top:clamp(20px,2.4vw,36px)!important}
