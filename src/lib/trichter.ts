@@ -1,4 +1,5 @@
 // Überschriften in Trichterform: Jede Zeile ist höchstens so breit wie die Zeile darüber.
+// Am Handy kann data-umbruch die Wörter vorgeben, vor denen eine neue Zeile beginnt.
 // Passt das in der vorgesehenen Größe nicht, wird die Schrift ein wenig kleiner. Ohne Skript gleicht das CSS die Zeilen aus.
 const lose = /^(in|im|am|an|auf|der|die|das|den|dem|ein|eine|und|oder|für|zu|zum|mit|von|vom|ihr|ihre|ihrer|ihren|ihrem|unsere|wie|was|ist|sie|wir|so|beim)$/i;
 const mass = document.createElement('div'); mass.setAttribute('aria-hidden', 'true');
@@ -32,7 +33,7 @@ function forme(el: HTMLElement) {
   for (let f = 1; f >= kleinste - 0.001; f -= 0.04) {
     if (f < 1) el.style.fontSize = `${groesse * f}px`;
     if (!fest) el.style.width = '100%'; const platz = el.clientWidth - 1; el.style.width = '';
-    const schnitte = teile(breiten.map((b) => b * f), luecke * f, platz, knoten.map((k) => k.wort), el.closest('.start') ? platz * 0.04 : 0.5); if (!schnitte) continue;
+    const vorgabe = innerWidth <= 700 && el.dataset.umbruch, schnitte = vorgabe ? vorgabe.split(',').map(Number) : teile(breiten.map((b) => b * f), luecke * f, platz, knoten.map((k) => k.wort)); if (!schnitte) continue;
     for (const i of [...schnitte].reverse()) {
       const br = document.createElement('br'), k = knoten[i]; br.className = 'zeile';
       // Der Umbruch gehört vor das Wort, bei einzeln bewegten Wörtern vor deren Hülle.
