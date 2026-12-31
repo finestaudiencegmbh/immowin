@@ -245,3 +245,6 @@ main{background:#fff}html.foto body{background:var(--nacht)}
 @media(max-width:700px){.hero.hero.hero.start h1{font-size:min(2.7rem,10.9vw)}}
 @media(max-width:800px){.foto.gescrollt:not(.menu-offen) .top{background:var(--nacht)}}
 .a-seite::before{content:'';position:absolute;z-index:1;inset:0;background:rgb(11 22 50/.58);opacity:0;transition:opacity .6s}.am-ziel .a-seite:has(.a-vorteile)::before{opacity:1}
+@media(min-width:801px){.ablauf.ablauf li:nth-child(odd)>div{justify-self:end;width:min(100%,400px);text-align:left}}
+.kunden-kopf.kunden-kopf h2{max-width:18ch;text-wrap:balance}
+.wahl.drei label{padding-inline:16px;hyphens:auto}.wahl.drei:not(.mehrere) label{font-size:.98rem}

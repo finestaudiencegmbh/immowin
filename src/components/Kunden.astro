@@ -4,4 +4,4 @@ import Fotoslider from './Fotoslider.astro';
 // Neue Fotos einfach in src/assets/kunden ablegen (Querformat 4:3), sie erscheinen automatisch.
 const fotos = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/kunden/*.{jpg,jpeg,png}', { eager: true })).sort(([a], [b]) => a.localeCompare(b)).map(([pfad, m]) => ({ src: m.default, datei: `kunden/${pfad.split('/').pop()}`, alt: 'Elias Schmitt mit Käufern und Verkäufern' }));
 ---
-<section class="kunden"><div class="w kunden-kopf"><h2 class="zeig">Zufriedene Käufer und Verkäufer</h2></div><Fotoslider fotos={fotos} name="Fotos mit Kunden von Immowin" /></section>
+<section class="kunden"><div class="w kunden-kopf"><h2 class="zeig">Über 250 zufriedene Käufer und Verkäufer</h2></div><Fotoslider fotos={fotos} name="Fotos mit Kunden von Immowin" /></section>

@@ -79,7 +79,9 @@ document.querySelectorAll<HTMLElement>('.assistent').forEach((box) => {
   // Vor dem eigentlichen Versand: Erst auf dem letzten Schritt darf das Formular raus.
   form.addEventListener('submit', (e) => { const r = reihe(); if (jetzt !== r[r.length - 1]) { e.preventDefault(); vor(); } else if (rechner || !gueltig()) e.preventDefault(); }, true);
   zurueck.addEventListener('click', () => { const r = reihe(); zeige(r[r.indexOf(jetzt) - 1]); });
-  form.addEventListener('change', () => { passe(); fehler.textContent = ''; });
+  form.addEventListener('change', (e) => { passe(); if (['radio', 'checkbox'].includes((e.target as HTMLInputElement).type)) fehler.textContent = ''; });
+  // Beim Tippen ausblenden, nicht erst beim Verlassen des Feldes: Sonst rutscht der Knopf unter dem Klick weg.
+  form.addEventListener('input', () => { fehler.textContent = ''; });
   // Antippen führt direkt weiter, die Pfeiltasten wählen nur aus.
   form.addEventListener('click', (e) => { const z = e.target as HTMLInputElement; if (z.type !== 'radio' || !(e as MouseEvent).detail || jetzt.querySelector('.regler:not([hidden]),.eigener:not([hidden])')) return; clearTimeout(timer); timer = window.setTimeout(vor, 320); });
 
