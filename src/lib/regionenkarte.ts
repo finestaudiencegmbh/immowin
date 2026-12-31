@@ -49,10 +49,10 @@ function starte(karte: HTMLElement) {
 
   const huelle: T.Vector3[] = []; for (let i = 0; i < daten.huelle.length; i += 2) for (const y of [0, AKTIV + 1]) huelle.push(new T.Vector3(daten.huelle[i], y, -daten.huelle[i + 1]));
   const ziel = new T.Vector3(-1.8, 0, -8.4), p = new T.Vector3(), zeiger = new T.Vector2(), strahl = new T.Raycaster();
-  let b = 0, h = 0, aktiv = '', sichtbar = false, laeuft = false, letzte = 0, start = 0, drauf = false, wechsel = 0, mx = 0, zx = 0, kipp = 0;
+  let b = 0, h = 0, aktiv = '', sichtbar = false, laeuft = false, letzte = 0, start = 0, drauf = false, wechsel = 0, mx = 0, zx = 0, kipp = 0, gewaehlt = '', art = '', tippzeit = -1e4;
   const waehle = (slug: string) => {
     if (slug === aktiv) return; aktiv = slug; links.forEach((l) => l.classList.toggle('an', l.dataset.region === slug));
-    const l = links.find((x) => x.dataset.region === slug)!; schild.textContent = l.textContent; schild.href = l.getAttribute('href')!; schaerfe();
+    const l = links.find((x) => x.dataset.region === slug)!; schild.textContent = slug === gewaehlt ? `Mehr zu ${l.textContent}` : l.textContent; schild.classList.toggle('gewaehlt', slug === gewaehlt); schild.href = l.getAttribute('href')!; schaerfe();
   };
   // Kamera so weit weg wie nötig, damit alle Gebiete in jedes Format passen.
   function stelle(winkel: number, hoehe: number) {
@@ -69,7 +69,7 @@ function starte(karte: HTMLElement) {
   function bild(t: number) {
     laeuft = false; if (!sichtbar || !b || !h) return;
     const dt = Math.min(0.05, (t - letzte) / 1000 || 0.016); letzte = t; if (!start) start = t;
-    if (!ruhig && !drauf && t - start > 1500 && t > wechsel) { wechsel = t + 3200; waehle(gebiete[(gebiete.findIndex((x) => x.slug === aktiv) + 1) % gebiete.length].slug); }
+    if (!ruhig && !drauf && !gewaehlt && t - start > 1500 && t > wechsel) { wechsel = t + 3200; waehle(gebiete[(gebiete.findIndex((x) => x.slug === aktiv) + 1) % gebiete.length].slug); }
     const r = karte.getBoundingClientRect(), s = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.5 + r.height * 0.6))); let unruhe = 0;
     const zug = ruhig ? 1 : 1 - Math.exp(-dt * 6); kipp += (s - kipp) * zug; mx += (zx - mx) * zug * 0.6; unruhe += Math.abs(s - kipp) + Math.abs(zx - mx);
     gebiete.forEach((x, i) => {
@@ -78,18 +78,23 @@ function starte(karte: HTMLElement) {
     });
     const hoch = b < h * 1.15; stelle((hoch ? -42 : -14) + mx * 10 + (1 - kipp) * 14, 74 - kipp * 32);
     renderer.render(szene, kamera); karte.classList.add('bereit');
-    const a = gebiete.find((x) => x.slug === aktiv); schild.classList.toggle('an', !!a); if (a) setze(schild, a.mitte[0], a.gruppe.position.y + (a === frankfurt ? 0 : 2), -a.mitte[1]);
-    setze(turmschild, TURM[0], frankfurt.gruppe.position.y + 5.8, -TURM[1]); turmschild.classList.toggle('an', aktiv === 'frankfurt' || !aktiv); if (a === frankfurt) schild.classList.remove('an');
-    if (unruhe > 0.004) schaerfe(); else if (!ruhig && !drauf) setTimeout(schaerfe, Math.max(30, wechsel - t));
+    const a = gebiete.find((x) => x.slug === aktiv); schild.classList.toggle('an', !!a); if (a) setze(schild, a.mitte[0], a.gruppe.position.y + (gewaehlt ? 6 : a === frankfurt ? 0 : 2), -a.mitte[1]);
+    setze(turmschild, TURM[0], frankfurt.gruppe.position.y + 5.8, -TURM[1]); turmschild.classList.toggle('an', aktiv === 'frankfurt' || !aktiv); if (a === frankfurt) (gewaehlt ? turmschild : schild).classList.remove('an');
+    if (unruhe > 0.004) schaerfe(); else if (!ruhig && !drauf && !gewaehlt) setTimeout(schaerfe, Math.max(30, wechsel - t));
   }
   function schaerfe() { if (!laeuft) { laeuft = true; requestAnimationFrame(bild); } }
   const triff = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); zeiger.set(((e.clientX - r.left) / b) * 2 - 1, 1 - ((e.clientY - r.top) / h) * 2); strahl.setFromCamera(zeiger, kamera); return strahl.intersectObjects(gebiete.map((x) => x.platte))[0]?.object.userData.slug as string | undefined; };
   canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; zx = e.clientX / innerWidth - 0.5; const s = triff(e); canvas.style.cursor = s ? 'pointer' : ''; drauf = !!s; if (s) waehle(s); else wechsel = performance.now() + 2500; schaerfe(); });
   canvas.addEventListener('pointerleave', () => { drauf = false; zx = 0; wechsel = performance.now() + 2500; schaerfe(); });
-  canvas.addEventListener('click', (e) => { const s = triff(e as PointerEvent); if (!s) return; if ((e as PointerEvent).pointerType === 'mouse') links.find((l) => l.dataset.region === s)!.click(); else { waehle(s); wechsel = performance.now() + 9000; } });
-  links.forEach((l) => { const an = () => { drauf = true; waehle(l.dataset.region!); }, aus = () => { drauf = false; wechsel = performance.now() + 2500; schaerfe(); }; l.addEventListener('pointerenter', an); l.addEventListener('focus', an); l.addEventListener('pointerleave', aus); l.addEventListener('blur', aus); });
+  // Mit dem Finger: Der erste Tipp hebt das Gebiet an, erst der zweite öffnet die Seite. Maus und Tastatur öffnen sofort.
+  const finger = () => art !== 'mouse' && performance.now() - tippzeit < 1500;
+  const tippe = (slug: string) => { gewaehlt = slug; aktiv = ''; waehle(slug); const r = karte.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) scrollBy({ top: r.top < 60 ? r.top - 72 : Math.min(r.top - 72, r.bottom - innerHeight + 12), behavior: ruhig ? 'auto' : 'smooth' }); };
+  karte.parentElement!.addEventListener('pointerdown', (e) => { art = e.pointerType; tippzeit = performance.now(); }, true);
+  canvas.addEventListener('click', (e) => { const s = triff(e as PointerEvent); if (!s) return; if (finger() && s !== gewaehlt) tippe(s); else links.find((l) => l.dataset.region === s)!.click(); });
+  [...links, schild].forEach((l) => l.addEventListener('click', (e) => { const s = l.dataset.region ?? aktiv; if (!finger() || !s || s === gewaehlt) return; e.preventDefault(); e.stopPropagation(); tippe(s); }));
+  links.forEach((l) => { const an = (e: Event) => { if (e.type === 'pointerenter' ? (e as PointerEvent).pointerType !== 'mouse' : finger()) return; drauf = true; waehle(l.dataset.region!); }, aus = () => { drauf = false; wechsel = performance.now() + 2500; schaerfe(); }; l.addEventListener('pointerenter', an); l.addEventListener('focus', an); l.addEventListener('pointerleave', aus); l.addEventListener('blur', aus); });
   addEventListener('scroll', () => { if (sichtbar) schaerfe(); }, { passive: true });
   new ResizeObserver(() => { b = karte.clientWidth; h = karte.clientHeight; if (b && h) { renderer.setSize(b, h, false); schaerfe(); } }).observe(karte);
-  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar) { if (ruhig) waehle('frankfurt'); schaerfe(); } }, { rootMargin: '0px 0px -12%' }).observe(karte);
+  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (!sichtbar && gewaehlt) { gewaehlt = ''; aktiv = ''; } if (sichtbar) { if (ruhig) waehle('frankfurt'); schaerfe(); } }, { rootMargin: '0px 0px -12%' }).observe(karte);
 }
 document.querySelectorAll<HTMLElement>('.karte3d').forEach(starte);
