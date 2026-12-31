@@ -4,7 +4,7 @@
 @view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 clamp(1.06rem,.35vw + .98rem,1.22rem)/1.5 'Inter Variable',system-ui,sans-serif;font-optical-sizing:auto;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 clamp(1.06rem,.35vw + .98rem,1.22rem)/1.3 'Inter Variable',system-ui,sans-serif;font-optical-sizing:auto;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:600;text-wrap:balance;letter-spacing:-.04em;line-height:1.04}
 h1{font-size:clamp(2.7rem,7.2vw,6.4rem);line-height:.99}h2{font-size:clamp(2.2rem,5.2vw,4.6rem)}h3{font-size:clamp(1.35rem,2vw,1.85rem);letter-spacing:-.03em;line-height:1.15}
 p{margin:0;max-width:60ch;text-wrap:pretty}a{color:var(--navy);text-underline-offset:.2em;text-decoration-thickness:1px}img,svg{display:block;max-width:100%}img{height:auto}
@@ -248,3 +248,7 @@ main{background:#fff}html.foto body{background:var(--nacht)}
 @media(min-width:801px){.ablauf.ablauf li:nth-child(odd)>div{justify-self:end;width:min(100%,400px);text-align:left}}
 .kunden-kopf.kunden-kopf h2{max-width:18ch;text-wrap:balance}
 .wahl.drei label{padding-inline:16px;hyphens:auto}.wahl.drei:not(.mehrere) label{font-size:.98rem}
+/* Fließtext überall mit Zeilenabstand 1.3, am Desktop breiter gesetzt */
+main p:not(#x),main :is(li,dd,dt,small,figcaption):not(#x),.fuss :is(p,address,li):not(#x){line-height:1.3}
+.fuss address a{display:inline-block;padding-block:4px}
+@media(min-width:901px){main p{max-width:68ch}.hero.hero.hero .lead,.ablauf-kopf.ablauf-kopf .lead,.form-kopf .lead{max-width:min(100%,70ch)}}
