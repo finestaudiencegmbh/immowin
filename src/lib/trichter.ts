@@ -46,7 +46,7 @@ function forme(el: HTMLElement) {
 
 const alle = [...document.querySelectorAll<HTMLElement>('main :is(h1,h2,h3)')], stand = new WeakMap<Element, number>();
 document.body.append(mass);
-const lies = new ResizeObserver((e) => { for (const { target, contentRect } of e) { const w = Math.round(contentRect.width); if (!w || stand.get(target) === w) continue; stand.set(target, w); alle.forEach((h) => { if (h.parentElement === target) forme(h); }); } });
+const lies = new ResizeObserver((e) => { for (const { target, contentRect } of e) { const w = Math.round(contentRect.width); if (!w || stand.get(target) === w) continue; stand.set(target, w); alle.forEach((h) => { if (h.parentElement === target) forme(h); }); } dispatchEvent(new Event('zeilen')); });
 const starte = () => alle.forEach((h) => h.parentElement && lies.observe(h.parentElement));
 starte();
-document.fonts?.ready.then(() => alle.forEach(forme));
+document.fonts?.ready.then(() => { alle.forEach(forme); dispatchEvent(new Event('zeilen')); });

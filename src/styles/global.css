@@ -273,3 +273,7 @@ main p:not(#x),main :is(li,dd,dt,small,figcaption):not(#x),.fuss :is(p,address,l
 .karte-schild.gewaehlt{padding:14px 20px;background:var(--navy);color:#fff}
 main h1 small{white-space:normal}
 @media(max-width:700px){.wege.wege p{font-size:1rem;line-height:1.3;color:#fff}.wege.wege p b{font-size:inherit}.hero.hero.hero.mit-formular:not(:has(.wege)) .hero-text{padding:112px 0 124px;gap:18px}}
+/* Glaskarten: längerer Weg, damit jede Karte ruhig hereinkommt */
+.js .glas-weg{height:680vh}
+/* Startseite am Handy: Headline klar größer und breiter als die Texte darüber und darunter */
+@media(max-width:700px){.hero.hero.hero.start:not(.mit-formular) .lead{font-size:min(1.12rem,4.2vw)}.hero.hero.hero.start h1 small{font-size:min(1rem,3.7vw);white-space:nowrap}}

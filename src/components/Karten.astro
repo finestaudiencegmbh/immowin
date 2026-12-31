@@ -17,16 +17,16 @@ const weg = document.querySelector<HTMLElement>('.glas-weg')!, halt = weg.queryS
 const weich = (x: number, von: number, bis: number) => { const t = Math.min(1, Math.max(0, (x - von) / (bis - von))); return t * t * (3 - 2 * t); };
 // Die Bewegung läuft dem Finger weich nach, statt an jedem einzelnen Scrollereignis zu hängen.
 const einfach = matchMedia('(max-width:800px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let platz: { x: number; y: number; zeile: number }[] = [], lang = 1, kasten = 0, zeilenhoehe = 1, links = 0, breite = 0, v = 0, hoch = 0, oben = 0, hoehe = 0, ort = NaN, zuletzt = 0, laeuft = false, da = false;
+let platz: { x: number; y: number; zeile: number }[] = [], lang = 1, kasten = 0, zeilenhoehe = 1, links = 0, breite = 0, v = 0, hoch = 0, oben = 0, hoehe = 0, ort = NaN, zuletzt = 0, laeuft = false, da = false, folge = NaN, dtk = 16, offen = false;
 const miss = () => { v = halt.offsetHeight; hoch = weg.offsetHeight; oben = karten[0].offsetTop; hoehe = titel.offsetHeight;
   // Jedes Wort kennt seinen Platz in der großen Headline und in der kleinen, einzeiligen.
   const luecke = parseFloat(getComputedStyle(titel).fontSize) * 0.2; let x = 0; links = titel.offsetLeft; kasten = titel.offsetWidth; breite = halt.offsetWidth; zeilenhoehe = worte[0].offsetHeight;
   platz = worte.map((w) => { const o = { x: w.offsetLeft, y: w.offsetTop, zeile: x }; x += w.offsetWidth + luecke; return o; }); lang = x - luecke; ort = NaN; los(); };
 const los = () => { if (da && !laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(takt); } };
 const takt = (t: number) => {
-  laeuft = false; if (!da || !v) return; const ziel = weg.getBoundingClientRect().top, dt = Math.min(50, Math.max(8, t - zuletzt)); zuletzt = t;
+  laeuft = false; if (!da || !v) return; const ziel = weg.getBoundingClientRect().top, dt = Math.min(50, Math.max(8, t - zuletzt)); zuletzt = t; dtk = Number.isNaN(ort) ? 0 : dt;
   ort = still || Number.isNaN(ort) || Math.abs(ziel - ort) > v * 1.5 ? ziel : ort + (ziel - ort) * (1 - Math.exp(-dt / 70));
-  if (Math.abs(ziel - ort) < 0.4) ort = ziel; setze({ top: ort, bottom: ort + hoch, height: hoch }); if (ort !== ziel && !laeuft) { laeuft = true; requestAnimationFrame(takt); }
+  if (Math.abs(ziel - ort) < 0.4) ort = ziel; setze({ top: ort, bottom: ort + hoch, height: hoch }); if ((ort !== ziel || offen) && !laeuft) { laeuft = true; requestAnimationFrame(takt); }
 };
 const setze = (r: { top: number; bottom: number; height: number }) => {
   // Das Bild wächst beim Hereinscrollen aus dem Weiß auf volle Breite und zieht sich am Ende wieder zusammen.
@@ -34,7 +34,10 @@ const setze = (r: { top: number; bottom: number; height: number }) => {
   if (!einfach) { grund.style.clipPath = `inset(0 ${rand * 9}% round ${rand * 72}px)`; halt.style.clipPath = ende > 0 ? `inset(0 ${ende * 3}% round ${ende * 72}px)` : 'none'; }
   grund.style.opacity = String(0.15 + 0.85 * weich(1 - r.top / v, 0.05, 0.75));
   // Erst steht die Headline groß im Bild, dann wird sie klein und bleibt über den Karten stehen. Jede Karte hält lange still.
-  const p = -r.top / (r.height - v), auf = weich(p, 0.09, 0.21), l = auf - 1 + weich(p, 0.41, 0.51) + weich(p, 0.71, 0.81);
+  const p = -r.top / (r.height - v), auf = weich(p, 0.07, 0.2), soll = auf - 1 + weich(p, 0.36, 0.56) + weich(p, 0.7, 0.9);
+  // Karten haben ein eigenes Höchsttempo. Auch bei schnellem Scrollen gleiten sie herein, statt zu springen.
+  const weg1 = soll - folge, schritt = dtk / 1000 * 1.5;
+  folge = still || !dtk || Number.isNaN(folge) ? soll : folge + Math.max(-schritt, Math.min(schritt, weg1 * (1 - Math.exp(-dtk / 130)))); if (Math.abs(soll - folge) < 0.002) folge = soll; offen = folge !== soll; const l = folge;
   const klein = Math.min(innerWidth > 800 ? 0.5 : 0.62, (breite - 36) / lang, (oben - 84) / zeilenhoehe), start = (64 + v) / 2 - hoehe / 2, ziel = (64 + oben - zeilenhoehe * klein) / 2;
   // Bis zur Hälfte schrumpft die große Headline, dann blendet sie weich in die einzeilige über. So laufen keine Wörter ineinander.
   const eins = auf >= 0.5, s = eins ? klein * (1 + (1 - auf) * 0.24) : 1 - auf * 0.5, hier = eins ? ziel + (1 - auf) * 60 : start + (ziel - start) * auf * 0.9 + hoehe * (1 - s) / 2;
@@ -44,6 +47,6 @@ const setze = (r: { top: number; bottom: number; height: number }) => {
   karten.forEach((k, i) => { const t = l - i; k.style.transform = t < 0 ? `translateY(${-t * (v - oben + 30)}px)` : `scale(${1 - t * 0.08})`; k.style.opacity = String(t > 0 ? Math.max(0, 1 - t * 1.4) : 1); k.style.visibility = t <= -1 || t >= 0.75 ? 'hidden' : 'visible'; });
   punkte.style.opacity = String(auf); [...punkte.children].forEach((s, i) => s.classList.toggle('an', Math.max(0, Math.round(l)) === i));
 };
-addEventListener('scroll', los, { passive: true }); new ResizeObserver(miss).observe(halt); new ResizeObserver(miss).observe(titel);
+addEventListener('scroll', los, { passive: true }); addEventListener('zeilen', miss); new ResizeObserver(miss).observe(halt); new ResizeObserver(miss).observe(titel);
 new IntersectionObserver(([e]) => { da = e.isIntersecting; ort = NaN; los(); }, { rootMargin: '200px' }).observe(weg);
 </script>
