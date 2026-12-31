@@ -252,3 +252,5 @@ main{background:#fff}html.foto body{background:var(--nacht)}
 main p:not(#x),main :is(li,dd,dt,small,figcaption):not(#x),.fuss :is(p,address,li):not(#x){line-height:1.3}
 .fuss address a{display:inline-block;padding-block:4px}
 @media(min-width:901px){main p{max-width:68ch}.hero.hero.hero .lead,.ablauf-kopf.ablauf-kopf .lead,.form-kopf .lead{max-width:min(100%,70ch)}}
+/* Startseite am Handy: feste Umbrüche nach Sinn, Schrift füllt die Breite */
+@media(max-width:700px){.hero.start h1 span{display:block;white-space:nowrap}.hero.hero.hero.start h1{max-width:none;font-size:min(3.6rem,8.7vw);line-height:1.04}}
