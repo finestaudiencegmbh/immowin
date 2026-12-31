@@ -277,3 +277,9 @@ main h1 small{white-space:normal}
 .js .glas-weg{height:680vh}
 /* Startseite am Handy: Headline klar größer und breiter als die Texte darüber und darunter */
 @media(max-width:700px){.hero.hero.hero.start:not(.mit-formular) .lead{font-size:min(1.12rem,4.2vw)}.hero.hero.hero.start h1 small{font-size:min(1rem,3.7vw);white-space:nowrap}}
+/* Hero am Handy: eine Headlinegröße für alle Seiten, kompakte Buttons, abgestufte Abstände */
+@media(max-width:700px){.hero.hero.hero.hero:is(.start,.unterseite) h1{font-size:min(3.6rem,9.8vw);line-height:1.04}
+.hero.hero.hero:not(.mit-formular) .lead{font-size:min(1.1rem,4.2vw)}
+.hero.hero.hero:not(.mit-formular) .hero-text{gap:16px}.hero.hero.hero .btns{display:grid;grid-template-columns:min(250px,100%);justify-content:center;gap:10px;margin-top:10px}
+.hero.hero.hero .btns .btn{min-height:46px;padding:10px 18px;font-size:.95rem}.hero.hero.hero.start h1 small{margin-bottom:12px}}
+@media(max-width:700px){.hero.hero.hero.hero .lead{font-size:clamp(.9rem,4.2vw,1.1rem)}.hero.hero .wege.wege .anruf{width:min(250px,100%);padding:11px 18px}.hero.hero .wege.wege .anruf b{font-size:1.08rem}}
