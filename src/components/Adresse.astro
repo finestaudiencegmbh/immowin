@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+// Adresssuche über das eigene Straßenverzeichnis. Ohne JavaScript bleiben die Felder zum Ausfüllen stehen.
+const { p } = Astro.props;
+---
+<div class="adresse" data-quelle="/strassen.txt">
+<div class="adr-suche" hidden><div class="feld"><label for={`${p}-suche`}>Adresse der Immobilie</label><div class="adr-feld"><Icon n="suche" /><input id={`${p}-suche`} type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`${p}-treffer`} autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Straße, Hausnummer, Ort"></div></div>
+<ul class="adr-treffer" id={`${p}-treffer`} role="listbox" aria-label="Vorschläge"></ul><p class="adr-leer klein" role="status"></p><button type="button" class="adr-selbst">Adresse selbst eintragen</button></div>
+<div class="adr-karte" hidden><span class="adr-pin"><Icon n="ort" /></span><p><b></b><span></span></p><button type="button">Ändern</button></div>
+<div class="felder"><div class="feld voll" data-hand><label for={`${p}-strasse`}>Straße <em>(optional)</em></label><input id={`${p}-strasse`} name="strasse" maxlength="150" autocomplete="address-line1"></div>
+<div class="feld voll" data-nr><label for={`${p}-hausnummer`}>Hausnummer <em>(optional, macht die Einschätzung genauer)</em></label><input id={`${p}-hausnummer`} name="hausnummer" maxlength="12" autocomplete="off"></div>
+<div class="feld" data-hand><label for={`${p}-plz`}>Postleitzahl</label><input id={`${p}-plz`} name="plz" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="postal-code" data-fehler="Bitte geben Sie eine Postleitzahl mit fünf Ziffern an."></div>
+<div class="feld" data-hand><label for={`${p}-ort`}>Ort</label><input id={`${p}-ort`} name="ort" required maxlength="100" autocomplete="address-level2" data-fehler="Bitte geben Sie den Ort an."></div></div></div>
+<script>
+import { liesVerzeichnis, suche, type Treffer, type Verzeichnis } from '../lib/adresse';
+document.querySelectorAll<HTMLElement>('.adresse').forEach((box) => {
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!, feld = q<HTMLInputElement>('.adr-feld input'), liste = q('.adr-treffer'), leer = q('.adr-leer'), karte = q('.adr-karte'), name = (n: string) => q<HTMLInputElement>(`[name=${n}]`);
+  let daten: Verzeichnis | undefined, laden: Promise<void> | undefined, treffer: Treffer[] = [], an = -1;
+  const hole = () => (laden ??= ((window as unknown as { strassen?: string }).strassen ? Promise.resolve((window as unknown as { strassen: string }).strassen) : fetch(box.dataset.quelle!).then((r) => (r.ok ? r.text() : Promise.reject()))).then((t) => { daten = liesVerzeichnis(t); }).catch(() => { laden = undefined; stelle('hand'); }));
+  // suche: Suchfeld, karte: gewählte Adresse, hand: alle Felder selbst ausfüllen
+  const stelle = (stand: 'suche' | 'karte' | 'hand') => {
+    box.dataset.stand = stand; q('.adr-suche').hidden = stand !== 'suche'; karte.hidden = stand !== 'karte';
+    box.querySelectorAll<HTMLElement>('[data-hand]').forEach((f) => (f.hidden = stand !== 'hand')); q('[data-nr]').hidden = stand === 'suche' || (stand === 'karte' && !name('strasse').value);
+  };
+  const markiere = (i: number) => { an = i; [...liste.children].forEach((l, n) => l.setAttribute('aria-selected', String(n === i))); if (i < 0) feld.removeAttribute('aria-activedescendant'); else feld.setAttribute('aria-activedescendant', liste.children[i].id); };
+  const waehle = (t: Treffer) => {
+    name('strasse').value = t.strasse; name('hausnummer').value = t.nr; name('plz').value = t.plz; name('ort').value = t.ort;
+    zeigeKarte(t.teil); stelle('karte'); box.dispatchEvent(new Event('change', { bubbles: true }));
+    if (t.strasse && !t.nr) name('hausnummer').focus(); else box.closest('form')?.querySelector<HTMLElement>('.weiter')?.focus();
+  };
+  let teil = '';
+  const zeigeKarte = (neu = teil) => { teil = neu; const s = [name('strasse').value, name('hausnummer').value].filter(Boolean).join(' '), o = `${name('plz').value} ${name('ort').value}`; karte.querySelector('b')!.textContent = s || o; karte.querySelector('p span')!.textContent = s ? o + (teil ? `, ${teil}` : '') : 'Ohne Straße'; };
+  const suchen = async () => {
+    const e = feld.value; await hole(); if (!daten || e !== feld.value) return;
+    treffer = suche(daten, e); an = -1; feld.removeAttribute('aria-activedescendant'); feld.setAttribute('aria-expanded', String(!!treffer.length));
+    liste.replaceChildren(...treffer.map((t, i) => {
+      const l = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'), o = `${t.plz} ${t.ort}`; l.id = `${liste.id}-${i}`; l.role = 'option'; l.setAttribute('aria-selected', 'false');
+      b.textContent = t.strasse ? [t.strasse, t.nr].filter(Boolean).join(' ') : o; s.textContent = t.strasse ? o + (t.teil ? `, ${t.teil}` : '') : 'Nur der Ort'; l.append(b, s); l.addEventListener('click', () => waehle(t)); return l;
+    }));
+    leer.textContent = !treffer.length && e.trim().length > 3 ? 'Nichts gefunden. Prüfen Sie die Schreibweise oder tragen Sie die Adresse selbst ein.' : '';
+  };
+  feld.addEventListener('focus', hole); feld.addEventListener('input', suchen);
+  feld.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { if (treffer.length) { e.preventDefault(); waehle(treffer[Math.max(0, an)]); } return; }
+    if (e.key === 'Escape') { treffer = []; liste.replaceChildren(); feld.setAttribute('aria-expanded', 'false'); return; }
+    if (!treffer.length || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return; e.preventDefault(); markiere((an + (e.key === 'ArrowDown' ? 1 : an < 0 ? 0 : -1) + treffer.length) % treffer.length);
+  });
+  q('.adr-selbst').addEventListener('click', () => { stelle('hand'); name('strasse').focus(); });
+  karte.querySelector('button')!.addEventListener('click', () => { name('plz').value = name('ort').value = ''; stelle('suche'); feld.focus(); feld.select(); });
+  name('hausnummer').addEventListener('input', () => zeigeKarte());
+  stelle('suche');
+});
+</script>

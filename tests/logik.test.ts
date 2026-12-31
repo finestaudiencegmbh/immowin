@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pruefe } from '../src/lib/anfrage.ts';
+import { pruefe, sammle } from '../src/lib/anfrage.ts';
 import { nebenkosten } from '../src/lib/nebenkosten.ts';
-const gut = { formular: 'Immobilienbewertung', name: 'Test Person', email: 'test@example.com', telefon: '069 123456', objektart: 'Haus', plz: '63450', ort: 'Hanau' };
+const gut = { formular: 'Immobilienbewertung', vorname: 'Test', nachname: 'Person', email: 'test@example.com', telefon: '069 123456', objektart: 'Haus', plz: '63450', ort: 'Hanau' };
 test('gültige Bewertung enthält alle Angaben', () => { const r = pruefe(gut); assert.ok(r.ok); assert.match(r.text, /PLZ: 63450/); assert.equal(r.betreff, 'Immobilienbewertung: Test Person (Haus in Hanau)'); });
-test('fehlende Pflichtfelder werden abgelehnt', () => { for (const k of ['formular', 'name', 'email', 'telefon', 'objektart', 'plz', 'ort']) assert.equal(pruefe({ ...gut, [k]: '' }).ok, false, k); });
-test('Zeilenumbrüche gelangen nicht in den Betreff', () => { const r = pruefe({ ...gut, name: 'A\r\nBcc: x@example.com' }); assert.ok(r.ok); assert.doesNotMatch(r.betreff, /[\r\n]/); });
+test('fehlende Pflichtfelder werden abgelehnt', () => { for (const k of ['formular', 'vorname', 'nachname', 'email', 'telefon', 'objektart', 'plz', 'ort']) assert.equal(pruefe({ ...gut, [k]: '' }).ok, false, k); });
+test('Zeilenumbrüche gelangen nicht in den Betreff', () => { const r = pruefe({ ...gut, nachname: 'A\r\nBcc: x@example.com' }); assert.ok(r.ok); assert.doesNotMatch(r.betreff, /[\r\n]/); });
+test('Telefon ist in jedem Formular Pflicht', () => { for (const formular of ['Immobilienbewertung', 'Suchprofil', 'Kontakt']) assert.equal(pruefe({ ...gut, formular, telefon: '' }).ok, false, formular); });
+test('Mehrfachauswahl kommt vollständig an', () => { const f = new FormData(); for (const [k, w] of Object.entries(gut)) f.append(k, w); f.append('ausstattung', 'Keller'); f.append('ausstattung', 'Aufzug'); const r = pruefe(sammle(f)); assert.ok(r.ok); assert.match(r.text, /Vorhanden: Keller, Aufzug/); });
 test('mehrere Empfänger im Mailfeld werden abgelehnt', () => assert.equal(pruefe({ ...gut, email: 'a@b.de,c@d.de' }).ok, false));
 test('verstecktes Feld markiert Spam', () => { const r = pruefe({ ...gut, website: 'x' }); assert.ok(r.ok && r.spam); });
 test('Kaufnebenkosten für Hessen', () => { const r = nebenkosten(400000, 2.98); assert.equal(r.steuer, 24000); assert.equal(r.summe, 43920); assert.equal(r.gesamt, 443920); assert.equal(nebenkosten(NaN, NaN).gesamt, 0); });

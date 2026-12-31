@@ -1,3 +1,4 @@
+import { sammle } from './anfrage';
 // Sendet Formulare ohne Neuladen. Ohne JavaScript übernimmt der normale Formularversand.
 document.querySelectorAll<HTMLFormElement>('form.anfrage').forEach((form) => {
   form.addEventListener('submit', async (e) => {
@@ -6,7 +7,7 @@ document.querySelectorAll<HTMLFormElement>('form.anfrage').forEach((form) => {
     const knopf = form.querySelector<HTMLButtonElement>('button:not([type=button])')!, fehler = form.querySelector('.fehler')!, text = knopf.textContent;
     fehler.textContent = ''; knopf.disabled = true; knopf.textContent = 'Wird gesendet';
     try {
-      const daten = Object.fromEntries(new FormData(form));
+      const daten = sammle(new FormData(form));
       const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(daten) });
       if (!r.ok) throw new Error((await r.json().catch(() => null))?.fehler);
       location.href = '/danke';

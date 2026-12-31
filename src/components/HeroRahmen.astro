@@ -19,7 +19,7 @@ const setze = () => {
     if (ruhig || p >= 1) continue;
     text.style.opacity = String(Math.max(0, 1 - p * (hero.classList.contains('mit-formular') ? 3.4 : 1.6))); text.style.transform = `translateY(${p * 90}px)`;
   }
-  wurzel.classList.toggle('foto', foto);
+  wurzel.classList.toggle('foto', foto); wurzel.classList.toggle('gescrollt', scrollY > 24);
   // Statusleiste des Handys nimmt die Farbe des Fotos an.
   farbe?.setAttribute('content', foto ? '#0b1632' : '#ffffff');
 };

@@ -1,11 +1,12 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import type { ImageMetadata } from 'astro';
 // Gemeinsamer Rahmen für alle Formulare und den Rechner: links Foto mit den bisherigen Antworten, rechts eine Frage je Schritt.
-interface Props { formular?: string; knopf?: string; bilder: Record<string, ImageMetadata>; titel: string }
-const { formular, knopf = 'Absenden', bilder, titel } = Astro.props;
+interface Props { formular?: string; knopf?: string; bilder: Record<string, ImageMetadata>; titel: string; vorteile?: { titel: string; punkte: string[] } }
+const { formular, knopf = 'Absenden', bilder, titel, vorteile } = Astro.props;
 ---
-<div class="assistent"><aside class="a-seite">{Object.entries(bilder).map(([k, b], i) => <div class:list={['a-foto', { an: !i }]} data-bild={k}><Image src={b} alt="" widths={[560, 900]} sizes="(max-width:900px) 100vw, 480px" loading="lazy" /></div>)}<div class="a-info"><p class="a-titel">{titel}</p><slot name="seite" /><ul class="antworten" aria-label="Ihre Angaben"></ul></div></aside>
+<div class="assistent"><aside class="a-seite">{Object.entries(bilder).map(([k, b], i) => <div class:list={['a-foto', { an: !i }]} data-bild={k}><Image src={b} alt="" widths={[560, 900]} sizes="(max-width:900px) 100vw, 480px" loading="lazy" /></div>)}<div class="a-info"><p class="a-titel">{titel}</p><slot name="seite" /><ul class="antworten" aria-label="Ihre Angaben"></ul></div>{vorteile && <div class="a-info a-vorteile"><p class="a-titel">{vorteile.titel}</p><ul>{vorteile.punkte.map((v) => <li><Icon n="haken" />{v}</li>)}</ul></div>}</aside>
 <form class:list={['a-form', { anfrage: formular }]} method="post" action="/api/anfrage" data-knopf={knopf}>{formular && <input type="hidden" name="formular" value={formular}>}
 <div class="a-stand"><div class="fortschritt" aria-hidden="true"><i></i></div><p class="klein stand">Kostenlos und unverbindlich</p></div>
 <div class="a-schritte"><slot /></div>
@@ -16,14 +17,14 @@ const zahl = (s: string) => Number(s.replace(/\./g, '').replace(',', '.').replac
 const schreib = (n: number) => n.toLocaleString('de-DE');
 document.querySelectorAll<HTMLElement>('.assistent').forEach((box) => {
   const form = box.querySelector('form')!, alle = [...form.querySelectorAll<HTMLElement>('.schritt')], weiter = form.querySelector<HTMLButtonElement>('.weiter')!, zurueck = form.querySelector<HTMLButtonElement>('.zurueck')!;
-  const fehler = form.querySelector<HTMLElement>('.fehler')!, stand = form.querySelector('.stand')!, balken = form.querySelector<HTMLElement>('.fortschritt i')!, liste = box.querySelector('.antworten')!, rechner = !form.classList.contains('anfrage');
+  const fehler = form.querySelector<HTMLElement>('.fehler')!, stand = form.querySelector('.stand')!, balken = form.querySelector<HTMLElement>('.fortschritt i')!, liste = box.querySelector('.antworten')!, rechner = !form.classList.contains('anfrage'), adresse = form.querySelector<HTMLElement>('.adresse');
   let jetzt = alle[0], weit = 0, timer = 0; form.noValidate = true;
   const art = () => form.querySelector<HTMLInputElement>('[data-art]:checked:not(:disabled)')?.dataset.art ?? '';
   const anliegen = () => form.querySelector<HTMLInputElement>('[name=anliegen]:checked')?.value;
   // data-fuer: nur bei diesen Objektarten, data-wenn: nur bei diesen Anliegen
   const passt = (el: HTMLElement) => (!el.dataset.fuer || !art() || el.dataset.fuer.split(' ').includes(art())) && (!el.dataset.wenn || !anliegen() || el.dataset.wenn.split('|').includes(anliegen()!));
   const reihe = () => alle.filter(passt);
-  const felder = (el: HTMLElement) => [...el.querySelectorAll<HTMLInputElement>('input:not([type=range]),textarea')].filter((f) => !f.disabled);
+  const felder = (el: HTMLElement) => [...el.querySelectorAll<HTMLInputElement>('input:not([type=range]),textarea')].filter((f) => !f.disabled && f.role !== 'combobox');
 
   // Schieberegler und Zahl laufen zusammen
   form.querySelectorAll<HTMLElement>('.regler').forEach((r) => {
@@ -45,16 +46,18 @@ document.querySelectorAll<HTMLElement>('.assistent').forEach((box) => {
     knoepfe.forEach((k) => k.addEventListener('click', () => { const t = teile(), n = k.textContent!; ziel.value = (t.includes(n) ? t.filter((x) => x !== n) : [...t, n]).join(', '); male(); })); ziel.addEventListener('input', male);
   });
 
+  // Längere Formulare zeigen den Fortschritt in Etappen.
+  const etappen = alle[0].dataset.teil ? [...new Set(alle.map((s) => s.dataset.teil!))].map((name) => { const e = document.createElement('li'); e.innerHTML = '<i><u></u></i>'; e.append(name); return { name, e }; }) : [];
+  if (etappen.length) { const l = document.createElement('ol'); l.className = 'etappen'; l.append(...etappen.map((x) => x.e)); form.querySelector('.fortschritt')!.replaceWith(l); stand.classList.add('skip'); }
+
   const passe = () => {
-    form.querySelectorAll<HTMLElement>('[data-fuer],[data-wenn]').forEach((el) => { const an = passt(el); if (!el.classList.contains('schritt')) el.hidden = !an; el.querySelectorAll<HTMLInputElement>('input').forEach((f) => (f.disabled = !an)); });
+    form.querySelectorAll<HTMLElement>('[data-fuer],[data-wenn]').forEach((el) => { const an = passt(el); if (!el.classList.contains('schritt')) el.hidden = !an; el.querySelectorAll<HTMLInputElement>('input').forEach((f) => { f.disabled = !an; if (!an && f.name === 'typ') f.checked = false; }); });
     form.querySelectorAll('.regler').forEach((r) => r.dispatchEvent(new Event('stelle')));
     const bilder = [...box.querySelectorAll<HTMLElement>('.a-foto')], b = bilder.find((x) => x.dataset.bild === art()) ?? bilder[0]; bilder.forEach((x) => x.classList.toggle('an', x === b));
-    const weg = form.querySelector<HTMLInputElement>('[name=kontaktweg]:checked'), tel = form.querySelector<HTMLInputElement>('[name=telefon]');
-    if (tel) { tel.required = weg?.value !== 'Per E-Mail'; form.querySelector<HTMLElement>('.optional')!.hidden = tel.required; }
   };
   const notiere = () => {
     const r = reihe(); liste.replaceChildren(...r.slice(0, weit).filter((s) => !('kontakt' in s.dataset) && !('ergebnis' in s.dataset)).flatMap((s) => {
-      const t = felder(s).filter((f) => (f.type === 'radio' ? f.checked : f.value.trim())).map((f) => (f.dataset.kurz ?? f.value) + (f.dataset.einheit ? ` ${f.dataset.einheit}` : '')).join(', '); if (!t) return [];
+      const w = (n: string) => s.querySelector<HTMLInputElement>(`[name=${n}]`)!.value.trim(), t = s.querySelector('.adresse') ? [[w('strasse'), w('hausnummer')], [w('plz'), w('ort')]].map((x) => x.filter(Boolean).join(' ')).filter(Boolean).join(', ') : felder(s).filter((f) => (f.type === 'radio' || f.type === 'checkbox' ? f.checked : f.value.trim())).map((f) => (f.dataset.kurz ?? f.value) + (f.dataset.einheit ? ` ${f.dataset.einheit}` : '')).join(', '); if (!t) return [];
       const li = document.createElement('li'), k = document.createElement('button'); k.type = 'button'; k.textContent = t; k.title = 'Ändern'; k.addEventListener('click', () => zeige(s)); li.append(k); return [li];
     }));
   };
@@ -62,12 +65,14 @@ document.querySelectorAll<HTMLElement>('.assistent').forEach((box) => {
     clearTimeout(timer); passe(); const r = reihe(), i = r.indexOf(s); jetzt = s; weit = i; alle.forEach((x) => x.classList.toggle('aktiv', x === s)); fehler.textContent = '';
     const letzter = i === r.length - 1, ergebnis = 'ergebnis' in s.dataset, fragen = r.length - (rechner ? 1 : 0);
     balken.style.transform = `scaleX(${ergebnis ? 1 : (i + 1) / (r.length + (rechner ? 0 : 0.6))})`; stand.textContent = ergebnis ? 'Ihr Ergebnis' : letzter ? 'Letzter Schritt' : `Frage ${i + 1} von ${fragen}`;
+    box.classList.toggle('am-ziel', 'kontakt' in s.dataset); etappen.forEach(({ name, e }) => { const im = r.map((x, n) => (x.dataset.teil === name ? n : -1)).filter((n) => n >= 0), da = im.filter((n) => n <= i).length; e.querySelector<HTMLElement>('u')!.style.transform = `scaleX(${da / im.length * (letzter && name === s.dataset.teil ? 0.8 : 1)})`; e.classList.toggle('da', name === s.dataset.teil); });
     zurueck.hidden = i === 0; zurueck.textContent = ergebnis ? 'Angaben ändern' : 'Zurück'; weiter.hidden = ergebnis; weiter.textContent = (rechner ? i === r.length - 2 : letzter) ? form.dataset.knopf! : 'Weiter'; notiere();
     if (ergebnis) s.dispatchEvent(new Event('ergebnis'));
     if (fokus) { s.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true }); const o = box.getBoundingClientRect().top; if (o < 0 || o > innerHeight * 0.6) box.scrollIntoView({ block: 'start' }); }
   };
   const gueltig = () => {
     const f = felder(jetzt).find((x) => !x.checkValidity()); form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); if (!f) return true;
+    if (adresse?.contains(f) && adresse.dataset.stand === 'suche') { const s = adresse.querySelector<HTMLInputElement>('.adr-feld input')!; fehler.textContent = 'Bitte wählen Sie Ihre Adresse aus den Vorschlägen oder tragen Sie sie selbst ein.'; s.setAttribute('aria-invalid', 'true'); s.focus(); return false; }
     fehler.textContent = f.type === 'radio' ? 'Bitte wählen Sie eine Antwort aus.' : f.dataset.fehler ?? 'Bitte füllen Sie dieses Feld aus.'; if (f.type !== 'radio') { f.setAttribute('aria-invalid', 'true'); f.focus(); } return false;
   };
   const vor = () => { const r = reihe(); if (gueltig()) zeige(r[r.indexOf(jetzt) + 1]); };

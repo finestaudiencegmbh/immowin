@@ -10,6 +10,8 @@ const kopie = (datei) => { const kurz = path.basename(datei).replace(/\.[^.]+(\.
 // Inseratsfotos liefert sonst der Server, hier liegen sie als Kopie daneben.
 const foto = (n) => { const kurz = 'inserat-' + n.replace(/\W\w+$/, '.jpg'), z = path.join(nach, 'd', kurz); if (!fs.existsSync(z)) execFileSync('curl', ['-fsS', '-m', '20', '-o', z, `https://pictures.immobilienscout24.de/listings/${n}/ORIG/resize/1106x830%3E/format/jpg/quality/80`]); return 'd/' + kurz; };
 const skripte = new Set();
+// In der Vorschau kommt das Straßenverzeichnis als Skript.
+fs.writeFileSync(path.join(nach, 'd/strassen.js'), 'window.strassen=' + JSON.stringify(fs.readFileSync(path.join(von, 'strassen.txt'), 'utf8')));
 const um = (h) => h
   .replace(/<script type="module" src="[^"]*"><\/script>/g, '').replace(/<script type="module">[\s\S]*?<\/script>/g, '')
   .replace(/ (srcset|sizes)="[^"]*"/g, '').replace(/src="(\/_astro\/[^"]+)"/g, (_, d) => `src="${kopie(d)}"`)
@@ -40,4 +42,4 @@ fs.writeFileSync(path.join(nach, 'index.html'), `<!DOCTYPE html>
 <link rel="stylesheet" href="d/stil.css"><script>document.documentElement.classList.add('js')</script></head><body>
 ${kopf}<main id="inhalt">
 ${ansichten}</main>${fuss}
-<script type="module" src="d/seite.js"></script></body></html>`);
+<script defer src="d/strassen.js"></script><script type="module" src="d/seite.js"></script></body></html>`);

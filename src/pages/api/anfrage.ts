@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
-import { pruefe } from '../../lib/anfrage';
+import { pruefe, sammle } from '../../lib/anfrage';
 export const prerender = false;
 
 const proIp = new Map<string, number[]>();
@@ -21,7 +21,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   if (origin && herkunft !== request.headers.get('host')) return nein(403, `Die Anfrage konnte nicht zugeordnet werden. ${tel}`);
   if (Number(request.headers.get('content-length') ?? 0) > 20_000) return nein(413, 'Die Anfrage ist zu groß.');
   let daten: Record<string, unknown>;
-  try { daten = json ? await request.json() : Object.fromEntries(await request.formData()); if (!daten || typeof daten !== 'object') throw 0; } catch { return nein(400, `Die Anfrage war unvollständig. ${tel}`); }
+  try { daten = json ? await request.json() : sammle(await request.formData()); if (!daten || typeof daten !== 'object') throw 0; } catch { return nein(400, `Die Anfrage war unvollständig. ${tel}`); }
   const e = pruefe(daten);
   if (!e.ok) return nein(400, e.fehler);
   const fertig = () => (json ? Response.json({ ok: true }) : redirect('/danke', 303));
