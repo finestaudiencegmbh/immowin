@@ -50,7 +50,7 @@ if (fragen) graph.push({ '@type': 'FAQPage', mainEntity: fragen.map((q) => ({ '@
 <div><h3>Unternehmen</h3><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="/referenzen">Referenzen</a></li><li><a href="/kundenbewertungen">Bewertungen</a></li><li><a href="/kontakt">Kontakt</a></li><li><a href={firma.instagram} rel="noopener" target="_blank">Instagram</a></li></ul></div>
 </div><div class="unten"><span>© {Math.max(2027, new Date().getFullYear())} {firma.rechtsname}</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer>
 <script>
-import '../lib/trichter';
+import '../lib/umbruch';
 const knopf = document.querySelector('.menu')!, nav = document.querySelector('.nav')!;
 const menue = (auf: boolean) => { knopf.setAttribute('aria-expanded', String(auf)); nav.classList.toggle('offen', auf); document.documentElement.style.overflow = auf ? 'hidden' : ''; document.documentElement.classList.toggle('menu-offen', auf); };
 knopf.addEventListener('click', () => menue(knopf.getAttribute('aria-expanded') !== 'true'));
