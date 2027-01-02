@@ -286,3 +286,11 @@ main h1 small{white-space:normal}
 @media(max-width:700px){.hero.hero.hero.hero.start h1{font-size:min(3.6rem,9.35vw)}}
 /* iPhone: Hero reicht bis unter die schwebende Browserleiste, der Inhalt bleibt an seinem Platz */
 @supports(-webkit-touch-callout:none){@media(max-width:700px){.hero.hero.hero:not(.mit-formular){min-height:calc(100lvh + 80px)}.hero.hero.hero:not(.mit-formular) .hero-text{padding-bottom:calc(140px + 100lvh - 100svh)}.hero.hero.hero:not(.mit-formular) .hero-text:has(.fakten){padding-bottom:calc(106px + 100lvh - 100svh)}.hero.hero.hero .hero-ort{bottom:calc(102px + 100lvh - 100svh)}}}
+/* Alle Headlines der Sektionen in einer Größe */
+@media(min-height:521px){main section h2:not(.text h2,.schritt h2):not(#x){font-size:clamp(2.25rem,4.6vw,4.2rem)}}
+@media(max-width:700px) and (min-height:521px){main section h2:not(.text h2,.schritt h2):not(#x){font-size:min(2.25rem,10vw)}}
+@media(min-width:701px){.kunden-kopf.kunden-kopf h2{max-width:none}.gb.gb h2,.form-kopf.form-kopf h2{max-width:22ch}}
+@media(min-width:901px){.ablauf-kopf.ablauf-kopf .lead.zweizeilig{max-width:min(100%,1080px);text-wrap:balance}}
+.kunden+.stimmen-band.stimmen-band{padding-top:clamp(52px,5.6vw,84px)!important}
+/* Neben den Karten ist weniger Platz, darum etwas kleiner */
+@media(min-width:901px) and (min-height:521px){main section.gb.gb h2:not(.text h2,.schritt h2):not(#x){max-width:none;font-size:clamp(2.1rem,4vw,3.75rem)}}

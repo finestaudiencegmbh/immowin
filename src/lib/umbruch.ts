@@ -1,5 +1,5 @@
 // Überschriften sauber umbrechen: wenige, ausgewogene Zeilen ohne einzelnes Wort am Ende. Ohne Skript gleicht das CSS die Zeilen aus.
-// Am Handy kann data-umbruch die Wörter vorgeben, vor denen eine neue Zeile beginnt.
+// data-umbruch (Handy) und data-umbruch-breit (größere Bildschirme) geben vor, nach wie vielen Wörtern eine neue Zeile beginnt.
 const lose = /^(in|im|am|an|auf|der|die|das|den|dem|ein|eine|und|oder|für|zu|zum|mit|von|vom|ihr|ihre|ihrer|ihren|ihrem|unsere|wie|was|ist|sie|wir|so|beim)$/i;
 const mass = document.createElement('div'); mass.setAttribute('aria-hidden', 'true');
 mass.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;white-space:pre;contain:strict';
@@ -30,13 +30,14 @@ function forme(el: HTMLElement) {
   const stil = getComputedStyle(el), groesse = parseFloat(stil.fontSize); mass.style.font = stil.font; mass.style.letterSpacing = stil.letterSpacing; mass.textContent = '';
   const probe = (t: string) => { const s = document.createElement('span'); s.textContent = t; mass.append(s); return s; };
   const spans = knoten.map((k) => probe(k.wort)), leer = probe(' '), breiten = spans.map((s) => s.getBoundingClientRect().width), luecke = leer.getBoundingClientRect().width;
-  const fest = !!el.closest('.glas-halt'), worte = knoten.map((k) => k.wort), vorgabe = innerWidth <= 700 && el.dataset.umbruch;
+  const fest = !!el.closest('.glas-halt'), worte = knoten.map((k) => k.wort), wunsch = innerWidth <= 700 ? el.dataset.umbruch : el.dataset.umbruchBreit;
   const miss = (f: number) => { el.style.fontSize = f < 1 ? `${groesse * f}px` : ''; if (!fest) el.style.width = '100%'; const platz = el.clientWidth - 1; el.style.width = ''; return { f, platz, z: zeilenzahl(breiten.map((b) => b * f), luecke * f, platz) }; };
   // Spart eine etwas kleinere Schrift eine ganze Zeile, wird sie genommen. Sonst bleibt die Größe, wie sie ist.
   const voll = miss(1); let wahl = voll;
-  if (!vorgabe && el.tagName !== 'H3') for (const f of [0.97, 0.94, 0.91, 0.88]) { const m = miss(f); if (m.z < voll.z) { wahl = m; break; } }
+  if (!wunsch && el.tagName !== 'H3') for (const f of el.tagName === 'H1' ? [0.97, 0.94, 0.91, 0.88] : [0.97]) { const m = miss(f); if (m.z < voll.z) { wahl = m; break; } }
   miss(wahl.f); if (wahl.z === Infinity) { el.style.fontSize = ''; return; }
-  const schnitte = vorgabe ? vorgabe.split(',').map(Number) : teile(breiten.map((b) => b * wahl.f), luecke * wahl.f, wahl.platz, worte);
+  const vorgabe = wunsch?.split(',').map(Number), passt = vorgabe && [...vorgabe, worte.length].every((e, i) => { const a = i ? vorgabe[i - 1] : 0; return breiten.slice(a, e).reduce((x, y) => x + y + luecke, -luecke) <= wahl.platz + 1; });
+  const schnitte = passt ? vorgabe! : teile(breiten.map((b) => b * wahl.f), luecke * wahl.f, wahl.platz, worte);
   for (const i of [...schnitte].reverse()) {
     const br = document.createElement('br'), k = knoten[i]; br.className = 'zeile';
     // Der Umbruch gehört vor das Wort, bei einzeln bewegten Wörtern vor deren Hülle.
